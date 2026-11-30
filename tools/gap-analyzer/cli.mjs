@@ -3,7 +3,8 @@ import { parseArgs } from "node:util";
 import { dirname, join, resolve } from "node:path";
 import { runCopilot } from "./copilot.mjs";
 import { evaluateCase } from "./evaluate.mjs";
-import { validateCase } from "./contracts.mjs";
+import { captureCases } from "./capture.mjs";
+import { digest, validateCase } from "./contracts.mjs";
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -13,7 +14,7 @@ function writeJson(path, value) {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`, { flag: "wx" });
 }
 
-try {
+function main() {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
@@ -21,12 +22,29 @@ try {
       results: { type: "string" },
       reviews: { type: "string" },
       copilot: { type: "string" },
+      approvals: { type: "string" },
+      private: { type: "boolean" },
     },
   });
   const [command, target] = positionals;
-  if (positionals.length !== 2 || !["analyze", "evaluate"].includes(command) || !values.out) {
-    throw new Error("Usage: node tools\\gap-analyzer\\cli.mjs analyze <case.json> --out <result.json> [--copilot <executable>]\n       node tools\\gap-analyzer\\cli.mjs evaluate <case-directory> --results <result-directory> --out <report.json> [--reviews <reviews.json>]");
+  if (positionals.length !== 2 || !["analyze", "evaluate", "fingerprint", "capture"].includes(command) || (command !== "fingerprint" && !values.out)) {
+    throw new Error("Usage: node tools\\gap-analyzer\\cli.mjs analyze <case.json> --out <result.json> [--copilot <executable>]\n       node tools\\gap-analyzer\\cli.mjs evaluate <case-directory> --results <result-directory> --out <report.json> [--reviews <reviews.json>]\n       node tools\\gap-analyzer\\cli.mjs fingerprint <draft.json>\n       node tools\\gap-analyzer\\cli.mjs capture <draft-directory> --approvals <approvals.json> --out <case-directory> [--private]");
   }
+  if (command === "fingerprint") {
+    if (Object.keys(values).length) throw new Error("fingerprint does not accept options");
+    const draft = validateCase(readJson(resolve(target)));
+    if (draft.reference.reviewStatus !== "pending" || draft.reference.reviewedBy.length) throw new Error("fingerprint requires an unreviewed draft");
+    console.log(JSON.stringify({ caseId: draft.caseId, draftSha256: digest(draft) }, null, 2));
+    return;
+  }
+  if (command === "capture") {
+    if (!values.approvals || values.results || values.reviews || values.copilot) throw new Error("capture requires --approvals and does not accept analysis options");
+    const result = captureCases(resolve(target), readJson(resolve(values.approvals)), resolve(values.out), { privateCases: values.private });
+    console.log(JSON.stringify(result, null, 2));
+    if (result.pending.length) process.exitCode = 2;
+    return;
+  }
+  if (values.approvals || values.private) throw new Error(`${command} does not accept capture options`);
   const output = resolve(values.out);
   if (existsSync(output)) throw new Error(`Output already exists: ${output}`);
   if (!statSync(dirname(output)).isDirectory()) throw new Error("Output parent is not a directory");
@@ -71,6 +89,10 @@ try {
     if (results.some((item) => item.status !== "passed")) process.exitCode = 2;
   }
   console.log(`Wrote ${resolve(values.out)}`);
+}
+
+try {
+  main();
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;

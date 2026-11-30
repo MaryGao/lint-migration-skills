@@ -19,3 +19,5 @@ Where comparison is required or approved, use [paired validation](paired-validat
 ## Review and refresh
 
 Make required reports available to reviewers, resolve review comments, and monitor the latest PR head's required checks. If review or CI changes affect the rule package, enablement configuration, inputs, or conclusions, rerun affected validation and refresh the report and PR summary. Preserve unresolved findings and blockers rather than claiming successful coverage or completion.
+
+Capture individually approved cases under the shared [gap-analysis method](gap-analysis.md), including false positives and known issues. Before marking the PR ready, reconcile the reviewed-case ledger and capture any approved cases still outstanding. Keep private cases and receipts in an authorized private location.

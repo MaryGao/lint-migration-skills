@@ -54,13 +54,38 @@ Distinguish population/representation differences from intentionally different c
 
 Decision status is separate: `classified`, `human_judgment_required`, or `insufficient_evidence`. Insufficient evidence requires a null cause, unknown affected side, low confidence, and a description of missing evidence. Confidence is self-reported, not calibrated.
 
+## Capture reviewed cases
+
+The skill prepares a pending case draft during investigation and runs capture **after the user explicitly approves that case's evidence and reference answer**. At PR readiness it reconciles the case ledger and captures any individually approved cases still outstanding. A general PR approval does not approve a case. Include approved false positives, known issues and bounded unresolved decisions; keep unapproved drafts out of the reviewed corpus.
+
+Place draft JSON files in an authorized draft directory. Use `fingerprint` on each exact draft, then record the user's actual approval, reviewer and returned hash in a local approvals JSON file keyed by case ID:
+
+```powershell
+npm run gap -- fingerprint runs\example\drafts\case.json
+npm run gap -- capture runs\example\drafts --approvals runs\example\approvals.json --out cases
+```
+
+```json
+{
+  "<caseId>": {
+    "draftSha256": "<fingerprint of the exact approved draft>",
+    "approvedBy": "<actual reviewer>",
+    "approvalEvidence": "<explicit case-specific approval and where it was recorded>"
+  }
+}
+```
+
+The caller is responsible for ensuring the receipt reflects the user's actual approval; the command checks identity and structure, not the authenticity of the reviewer or source. It validates drafts and approvals before writing, captures approved cases with `reviewStatus: reviewed`, and lists unapproved drafts as pending (exit code `2`). Repeating the same capture is safe; a changed draft needs a new approval, and a different existing case is never overwritten. Keep receipts for later audit; their content is not copied into the published case.
+
+For private cases, use `--private` with an **authorized private destination outside this public skill repository**, and keep drafts and approvals private too. The command rejects mixed visibility and private capture into this repository, but cannot verify that an external destination is actually authorized or private. When the skill is installed without this runner, retain the approved draft and receipt and report that automatic capture is blocked.
+
 ## Blind evaluation and review
 
 `analyze` strips the entire reference before making the model call. It validates JSON and evidence citations but cannot establish that a cited excerpt actually supports a claim.
 
 `evaluate` checks input identity, expected cause, affected side, status, and necessary evidence citations. It reports automated mismatches even when a reference is pending review. Matching a label and citing the right IDs do **not** prove the explanation is correct.
 
-Review the reference first, then set `reference.reviewStatus` to `reviewed` and record the actual approving reviewer in `reviewedBy`. Separately review each answer against the facts, short reference explanation, misleading explanations, and uncertainty requirements. A correct answer need not use identical wording, but must not invent evidence, misattribute the defect, force parity, or settle an unresolved rollout decision.
+Use case capture after explicit approval to set `reference.reviewStatus` to `reviewed` and record the actual approving reviewer in `reviewedBy`. Separately review each answer against the facts, short reference explanation, misleading explanations, and uncertainty requirements. A correct answer need not use identical wording, but must not invent evidence, misattribute the defect, force parity, or settle an unresolved rollout decision.
 
 To record an answer review, use the hashes from the evaluation report in a local JSON file keyed by case ID:
 

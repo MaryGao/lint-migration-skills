@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { analyzerInput, digest, validateAnalysis, validateCase } from "../tools/gap-analyzer/contracts.mjs";
 import { parseResponse, runCopilot } from "../tools/gap-analyzer/copilot.mjs";
 import { evaluateCase } from "../tools/gap-analyzer/evaluate.mjs";
+import { captureCases } from "../tools/gap-analyzer/capture.mjs";
 
 function fixture() {
   return JSON.parse(readFileSync(new URL("../cases/default-response-spectral-selector.json", import.meta.url), "utf8"));
@@ -171,6 +171,71 @@ test("CLI reports pending-reference mismatches, refuses duplicate outputs, and f
     const report = JSON.parse(readFileSync(secondOutput, "utf8"));
     assert.equal(report.totals.reference_needs_review, 1);
     assert.equal(report.automatedMismatches, 1);
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});
+
+test("capture saves only explicitly approved exact drafts and can be repeated safely", () => {
+  const directory = mkdtempSync(join(tmpdir(), "lint-gap-capture-test-"));
+  try {
+    const drafts = join(directory, "drafts");
+    const corpus = join(directory, "corpus");
+    mkdirSync(drafts);
+    mkdirSync(corpus);
+    const approved = fixture();
+    const pending = fixture();
+    pending.caseId = "pending-case";
+    writeFileSync(join(drafts, "approved.json"), JSON.stringify(approved));
+    writeFileSync(join(drafts, "pending.json"), JSON.stringify(pending));
+    const approvals = {
+      [approved.caseId]: {
+        draftSha256: digest(approved),
+        approvedBy: "Synthetic reviewer",
+        approvalEvidence: "Synthetic test approval",
+      },
+    };
+    const result = captureCases(drafts, approvals, corpus);
+    assert.deepEqual(result, { saved: [approved.caseId], existing: [], pending: [pending.caseId] });
+    const saved = JSON.parse(readFileSync(join(corpus, `${approved.caseId}.json`), "utf8"));
+    assert.equal(saved.reference.reviewStatus, "reviewed");
+    assert.deepEqual(saved.reference.reviewedBy, ["Synthetic reviewer"]);
+    assert.equal(JSON.stringify(saved).includes("Synthetic test approval"), false);
+    assert.deepEqual(captureCases(drafts, approvals, corpus), { saved: [], existing: [approved.caseId], pending: [pending.caseId] });
+    approved.reference.correctExplanation += " changed";
+    writeFileSync(join(drafts, "approved.json"), JSON.stringify(approved));
+    assert.throws(() => captureCases(drafts, approvals, corpus), /approval is stale/);
+    approvals[approved.caseId].draftSha256 = digest(approved);
+    assert.throws(() => captureCases(drafts, approvals, corpus), /different case/);
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});
+
+test("capture CLI fingerprints drafts and refuses private cases in the public repository", () => {
+  const directory = mkdtempSync(join(tmpdir(), "lint-gap-capture-private-test-"));
+  try {
+    const drafts = join(directory, "drafts");
+    const corpus = join(directory, "corpus");
+    mkdirSync(drafts);
+    mkdirSync(corpus);
+    const value = fixture();
+    value.visibility = "private";
+    const draftPath = join(drafts, "draft.json");
+    writeFileSync(draftPath, JSON.stringify(value));
+    const cli = fileURLToPath(new URL("../tools/gap-analyzer/cli.mjs", import.meta.url));
+    const fingerprint = spawnSync(process.execPath, [cli, "fingerprint", draftPath], { encoding: "utf8" });
+    assert.equal(fingerprint.status, 0, fingerprint.stderr);
+    assert.equal(JSON.parse(fingerprint.stdout).draftSha256, digest(value));
+    const approval = { [value.caseId]: { draftSha256: digest(value), approvedBy: "Synthetic reviewer", approvalEvidence: "Synthetic approval" } };
+    assert.throws(() => captureCases(drafts, approval, corpus), /visibility/);
+    const publicCorpus = fileURLToPath(new URL("../cases/", import.meta.url));
+    assert.throws(() => captureCases(drafts, approval, publicCorpus, { privateCases: true }), /public skill repository/);
+    const approvalPath = join(directory, "approvals.json");
+    writeFileSync(approvalPath, JSON.stringify(approval));
+    const captured = spawnSync(process.execPath, [cli, "capture", drafts, "--approvals", approvalPath, "--out", corpus, "--private"], { encoding: "utf8" });
+    assert.equal(captured.status, 0, captured.stderr);
+    assert.deepEqual(JSON.parse(captured.stdout).saved, [value.caseId]);
   } finally {
     rmSync(directory, { recursive: true });
   }
