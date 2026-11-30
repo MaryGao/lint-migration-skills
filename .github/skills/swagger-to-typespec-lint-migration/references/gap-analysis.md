@@ -10,6 +10,12 @@ Use this method for implementation and enablement comparisons. The workflow matr
 4. **Reconcile.** Preserve raw diagnostic counts separately from grouped cases or equivalent defects. Show how every raw count and the signed Swagger-minus-TypeSpec difference reconcile, including any unresolved remainder. Keep both directions visible even when the net difference is zero. Do not claim version-matched or suppression-inclusive parity unless demonstrated.
 5. **Publish and refresh.** Publish a report appropriate to the workflow and repository, with case evidence in an authorized location. When the rule, dependencies, specs, settings, or conclusions materially change, rerun affected checks and reconcile all affected report sections and PR summaries; do not append competing summaries or equalize counts by changing lint policy.
 
+## Use and improve the analyzer
+
+Where authorized, run the executable analyzer with the observed gap and pinned evidence excerpts. Keep its proposed cause separate from its decision status; insufficient evidence is an explicit unknown, not an explanation of the cause. Check every factual claim against the actual source and consider plausible competing explanations before accepting its conclusion.
+
+Save each investigated real gap as a case with an objective observation, supporting evidence, short reference explanation, plausible wrong explanations, and review status. Never mark an AI-generated reference as human-reviewed. Evaluate without exposing the reference to the analyzer. Label and citation checks are structural checks; explanation correctness and domain-policy decisions need explicit human review. See the [runner contract](../../../../tools/gap-analyzer/README.md) when working from this repository.
+
 ## Publish `migration.md`
 
 Keep the main report short and put per-case details in linked evidence. Use the same selected population for both linters. Exclude synthetic control cases from the report and its counts.

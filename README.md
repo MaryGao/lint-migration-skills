@@ -11,3 +11,9 @@ The skill's `references` directory contains workflow guidance, validation and ga
 ## Using the skill
 
 Copy `.github/skills/swagger-to-typespec-lint-migration` into the skills directory used by your agent. Start with the skill's `SKILL.md`; it directs you to the reference for the current phase.
+
+## Gap analyzer
+
+The [executable analyzer and evaluation runner](tools/gap-analyzer/README.md) use Copilot CLI and evidence-linked cases. Requires Node.js 22 or later. Run `npm test` for local behavior checks.
+
+The initial cases come from PR #6038's migration evidence and await human reference review. Automated label and citation checks are not a substitute for reviewing the explanation.

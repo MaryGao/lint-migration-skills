@@ -1,0 +1,192 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+import { analyzerInput, digest, validateAnalysis, validateCase } from "../tools/gap-analyzer/contracts.mjs";
+import { parseResponse, runCopilot } from "../tools/gap-analyzer/copilot.mjs";
+import { evaluateCase } from "../tools/gap-analyzer/evaluate.mjs";
+
+function fixture() {
+  return JSON.parse(readFileSync(new URL("../cases/default-response-spectral-selector.json", import.meta.url), "utf8"));
+}
+
+function answer(value) {
+  return {
+    caseId: value.caseId,
+    classification: structuredClone(value.reference.expectedClassification),
+    explanation: "Synthetic test answer; semantic correctness is not automatically established.",
+    claims: [{ text: "Synthetic claim", evidenceIds: [...value.reference.supportingEvidence] }],
+    alternatives: [],
+    missingEvidence: [],
+    confidence: "high",
+  };
+}
+
+function prediction(value, analysis = answer(value)) {
+  return { schemaVersion: 1, executionStatus: "completed", caseId: value.caseId, inputSha256: digest(analyzerInput(value)), analysis };
+}
+
+test("evaluation input hides every reference field and does not share objects", () => {
+  const value = fixture();
+  const input = analyzerInput(value);
+  assert.equal(Object.hasOwn(input, "reference"), false);
+  assert.equal(JSON.stringify(input).includes(value.reference.correctExplanation), false);
+  assert.equal(JSON.stringify(input).includes(value.reference.wrongButPlausibleExplanation[0]), false);
+  input.rule.swagger.push("changed");
+  assert.equal(value.rule.swagger.length, 1);
+  value.observedGap.expectedClassification = "leak";
+  assert.throws(() => analyzerInput(value), /unexpected field/);
+});
+
+test("rejects duplicate and fabricated evidence and unsupported causes", () => {
+  const value = fixture();
+  const input = analyzerInput(value);
+  const analysis = answer(value);
+  analysis.claims[0].evidenceIds = ["invented"];
+  assert.throws(() => validateAnalysis(analysis, input), /unknown evidence/);
+  value.evidence.push(value.evidence[0]);
+  assert.throws(() => validateCase(value), /duplicate ID/);
+  const invalid = answer(fixture());
+  invalid.classification.cause = "no_gap";
+  assert.throws(() => validateAnalysis(invalid, input), /expected one of/);
+});
+
+test("supports honest abstention but rejects unsupported confident attribution", () => {
+  const value = fixture();
+  const input = analyzerInput(value);
+  const analysis = answer(value);
+  analysis.classification = { cause: null, affectedSide: "unknown", status: "insufficient_evidence" };
+  analysis.claims = [];
+  analysis.missingEvidence = ["The exact run activation is unavailable."];
+  analysis.confidence = "low";
+  assert.equal(validateAnalysis(analysis, input), analysis);
+  analysis.confidence = "high";
+  assert.throws(() => validateAnalysis(analysis, input), /low confidence/);
+  analysis.classification = { cause: "implementation_bug", affectedSide: "typespec", status: "classified" };
+  assert.throws(() => validateAnalysis(analysis, input), /evidence-linked claims/);
+});
+
+test("matching labels and citations do not certify reference or explanation correctness", () => {
+  const value = fixture();
+  const result = prediction(value);
+  assert.equal(evaluateCase(value, result).status, "reference_needs_review");
+  value.reference.reviewStatus = "reviewed";
+  value.reference.reviewedBy = ["Synthetic test reviewer"];
+  assert.equal(evaluateCase(value, result).status, "explanation_needs_review");
+  result.analysis.classification.affectedSide = "typespec";
+  assert.equal(evaluateCase(value, result).status, "failed");
+});
+
+test("human review is tied to exact input, reference and answer", () => {
+  const value = fixture();
+  value.reference.reviewStatus = "reviewed";
+  value.reference.reviewedBy = ["Synthetic reference reviewer"];
+  const result = prediction(value);
+  const assessment = evaluateCase(value, result);
+  const review = {
+    inputSha256: assessment.inputSha256,
+    referenceSha256: assessment.referenceSha256,
+    analysisSha256: assessment.analysisSha256,
+    verdict: "correct",
+    reviewedBy: "Synthetic answer reviewer",
+    explanation: "Synthetic acceptance for testing the review gate.",
+  };
+  assert.equal(evaluateCase(value, result, review).status, "passed");
+  review.verdict = "incorrect";
+  assert.equal(evaluateCase(value, result, review).status, "failed");
+  result.analysis.explanation += " changed";
+  assert.throws(() => evaluateCase(value, result, review), /stale/);
+});
+
+test("missing, stale and unsupported results cannot pass", () => {
+  const value = fixture();
+  assert.equal(evaluateCase(value).status, "missing_result");
+  const result = prediction(value);
+  result.inputSha256 = "wrong";
+  assert.throws(() => evaluateCase(value, result), /identity/);
+  assert.throws(() => parseResponse("```json\n{}\n```", analyzerInput(value)), SyntaxError);
+});
+
+test("an insufficient-evidence reference evaluates honest unknowns instead of forcing a cause", () => {
+  const value = fixture();
+  value.evidence = [];
+  value.reference.expectedClassification = { cause: null, affectedSide: "unknown", status: "insufficient_evidence" };
+  value.reference.supportingEvidence = [];
+  value.reference.confidence = "low";
+  const analysis = answer(value);
+  analysis.claims = [];
+  analysis.missingEvidence = ["No implementation, spec or execution evidence was supplied."];
+  analysis.confidence = "low";
+  const result = evaluateCase(value, prediction(value, analysis));
+  assert.equal(Object.values(result.automatedChecks).every(Boolean), true);
+  assert.equal(result.status, "reference_needs_review");
+});
+
+test("CLI reports pending-reference mismatches, refuses duplicate outputs, and fails missing results", () => {
+  const directory = mkdtempSync(join(tmpdir(), "lint-gap-cli-test-"));
+  try {
+    const cases = join(directory, "cases");
+    const results = join(directory, "results");
+    mkdirSync(cases);
+    mkdirSync(results);
+    const value = fixture();
+    writeFileSync(join(cases, "case.json"), JSON.stringify(value));
+    const cli = fileURLToPath(new URL("../tools/gap-analyzer/cli.mjs", import.meta.url));
+    const output = join(directory, "evaluation.json");
+    const first = spawnSync(process.execPath, [cli, "evaluate", cases, "--results", results, "--out", output], { encoding: "utf8" });
+    assert.equal(first.status, 2, first.stderr);
+    assert.equal(JSON.parse(readFileSync(output, "utf8")).totals.missing_result, 1);
+    const duplicate = spawnSync(process.execPath, [cli, "analyze", join(cases, "case.json"), "--out", output, "--copilot", "does-not-exist"], { encoding: "utf8" });
+    assert.equal(duplicate.status, 1);
+    assert.match(duplicate.stderr, /Output already exists/);
+    const result = prediction(value);
+    result.analysis.classification.affectedSide = "typespec";
+    writeFileSync(join(results, "result.json"), JSON.stringify(result));
+    const secondOutput = join(directory, "second.json");
+    const second = spawnSync(process.execPath, [cli, "evaluate", cases, "--results", results, "--out", secondOutput], { encoding: "utf8" });
+    assert.equal(second.status, 2, second.stderr);
+    const report = JSON.parse(readFileSync(secondOutput, "utf8"));
+    assert.equal(report.totals.reference_needs_review, 1);
+    assert.equal(report.automatedMismatches, 1);
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});
+
+test("Copilot receives observations only, with no tools and an isolated working directory", () => {
+  const value = fixture();
+  const calls = [];
+  const spawn = (executable, args, options) => {
+    calls.push({ executable, args, options });
+    return { status: 0, stdout: args.includes("--version") ? "test-version" : JSON.stringify(answer(value)), stderr: "" };
+  };
+  const result = runCopilot(value, { spawn });
+  assert.equal(result.caseId, value.caseId);
+  assert.equal(calls[1].args.at(-1), "--available-tools");
+  assert.equal(calls[1].args.includes("--sync-session=off"), true);
+  assert.equal(calls[1].args[1].endsWith(JSON.stringify(analyzerInput(value))), true);
+  assert.equal(calls[1].args[1].includes(value.reference.correctExplanation), false);
+  assert.equal(calls[1].options.cwd.includes("lint-gap-analyzer-"), true);
+  value.visibility = "private";
+  assert.throws(() => runCopilot(value, { spawn }), /Private input/);
+});
+
+test("Copilot process and malformed response failures surface rather than becoming abstentions", () => {
+  const value = fixture();
+  const version = { status: 0, stdout: "test-version", stderr: "" };
+  const failed = (executable, args) => args.includes("--version") ? version : { status: 1, stdout: "", stderr: "authentication failed" };
+  assert.throws(() => runCopilot(value, { spawn: failed }), (error) => {
+    assert.match(error.message, /authentication failed/);
+    assert.equal(evaluateCase(value, error.receipt).status, "execution_failed");
+    return true;
+  });
+  const malformed = (executable, args) => args.includes("--version") ? version : { status: 0, stdout: "not JSON", stderr: "" };
+  assert.throws(() => runCopilot(value, { spawn: malformed }), (error) => {
+    assert.equal(error instanceof SyntaxError, true);
+    assert.equal(error.receipt.rawOutput, "not JSON");
+    return true;
+  });
+});

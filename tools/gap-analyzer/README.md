@@ -1,0 +1,82 @@
+# Evidence-first gap analyzer
+
+A Node.js CLI using Copilot CLI to analyze a supplied diagnostic difference. The evaluator compares its answer with an independently reviewed case. This is an initial development corpus and runner, not a certified analyzer or a full-spec validation tool.
+
+## Run
+
+Requires Node.js 22 or later and an authenticated Copilot CLI. No npm dependencies are needed. Model calls consume your Copilot allowance.
+
+```powershell
+npm test
+New-Item -ItemType Directory -Path runs\example\results -Force
+npm run gap -- analyze cases\default-response-spectral-selector.json --out runs\example\results\selector.json
+npm run gap -- analyze cases\default-response-keyvault-source-only.json --out runs\example\results\keyvault.json
+npm run gap -- evaluate cases --results runs\example\results --out runs\example\evaluation.json
+```
+
+Each output path must be new and its parent directory must exist. Failures retain an error receipt when a Copilot execution started; they do not become "insufficient evidence" answers. Use a separate results directory for each run.
+
+If `copilot` resolves to a Windows shim that cannot launch the underlying command, select the standalone executable explicitly:
+
+```powershell
+npm run gap -- analyze cases\default-response-spectral-selector.json --out runs\example\results\selector.json --copilot "$env:LOCALAPPDATA\GitHubCopilotCLI\copilot.exe"
+```
+
+The adapter supplies the evidence in `--prompt`, starts in an empty temporary directory, disables custom instructions and built-in MCPs, and exposes no tools. It disables auto-updates and account history sync for the call. It does **not** promise no local Copilot session persistence, no server-side retention, or complete isolation from all user configuration. The result records CLI version, timestamps, input and prompt hashes, and raw output. The configured model is used; actual model identity is not captured.
+
+Private inputs are rejected by this adapter. Private case storage and model execution require a separately approved private environment; never commit private cases or results to this public repository. `runs` is ignored by Git, but that is not a confidentiality boundary.
+
+## Case contract
+
+The two JSON files in `cases` were extracted from [PR #6038](https://github.com/Azure/typespec-azure/pull/6038)'s pinned public evidence. They retain the historical candidate and rule ID, not the current PR's renamed rule. Both new reference answers are **pending human review**; the original report's agent review does not approve these encoded cases.
+
+For each real gap, save:
+
+| Field | Purpose |
+| --- | --- |
+| `caseId`, `rule`, `spec`, `visibility` | Stable identity, historical inputs and confidentiality |
+| `observedGap` | Objective direction, description and raw counts; no inferred cause |
+| `evidence` | Named source, precise locator and an excerpt the analyzer can actually read |
+| `reference.expectedClassification` | Expected cause, affected side and decision status |
+| `reference.correctExplanation` | Short human-approved reference answer |
+| `reference.supportingEvidence` | Evidence IDs necessary to establish that answer |
+| `reference.wrongButPlausibleExplanation` | Misleading explanations the answer reviewer must check |
+| `reference.humanJudgmentRequired`, `confidence` | Policy decision requirement and reference certainty |
+| `reference.reviewStatus`, `reviewedBy`, `provenance` | Reference approval and origin; never invent a reviewer |
+
+Use the existing cases as format examples. The runner validates field names and evidence IDs. A source URL is provenance, not proof of its contents: provide the necessary excerpt and review its accuracy against the pinned source. Store interpretations in the reference, not in the observed gap or raw evidence.
+
+The cause taxonomy is intentionally small: implementation bug, resource resolution difference, representation difference, rule semantic difference, suppression difference, environment problem, and expected behavior. Causes use snake-case identifiers in JSON. `affectedSide` prevents a Swagger defect being mislabeled as a TypeSpec defect.
+
+Distinguish population/representation differences from intentionally different checks on corresponding targets. Resource resolution requires actual resource-identity evidence, not a resource-shaped path. An implementation bug requires evidence of violating the intended check; additional native diagnostics alone do not establish one. Suppression and environment classifications require effective settings or execution evidence. For a difference without a demonstrated faulty side, use `neither`; `unknown` is for insufficient evidence.
+
+Decision status is separate: `classified`, `human_judgment_required`, or `insufficient_evidence`. Insufficient evidence requires a null cause, unknown affected side, low confidence, and a description of missing evidence. Confidence is self-reported, not calibrated.
+
+## Blind evaluation and review
+
+`analyze` strips the entire reference before making the model call. It validates JSON and evidence citations but cannot establish that a cited excerpt actually supports a claim.
+
+`evaluate` checks input identity, expected cause, affected side, status, and necessary evidence citations. It reports automated mismatches even when a reference is pending review. Matching a label and citing the right IDs do **not** prove the explanation is correct.
+
+Review the reference first, then set `reference.reviewStatus` to `reviewed` and record the actual approving reviewer in `reviewedBy`. Separately review each answer against the facts, short reference explanation, misleading explanations, and uncertainty requirements. A correct answer need not use identical wording, but must not invent evidence, misattribute the defect, force parity, or settle an unresolved rollout decision.
+
+To record an answer review, use the hashes from the evaluation report in a local JSON file keyed by case ID:
+
+```json
+{
+  "<caseId>": {
+    "inputSha256": "<from evaluation>",
+    "referenceSha256": "<from evaluation>",
+    "analysisSha256": "<from evaluation>",
+    "verdict": "correct",
+    "reviewedBy": "<actual reviewer>",
+    "explanation": "<why the answer is correct, including misleading alternatives>"
+  }
+}
+```
+
+Rerun evaluation with `--reviews <reviews.json>` and a new `--out` path. Review hashes bind approval to the exact input, reference and answer; stale approvals are rejected. `passed` requires a reviewed reference, all automated checks, and a correct human explanation review. A human evaluation review is distinct from the domain-policy decision recorded by `humanJudgmentRequired`.
+
+Exit codes: `0` means the analysis command completed or all evaluated cases passed; `1` means an invalid input or execution error; `2` means evaluation contains failures, missing results, or outstanding reviews. Read the per-case statuses rather than treating exit code `0` from `analyze` as proof of correctness.
+
+Keep synthetic controls in tests, not in migration counts. Grow the development corpus from verified real cases; reserve a separately reviewed holdout set before making claims about general analyzer reliability.

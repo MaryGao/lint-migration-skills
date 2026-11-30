@@ -21,6 +21,8 @@ Full means the eligible population in the specified repository, with the selecti
 
 Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
 
+When working from this repository, use the [executable gap analyzer and evaluator](../../../tools/gap-analyzer/README.md) to test evidence-backed cases. The adapter currently accepts only public inputs. If the skill is installed alone or the runner cannot be used, follow the shared analysis method manually; never substitute an unverified analyzer answer for case evidence.
+
 Whenever you push a TypeSpec rule rename to an existing implementation PR, update and verify the [PR title](references/pr-and-ci.md#pr-title-and-description) in the same update. Do not wait for the PR to be ready.
 
 Record task membership and decisions, workflow and target repository, selected population, scoped approvals, specs and tool revisions, candidate source and artifact identity, run outputs, report locations, and PR head/check links in the task's working records. Do not ask again for an approval that clearly covers the current step and scope. If scope or semantics change materially, return to the affected gate; reuse evidence only for claims it still supports. Never treat missing data, a failed run, or an approval to access a tool as approval to proceed.

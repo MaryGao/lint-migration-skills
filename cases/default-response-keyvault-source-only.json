@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "caseId": "default-response-keyvault-source-only",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["RequiredDefaultResponse"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/missing-default-response",
+    "candidateRevision": "071afdea846ea0898e03a4d59f2c67bfa5a68266"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
+    "apiVersion": "2026-06-01-preview"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "description": "Saved RequiredDefaultResponse findings: 0. The historical TypeSpec candidate reports four missing-default-response diagnostics on back-compatible.tsp operations at lines 217, 237, 259 and 284.",
+    "swaggerCount": 0,
+    "typespecCount": 4
+  },
+  "evidence": [
+    {
+      "id": "operation-audit",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/f229d92d3bd83c7e6923bc582143e0d45d77ee9c/migration-evidence/default-response-6015-6017/validation/full/evidence/correspondence/specification--keyvault--resource-manager--Microsoft.KeyVault--KeyVault.json",
+      "locator": "/correspondence/*/operation and /correspondence/*/savedCandidates; selected fields",
+      "excerpt": "[{\"name\":\".VaultsGetDeletedCustomized\",\"line\":217,\"sourceFile\":\"back-compatible.tsp\",\"serviceOperation\":false,\"verb\":\"get\",\"statuses\":[200],\"savedCandidates\":[]},{\"name\":\".VaultsPurgeDeletedCustomized\",\"line\":237,\"sourceFile\":\"back-compatible.tsp\",\"serviceOperation\":false,\"verb\":\"post\",\"statuses\":[204],\"savedCandidates\":[]},{\"name\":\".ManagedHsmsGetDeletedCustomized\",\"line\":259,\"sourceFile\":\"back-compatible.tsp\",\"serviceOperation\":false,\"verb\":\"get\",\"statuses\":[200],\"savedCandidates\":[]},{\"name\":\".ManagedHsmsPurgeDeletedCustomized\",\"line\":284,\"sourceFile\":\"back-compatible.tsp\",\"serviceOperation\":false,\"verb\":\"post\",\"statuses\":[204],\"savedCandidates\":[]}]"
+    },
+    {
+      "id": "native-predicate",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/071afdea846ea0898e03a4d59f2c67bfa5a68266/packages/typespec-azure-resource-manager/src/rules/missing-default-response.ts",
+      "locator": "create(context).operation listener",
+      "excerpt": "The operation listener skips isTemplateDeclarationOrInstance(operation) and isTemplatedInterfaceOperation(operation). It calls getResponsesForOperation(context.program, operation) and reports when !responses.some((response) => response.statusCodes === \"*\"). This implementation has no HTTP-service-membership filter."
+    },
+    {
+      "id": "execution-context",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/f229d92d3bd83c7e6923bc582143e0d45d77ee9c/migration-evidence/default-response-6015-6017/validation/full/README.md",
+      "locator": "sections 1, 3 and 4; factual execution and boundary excerpts",
+      "excerpt": "Native execution used target-only activation, source traversal and retained source suppressions at candidate 071afdea846ea0898e03a4d59f2c67bfa5a68266. Saved production Swagger observations were reused, not regenerated or rerun. Both Swagger members were registered in 649 successful historical executions across 487 projects. Default activation, fresh emission and selected-version projection were not assessed."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "representation_difference",
+      "affectedSide": "neither",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "The four findings target concrete non-service SDK compatibility declarations traversed by the native source listener. The operation audit records no saved Swagger counterparts, so these are not four additional saved-wire fallback defects or demonstrated Swagger false negatives. Whether the policy should include these source declarations is an unresolved rollout decision.",
+    "supportingEvidence": ["operation-audit", "native-predicate", "execution-context"],
+    "wrongButPlausibleExplanation": [
+      "Swagger missed four emitted service operations because its response-key selector is broken.",
+      "These are confirmed TypeSpec false positives and the rule must filter them out.",
+      "The saved Swagger rule was never run, so its zero count can be ignored."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "high",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Imported from PR Azure/typespec-azure#6038's public report at evidence revision f229d92d3bd83c7e6923bc582143e0d45d77ee9c. The original report records an independent agent evidence review, not human approval of this newly encoded case. The historical tested rule ID is retained; this is not a claim about the current PR head."
+  }
+}

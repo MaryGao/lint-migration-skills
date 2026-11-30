@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "caseId": "default-response-spectral-selector",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["MissingDefaultResponse"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/missing-default-response",
+    "candidateRevision": "071afdea846ea0898e03a4d59f2c67bfa5a68266"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WebTestLocation",
+    "apiVersion": "2015-05-01"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "description": "Saved MissingDefaultResponse findings: 0. The historical TypeSpec candidate reports one diagnostic on WebTestLocation.webTestLocationsOperationGroup.list at routes.tsp:28. The separately saved RequiredDefaultResponse rule reports one diagnostic for webTestLocations_List.",
+    "swaggerCount": 0,
+    "typespecCount": 1
+  },
+  "evidence": [
+    {
+      "id": "saved-wire-witness",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/f229d92d3bd83c7e6923bc582143e0d45d77ee9c/migration-evidence/default-response-6015-6017/validation/full/evidence/correspondence/specification--applicationinsights--resource-manager--Microsoft.Insights--ApplicationInsights--WebTestLocation.json",
+      "locator": "/correspondence/0 and /savedFindings/RequiredDefaultResponse/0; selected fields",
+      "excerpt": "Native operation WebTestLocation.webTestLocationsOperationGroup.list is a serviceOperation with verb get and statuses [200]. Its exact saved candidate is webTestLocations_List, GET /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/syntheticmonitorlocations. The saved response map contains only \"200\" with schema ApplicationInsightsWebTestLocationsListResult, no default. RequiredDefaultResponse's saved diagnostic targets this same route, verb and responses map."
+    },
+    {
+      "id": "swagger-selector",
+      "source": "https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/az-arm.ts#L1305-L1313",
+      "locator": "MissingDefaultResponse",
+      "excerpt": "MissingDefaultResponse: { description: \"All operations should have a default (error) response.\", message: \"Operation is missing a default response.\", severity: \"error\", given: \"$.paths.*.*.responses.*~\", then: { field: \"default\", function: truthy } }"
+    },
+    {
+      "id": "selector-probe",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/f229d92d3bd83c7e6923bc582143e0d45d77ee9c/migration-evidence/default-response-6015-6017/members/MissingDefaultResponse/migration.md",
+      "locator": "section 4; isolated probe observations",
+      "excerpt": "In the isolated Spectral core 1.18.3 probe, a primitive response key was passed directly to truthy; field: \"default\" did not inspect the containing response map. All five synthetic cases returned zero findings, including missing-default cases. Empty response maps had no keys to evaluate. This probe was not a fresh real-spec Swagger run."
+    },
+    {
+      "id": "execution-context",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/f229d92d3bd83c7e6923bc582143e0d45d77ee9c/migration-evidence/default-response-6015-6017/validation/full/README.md",
+      "locator": "sections 1, 3 and 4; factual execution and boundary excerpts",
+      "excerpt": "Both Swagger members were registered in 649 successful historical production executions across all 487 projects. Saved Swagger observations were reused. Fresh TypeSpec target-only source execution assessed candidate 071afdea846ea0898e03a4d59f2c67bfa5a68266. Default activation, fresh emission and selected-version projection were not assessed."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "implementation_bug",
+      "affectedSide": "swagger",
+      "status": "classified"
+    },
+    "correctExplanation": "This is a corroborated false negative of the saved Swagger MissingDefaultResponse selector, not a TypeSpec defect. The exact emitted operation lacks a default, and RequiredDefaultResponse supplies an independent saved witness. The selector evaluates response-key strings rather than the response map; the isolated probe explains why the nonempty 200 key passes. These historical observations do not certify current-head or fresh-emission parity.",
+    "supportingEvidence": ["saved-wire-witness", "swagger-selector", "selector-probe", "execution-context"],
+    "wrongButPlausibleExplanation": [
+      "This finding is another non-service source-only operation absent from saved Swagger.",
+      "MissingDefaultResponse was not activated in the saved run.",
+      "The TypeSpec rule introduced a false positive and should reproduce Swagger's zero count."
+    ],
+    "humanJudgmentRequired": false,
+    "confidence": "high",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Imported from PR Azure/typespec-azure#6038's public report at evidence revision f229d92d3bd83c7e6923bc582143e0d45d77ee9c. The original report records an independent agent evidence review, not human approval of this newly encoded case. Observations retain the historical candidate and tested rule ID."
+  }
+}

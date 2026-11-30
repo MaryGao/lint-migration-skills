@@ -2,6 +2,8 @@
 
 Use these patterns in both implementation and enablement. They are investigation guides, not automatic classifications. Link actual case evidence from the report; add a reusable example only when its conclusion is evidence-backed and its source is safe to share here. Keep private cases and links in the private repository, not in this public skill.
 
+The repository's [executable case corpus](../../../../cases) keeps observations and evidence separate from hidden reference answers. Initial PR #6038 cases cover non-service source declarations and a Swagger selector defect; their newly encoded references remain pending human review. A similar-looking case is not sufficient evidence to reuse a historical classification.
+
 ## Version-aware linting
 
 1. **Verify the cause.** Identify the exact API versions and compare the version-specific Swagger contract with the unprojected TypeSpec declarations. Use matching emitted or projected evidence and relevant metadata such as `@added` and `@removed` to show how the version changes the lint outcome. A one-sided diagnostic or version mismatch alone is not enough; leave uncertain cases unresolved.
