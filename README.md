@@ -1,15 +1,13 @@
 # Lint Migration Skills
 
-This repository contains agent skills for migrating Azure Swagger lint rules to native TypeSpec rules and validating their coverage.
+This repository contains an agent skill for implementing Azure Swagger lint rules in TypeSpec, enabling migrated rules in spec repositories, and analyzing coverage gaps.
 
 ## Available skills
 
-- [Swagger-to-TypeSpec lint migration](.github/skills/swagger-to-typespec-lint-migration/SKILL.md) — approval-gated workflow for rule intake, implementation, paired validation, gap analysis, and PR delivery.
+- [Swagger-to-TypeSpec lint migration](.github/skills/swagger-to-typespec-lint-migration/SKILL.md) — implementation and public/private enablement workflows with shared paired validation and gap analysis.
 
-The skill's `references` directory contains the detailed guidance for planning and implementation, paired validation, gap analysis, reviewer guidance, and PR delivery.
+The skill's `references` directory contains workflow guidance, validation and gap-analysis methods, investigation patterns, reviewer guidance, and PR delivery guidance.
 
 ## Using the skill
 
 Copy `.github/skills/swagger-to-typespec-lint-migration` into the skills directory used by your agent. Start with the skill's `SKILL.md`; it directs you to the reference for the current phase.
-
-Work in progress: implementation and enablement workflows, with a shared gap-analysis method, are being refined.

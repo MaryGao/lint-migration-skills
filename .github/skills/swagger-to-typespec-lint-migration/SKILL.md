@@ -1,30 +1,28 @@
 ---
 name: swagger-to-typespec-lint-migration
-description: Migrate a Swagger lint rule or a group of rules to native TypeSpec. Use for rule intake, approval-gated implementation, scoped Swagger and TypeSpec comparison, migration evidence, and PR delivery through CI.
+description: Implement and enable migrated Swagger lint rules in TypeSpec. Use for rule intake, implementation and enablement PRs, scoped paired validation, shared gap analysis, and evidence-backed delivery.
 ---
 
 # Swagger-to-TypeSpec lint migration
 
-Work on one rule or explicitly grouped set of rules at a time. Start from the user's task brief. Read only the reference for the current phase and any reference it calls for. Resume at the first incomplete phase using the recorded approvals, revisions, and artifacts.
+Work on one rule or explicitly grouped set of rules at a time. Start from the user's task brief and identify the workflow, target repository, and rule category. Read only the references for that workflow and the shared steps it needs. Resume at the first incomplete step using recorded approvals, revisions, and artifacts.
 
-For every rule, read the [Tim and Mark reviewer checklist](references/reviewer-guidance.md) before designing or editing, apply it while coding, and revisit it when reviewing the diff and after substantive fixes.
-
-Whenever you push a TypeSpec rule rename to an existing PR, update and verify the [PR title](references/pr-and-ci.md#pr-title-and-description) in the same update. Do not wait for the PR to be ready.
-
-| Phase | Deliverable | Gate |
+| Workflow | PR and comparison target | Required gap report |
 | --- | --- | --- |
-| 1. Scope and plan | Behavior mapping, proposed owner and rule name, focused test plan, comparison scope | Present the plan and stop for approval before implementation. |
-| 2. Implement and prepare a draft PR | Rule or existing-rule change, focused tests and docs, draft PR | No real-spec validation during preparation. Stop for the user's PR review and pilot approval. |
-| 3. Run a paired pilot | One comparison report per representative project, with both linter results | Stay within the approved pilot population. |
-| 4. Review the gaps | Evidence-backed differences, unresolved findings, and proposed actions | Present the pilot findings and stop for approval before expanding. |
-| 5. Validate the approved full scope | Reconciled migration report and linked evidence from both linters | Full means the approved population for this rule, not automatically the whole repository. |
-| 6. Deliver and monitor CI | PR body with the gap summary, verified checks on the latest head | When the user explicitly says the PR is ready, check and correct its title and description before marking it ready; apply the standard title unless explicitly overridden. Fix attributable failures. Do not start the next group without approval. |
+| Implementation | Implement in `typespec-azure`; compare against public spec repository `main` | Resource rules: suitable-services population. Non-resource rules: full public population. |
+| Public enablement | Enable in a PR targeting public spec repository `main` | Resource rules: full public population. Non-resource rules: no full report required. |
+| Private enablement | Enable in the private `PRaaSMaster` repository | Full private population for all rules; keep the report and private evidence in the private repository. |
 
-- [Phases 1 and 2: Plan and implement](references/plan-and-implement.md)
-- [Phases 3 and 5: Run paired validation](references/paired-validation.md)
-- [Phases 4 and 5: Analyze and report](references/gap-analysis.md)
-- [Phase 6: Deliver the PR and monitor CI](references/pr-and-ci.md)
+Full means the eligible population in the specified repository, with the selection inventory and unassessed entries recorded; it does not mean the suitable-services subset. For implementation resource rules, use the suitable-services list instead. A narrower scope is not a full report; disclose and obtain approval for any exception. Mixed groups must meet the applicable requirement for each rule.
 
-Record the task membership and decisions, approved populations, current phase, scoped approval receipts, specs and tool revisions, candidate source and artifact identity, run outputs, and PR head/check links in the task's working records. Do not ask again for an approval that clearly covers the current phase and scope. If scope or semantics change materially, return to the affected gate; reuse evidence only for claims it still supports. Never treat missing data, a failed run, or an approval to access a tool as approval to proceed.
+**Implementation:** plan and obtain approval; implement and prepare a PR; run the required comparison and publish its migration report; obtain PR review and resolve comments; refresh affected evidence if the candidate, inputs, or conclusions change. Follow [plan and implement](references/plan-and-implement.md) and [PR and CI](references/pr-and-ci.md). Before designing or editing a rule, read the [Tim and Mark reviewer checklist](references/reviewer-guidance.md), apply it while coding, and revisit it when reviewing the diff and after substantive fixes.
+
+**Enablement:** verify the rule and package, prepare the enablement PR, run any required comparison and report, then handle review and CI. Follow [enablement](references/enablement.md). Public non-resource enablement still needs normal PR checks and review, but not a full gap report unless requested.
+
+Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
+
+Whenever you push a TypeSpec rule rename to an existing implementation PR, update and verify the [PR title](references/pr-and-ci.md#pr-title-and-description) in the same update. Do not wait for the PR to be ready.
+
+Record task membership and decisions, workflow and target repository, selected population, scoped approvals, specs and tool revisions, candidate source and artifact identity, run outputs, report locations, and PR head/check links in the task's working records. Do not ask again for an approval that clearly covers the current step and scope. If scope or semantics change materially, return to the affected gate; reuse evidence only for claims it still supports. Never treat missing data, a failed run, or an approval to access a tool as approval to proceed.
 
 If work is blocked, report the exact prerequisite or failing step and what remains unassessed. Do not substitute broader validation, change lint policy to equalize counts, or move to the next task to bypass a blocker.

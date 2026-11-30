@@ -1,8 +1,10 @@
-# Phase 6: Deliver the PR and monitor CI
+# Implementation PR: deliver and monitor CI
+
+This reference describes the `typespec-azure` implementation PR. For spec-repository enablement, follow [enablement](enablement.md) and the target repository's PR conventions rather than applying the implementation PR template automatically.
 
 ## PR title and description
 
-- **Draft:** Use the title in the task brief or a short descriptive title. Keep that title during review, validation, and CI fixes unless the rule is renamed.
+- **Draft:** Use the title in the task brief or a short descriptive title. Keep that title during validation, review, and CI fixes unless the rule is renamed.
 - **Rule rename:** Whenever you push a renamed TypeSpec rule to an existing PR, update the PR title to include the new unqualified rule name, then read the title back from GitHub. Preserve the rest of the title and the PR's draft or ready state. Do not wait for a readiness change.
 - **Ready for review:** When the user explicitly says the PR is ready or asks to mark it ready, read the current PR title and full description from GitHub and check both against this reference before changing its readiness. Correct any mismatches, read them back, and then mark the PR ready. Use `[Swagger Linter Migration] <SwaggerRuleId> -> <TypeSpecRuleName>` for the title and the final unqualified TypeSpec rule name. For many-to-one migrations, join the original IDs with `+` in the frozen group order. Follow an explicit override for the ready title, but don't treat a draft title as one. Passing checks or approval to run validation does not authorize applying the ready title or changing readiness.
 
