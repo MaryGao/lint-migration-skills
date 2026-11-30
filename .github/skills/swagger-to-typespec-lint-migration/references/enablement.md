@@ -16,6 +16,8 @@ Enable one migrated rule or an explicitly grouped set in the requested public or
 
 Where comparison is required or approved, use [paired validation](paired-validation.md) and [gap analysis](gap-analysis.md). Pin the spec baseline and the enablement PR candidate, identify how both linters' inputs correspond, and report unassessed entries. Verify the candidate's actual rule activation; do not substitute a different build or configuration.
 
+For private enablement, consult the same [shared case set](gap-analysis-cases.md#using-the-case-set) used for public work, plus previously approved cases from the authorized private corpus when available. Neither case set replaces the full private comparison or evidence for the current finding.
+
 ## Review and refresh
 
 Make required reports available to reviewers, resolve review comments, and monitor the latest PR head's required checks. If review or CI changes affect the rule package, enablement configuration, inputs, or conclusions, rerun affected validation and refresh the report and PR summary. Preserve unresolved findings and blockers rather than claiming successful coverage or completion.

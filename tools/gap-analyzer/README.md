@@ -32,6 +32,8 @@ The cases include evidence from [PR #6038](https://github.com/Azure/typespec-azu
 
 All imported references are **pending human review**. Historical comments and a past agent evidence review do not approve these newly encoded case answers.
 
+Private enablement uses this public corpus as a read-only reference, plus an authorized private corpus for cases from the private repository. Use the same case format and review process for both. Evaluate public and private corpora separately: `evaluate` works locally with saved result JSON, but `analyze` with the bundled Copilot adapter accepts public cases only. If there is no approved private execution backend, review private gaps manually. Keep private evaluation inputs and outputs in authorized private storage.
+
 For each real gap, save:
 
 | Field | Purpose |

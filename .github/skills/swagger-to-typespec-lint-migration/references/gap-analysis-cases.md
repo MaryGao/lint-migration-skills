@@ -2,7 +2,11 @@
 
 Use these patterns in both implementation and enablement. They are investigation guides, not automatic classifications. Link actual case evidence from the report; add a reusable example only when its conclusion is evidence-backed and its source is safe to share here. Keep private cases and links in the private repository, not in this public skill.
 
-The repository's [executable case corpus](../../../../cases) keeps observations and evidence separate from hidden reference answers. Initial PR #6038 cases cover non-service source declarations and a Swagger selector defect; their newly encoded references remain pending human review. A similar-looking case is not sufficient evidence to reuse a historical classification.
+## Using the case set
+
+Use the [shared public case set](https://github.com/MaryGao/lint-migration-skills/tree/main/cases) for implementation and both public and private enablement. Consult relevant cases for what to check and which plausible explanations to rule out. A draft reference is not an approved answer, and even an approved historical case does not classify a new finding without evidence. Keep reference answers out of blind evaluation inputs.
+
+Private enablement can read the public corpus at a pinned revision and use its own authorized private cases alongside it. Keep the public corpus read-only in this workflow. Capture approved private cases into the private corpus only; never send private inputs to the public Copilot adapter or copy private evidence, results, or approvals back to the public repository.
 
 ## Version-aware linting
 
