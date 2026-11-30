@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-unregistered-resource",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "swagger_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: eighteen differing model/project groups. This entry uses Snapshot as a representative legacy-resource example; the full category also includes response models and cases with uncertain attribution.",
+    "description": "The historical comparison records Swagger-only findings for models not resolved as ARM resources by the tested TypeSpec rule. The Snapshot model is linked as one legacy-resource example.",
+    "swaggerCount": 18,
+    "typespecCount": 0
+  },
+  "evidence": [
+    {
+      "id": "historical-category",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6579895882",
+      "locator": "Case 3 summary and Snapshot row",
+      "excerpt": "The historical comment reports eighteen fewer TypeSpec violations than Swagger. It says the group combines response models and legacy resource definitions, and explicitly cautions that not being registered does not necessarily mean a model is not an ARM resource. It identifies Snapshot as belonging to tracked legacy-authoring updates."
+    },
+    {
+      "id": "snapshot-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/appconfiguration/resource-manager/Microsoft.AppConfiguration/AppConfiguration/Snapshot.tsp#L16-L32",
+      "locator": "Snapshot declaration",
+      "excerpt": "Historical issue evidence links this declaration as a representative model in the not-registered category."
+    },
+    {
+      "id": "tracking-issue",
+      "source": "https://github.com/Azure/typespec-azure/issues/5919",
+      "locator": "Legacy-resource migration tracking",
+      "excerpt": "The historical case identifies #5919 as tracking confirmed legacy resource-authoring updates, including Snapshot. This link is evidence of tracked work, not by itself proof of intended rule behavior."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "resource_resolution_difference",
+      "affectedSide": "typespec",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "For the representative Snapshot case, the historical analysis attributes the TypeSpec-only absence to an ARM resource that is not registered/resolved by the tested TypeSpec model, with the legacy declaration tracked for migration. Registration failure alone does not establish that every item in the eighteen-case category is a true resource gap; inspect each model and its route before generalizing.",
+    "supportingEvidence": ["historical-category", "snapshot-source", "tracking-issue"],
+    "wrongButPlausibleExplanation": [
+      "Every one of the eighteen models is a confirmed ARM resource defect.",
+      "A resource-shaped type name proves Snapshot should be registered.",
+      "The TypeSpec linter ran zero times because its findings are absent."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 3 in PR #5904 and issue #5915 comment 6579895882, at specs revision 2cd3c5dd and candidate 0c55ac478. Representative only; human review must verify current intended registration and behavior."
+  }
+}

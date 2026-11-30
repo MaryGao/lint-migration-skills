@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-get-put-association",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/sql/resource-manager/Microsoft.Sql/SQL",
+    "apiVersion": "not captured for this grouped historical case"
+  },
+  "observedGap": {
+    "direction": "swagger_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: two differing model/project groups. SQL ImportExportExtensionsOperationResult is one representative; the other Automation case is separately associated with a TypeSpec resource-registration gap.",
+    "description": "The SQL PUT may return ImportExportExtensionsOperationResult, while instance GET returns OkResponse without a resource body. An existing LIST is registered in TypeSpec. Historical analysis says Swagger's GET-model association cannot associate the LIST with the PUT resource model.",
+    "swaggerCount": 2,
+    "typespecCount": 0
+  },
+  "evidence": [
+    {
+      "id": "historical-category",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6579895050",
+      "locator": "Case 2 summary and SQL row",
+      "excerpt": "The SQL row identifies the PUT response as a resource response or Accepted, the GET response as OkResponse without a resource body, and a registered LIST with ImportExportExtensionsOperationListResult. The historical analysis says Swagger's GET-model association cannot connect this PUT resource model to the LIST."
+    },
+    {
+      "id": "resource-model",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/sql/resource-manager/Microsoft.Sql/SQL/ImportExportExtensionsOperationResult.tsp#L18-L28",
+      "locator": "ImportExportExtensionsOperationResult resource model",
+      "excerpt": "Historical issue evidence identifies ImportExportExtensionsOperationResult as the impacted resource model."
+    },
+    {
+      "id": "get-put-list-operations",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/sql/resource-manager/Microsoft.Sql/SQL/ImportExportExtensionsOperationResult.tsp#L35-L66",
+      "locator": "GET, PUT and LIST operation declarations",
+      "excerpt": "Historical issue evidence records a GET returning OkResponse with no resource body, a PUT that can return the resource or Accepted, and a registered LIST returning ImportExportExtensionsOperationListResult."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "representation_difference",
+      "affectedSide": "swagger",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "The historical evidence indicates that Swagger's GET-response model association cannot see a resource body on this operation, although TypeSpec has an explicit resource declaration and LIST. This supports a representation/association difference, not absence of a LIST API. Whether this route and collection satisfy the intended rule policy requires review; the old categorized comparison is not a rerun on the refreshed PR.",
+    "supportingEvidence": ["historical-category", "resource-model", "get-put-list-operations"],
+    "wrongButPlausibleExplanation": [
+      "The service has no LIST operation.",
+      "TypeSpec failed to register the resource.",
+      "The SQL example is a direct-array response-shape case."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 2 in PR #5904; supporting details are in issue #5915 comment 6579895050. The issue notes that this is a GET/PUT association question and that the categorized results predate the refreshed PR."
+  }
+}

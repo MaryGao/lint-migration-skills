@@ -15,6 +15,8 @@
   },
   "observedGap": {
     "direction": "typespec_only",
+    "measurementUnit": "raw_diagnostics",
+    "scope": "One assessed API project at the frozen historical corpus and TypeSpec candidate; four native findings.",
     "description": "Saved RequiredDefaultResponse findings: 0. The historical TypeSpec candidate reports four missing-default-response diagnostics on back-compatible.tsp operations at lines 217, 237, 259 and 284.",
     "swaggerCount": 0,
     "typespecCount": 4

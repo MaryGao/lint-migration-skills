@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-vault-wide-collection",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: three model/project cases. ProtectionIntentResource is one representative; ServerConfiguration and HybridConnection are discussed in category 4 instead.",
+    "description": "ProtectionIntentResource is deeply nested under a vault. A plain-routed GET LIST returns a collection of the same model at a vault-wide path, not the instance's immediate-parent collection path. Historical comparison reports TypeSpec-only.",
+    "swaggerCount": 0,
+    "typespecCount": 3
+  },
+  "evidence": [
+    {
+      "id": "historical-case",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6581962410",
+      "locator": "Case 8 summary and ProtectionIntentResource row",
+      "excerpt": "The comment identifies a plain @route + @get + @list operation returning a collection of the same resource model. It says Swagger accepts the collection through model-level association, while TypeSpec requires immediate-parent or subscription-wide provider collection coverage. The report explicitly calls for review of vault-wide aggregate LIST policy."
+    },
+    {
+      "id": "resource-model",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/ProtectionIntentResource.tsp#L11-L34",
+      "locator": "ProtectionIntentResource model and instance path",
+      "excerpt": "Historical case evidence identifies the model as a deeply nested resource below a Recovery Services vault."
+    },
+    {
+      "id": "vault-list",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/routes.tsp#L108-L140",
+      "locator": "BackupProtectionIntent.list",
+      "excerpt": "Historical case evidence identifies an existing vault-wide list operation returning ProtectionIntentResource items."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "rule_semantic_difference",
+      "affectedSide": "neither",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "An existing vault-wide collection returns the corresponding resource model, but the implementations differ on whether it covers the deeply nested resource identity: Swagger accepts model-level association and TypeSpec requires a narrower collection scope. This is a scope-policy difference, not proof the API lacks a LIST operation. Confirm whether the aggregate route is intended to satisfy nested-resource coverage.",
+    "supportingEvidence": ["historical-case", "resource-model", "vault-list"],
+    "wrongButPlausibleExplanation": [
+      "The service has no LIST operation for ProtectionIntentResource.",
+      "The vault-wide LIST automatically proves complete coverage for every nested resource version.",
+      "TypeSpec needs an additional duplicate child LIST endpoint."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 8 in PR #5904 and issue #5915 comment 6581962410. The category requires per-identity and version review and is not rerun evidence for the refreshed PR."
+  }
+}

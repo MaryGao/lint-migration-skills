@@ -15,6 +15,8 @@
   },
   "observedGap": {
     "direction": "typespec_only",
+    "measurementUnit": "raw_diagnostics",
+    "scope": "One assessed emitted Swagger operation and its corresponding TypeSpec source operation.",
     "description": "Saved MissingDefaultResponse findings: 0. The historical TypeSpec candidate reports one diagnostic on WebTestLocation.webTestLocationsOperationGroup.list at routes.tsp:28. The separately saved RequiredDefaultResponse rule reports one diagnostic for webTestLocations_List.",
     "swaggerCount": 0,
     "typespecCount": 1

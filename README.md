@@ -16,4 +16,4 @@ Copy `.github/skills/swagger-to-typespec-lint-migration` into the skills directo
 
 The [executable analyzer and evaluation runner](tools/gap-analyzer/README.md) use Copilot CLI and evidence-linked cases. Requires Node.js 22 or later. Run `npm test` for local behavior checks.
 
-The initial cases come from PR #6038's migration evidence and await human reference review. Automated label and citation checks are not a substitute for reviewing the explanation.
+The initial cases come from historical PR #6038, #6093, and #5904 migration evidence and await human reference review. Automated label and citation checks are not a substitute for reviewing the explanation.

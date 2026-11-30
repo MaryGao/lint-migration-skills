@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-bare-array-response",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/iothub/resource-manager/Microsoft.Devices/IoTHub",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "swagger_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: five differing model/project groups. PrivateEndpointConnection is one representative; report also identifies VNet and SQL cases.",
+    "description": "The PrivateEndpointConnection LIST returns a direct array of PrivateEndpointConnection, with no object wrapper containing a value property. Historical comparison reports a Swagger finding and no TypeSpec finding.",
+    "swaggerCount": 5,
+    "typespecCount": 0
+  },
+  "evidence": [
+    {
+      "id": "historical-category",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6580741137",
+      "locator": "Case 5 summary and PrivateEndpointConnection example",
+      "excerpt": "The comment says the direct-array response contains list items but has no top-level schema.$ref or value wrapper. It records that the TypeSpec rule accepts a registered GET LIST, while Swagger response discovery and fallback require a referenced or wrapped collection. It separately asks reviewers to verify API response shape."
+    },
+    {
+      "id": "list-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/iothub/resource-manager/Microsoft.Devices/IoTHub/PrivateEndpointConnection.tsp#L95-L103",
+      "locator": "PrivateEndpointConnection LIST",
+      "excerpt": "The linked operation returns ArmResponse<PrivateEndpointConnection[]> directly."
+    },
+    {
+      "id": "swagger-discovery",
+      "source": "https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/utilities/arm-helper.ts#L226-L234",
+      "locator": "Response discovery helper",
+      "excerpt": "The historical analysis identifies this helper as indexing collections through a top-level schema.$ref, which the direct array response does not provide."
+    },
+    {
+      "id": "swagger-fallback",
+      "source": "https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/utilities/arm-helper.ts#L560-L580",
+      "locator": "Collection schema fallback",
+      "excerpt": "The historical analysis says the fallback checks for a wrapper with properties.value containing resource references."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "implementation_bug",
+      "affectedSide": "swagger",
+      "status": "classified"
+    },
+    "correctExplanation": "For the missing-LIST behavior, this exact operation is GET/list and returns an array of the resource model, but Swagger's discovery path does not index a top-level array as a collection. That supports a Swagger association false positive for this rule. This does not decide the separate question of whether the service's response envelope meets API design guidance; do not generalize this case to other category members without checking their response contracts.",
+    "supportingEvidence": ["historical-category", "list-source", "swagger-discovery", "swagger-fallback"],
+    "wrongButPlausibleExplanation": [
+      "No list operation exists.",
+      "The TypeSpec warning is a false negative because every Azure LIST must use a value wrapper.",
+      "All five category cases have the same direct-array response."
+    ],
+    "humanJudgmentRequired": false,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 5 from PR #5904 and issue #5915 comment 6580741137. The comment contains replay and control results at the older candidate but requests separate API response-shape review. The case reference is a rule-specific interpretation awaiting review."
+  }
+}

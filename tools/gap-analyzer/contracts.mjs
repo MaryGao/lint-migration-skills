@@ -68,8 +68,10 @@ export function validateCase(value) {
   text(value.rule.candidateRevision, "rule.candidateRevision");
   object(value.spec, ["repository", "revision", "project", "apiVersion"], "spec");
   Object.entries(value.spec).forEach(([key, item]) => text(item, `spec.${key}`));
-  object(value.observedGap, ["direction", "description", "swaggerCount", "typespecCount"], "observedGap");
+  object(value.observedGap, ["direction", "measurementUnit", "scope", "description", "swaggerCount", "typespecCount"], "observedGap");
   choice(value.observedGap.direction, ["swagger_only", "typespec_only", "mixed"], "observedGap.direction");
+  choice(value.observedGap.measurementUnit, ["raw_diagnostics", "unique_source_warnings", "grouped_model_project_cases", "projects"], "observedGap.measurementUnit");
+  text(value.observedGap.scope, "observedGap.scope");
   text(value.observedGap.description, "observedGap.description");
   for (const key of ["swaggerCount", "typespecCount"]) {
     requireValue(Number.isSafeInteger(value.observedGap[key]) && value.observedGap[key] >= 0, `observedGap.${key}: expected nonnegative integer`);

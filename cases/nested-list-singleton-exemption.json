@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-singleton-exemption",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/containerservice/resource-manager/Microsoft.ContainerService/aks",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "swagger_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: thirteen model/project groups across seven projects. AgentPoolUpgradeProfile is one representative.",
+    "description": "AgentPoolUpgradeProfile is declared with @singleton(\"default\") and has an instance route ending in /agentPools/{agentPoolName}/upgradeProfiles/default. The historical TypeSpec implementation skips resolved singleton resources; Swagger's matcher accepts the literal default segment and reports missing LIST association.",
+    "swaggerCount": 13,
+    "typespecCount": 0
+  },
+  "evidence": [
+    {
+      "id": "historical-case",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6581103447",
+      "locator": "Case 7 explanation and AgentPoolUpgradeProfile example",
+      "excerpt": "The comment says the tested TypeSpec rule skips resources with resolved singleton metadata, while Swagger accepts literal /default and parameterized resource segments. It gives AgentPoolUpgradeProfile as an example with @singleton(\"default\") and notes the remaining question is whether the blanket TypeSpec singleton exemption is intended."
+    },
+    {
+      "id": "singleton-model",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/containerservice/resource-manager/Microsoft.ContainerService/aks/AgentPoolUpgradeProfile.tsp#L18-L33",
+      "locator": "AgentPoolUpgradeProfile singleton declaration",
+      "excerpt": "The historical report identifies AgentPoolUpgradeProfile as a singleton whose instance route ends in /agentPools/{agentPoolName}/upgradeProfiles/default."
+    },
+    {
+      "id": "tested-rule",
+      "source": "https://github.com/Azure/typespec-azure/blob/0c55ac4788631e3b5aca23b3707796072babe194/packages/typespec-azure-resource-manager/src/rules/nested-resources-must-have-list-operation.ts#L41-L48",
+      "locator": "Singleton handling in tested TypeSpec rule",
+      "excerpt": "The historical case records that the tested implementation skips resources when resolved singleton metadata is defined."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "rule_semantic_difference",
+      "affectedSide": "neither",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "The compared implementations apply different singleton policies: TypeSpec exempts a resolved singleton, whereas the Swagger path matcher recognizes this literal default route and reports it. The evidence establishes the behavior difference, not which policy should govern the migration. Confirm the intended singleton exemption before calling either output a defect.",
+    "supportingEvidence": ["historical-case", "singleton-model", "tested-rule"],
+    "wrongButPlausibleExplanation": [
+      "All thirteen Swagger warnings are confirmed spec defects.",
+      "TypeSpec failed to register AgentPoolUpgradeProfile as an ARM resource.",
+      "Swagger ignores all singleton routes."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 7 from PR #5904 and issue #5915 comment 6581103447. Its conclusion remains a policy question and counts are not rerun results for the refreshed PR."
+  }
+}

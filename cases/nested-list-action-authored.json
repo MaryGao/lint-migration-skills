@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-action-authored",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/app/resource-manager/Microsoft.App/ContainerApps",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: seven model/project groups. AuthConfig is one representative with a correctly typed collection; the report says other cases include non-paged or differently scoped responses.",
+    "description": "The AuthConfig LIST is authored as an action on ContainerApp and returns an AuthConfigCollection containing AuthConfig items. The historical comparison reports this as TypeSpec-only.",
+    "swaggerCount": 0,
+    "typespecCount": 7
+  },
+  "evidence": [
+    {
+      "id": "historical-category",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6580506167",
+      "locator": "Case 4 summary and AuthConfig example",
+      "excerpt": "The historical comment reports seven TypeSpec-only cases. For AuthConfig, it says a GET collection exists at the container-app authConfigs route and returns AuthConfig items, but is authored as an action on ContainerApp rather than a registered LIST of AuthConfig. It distinguishes this from different-item-model cases."
+    },
+    {
+      "id": "authconfig-resource",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/app/resource-manager/Microsoft.App/ContainerApps/ContainerAppsAuthConfig.tsp#L16-L32",
+      "locator": "AuthConfig model declaration",
+      "excerpt": "Historical issue evidence identifies AuthConfig as the resource model for the listed collection."
+    },
+    {
+      "id": "authconfig-action",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/app/resource-manager/Microsoft.App/ContainerApps/ContainerAppsAuthConfig.tsp#L51-L63",
+      "locator": "listByContainerApp operation",
+      "excerpt": "The operation is authored with @get, @list and @action(\"authConfigs\"), and returns ArmResponse<AuthConfigCollection>."
+    },
+    {
+      "id": "collection-model",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/app/resource-manager/Microsoft.App/ContainerApps/models.tsp#L955",
+      "locator": "AuthConfigCollection definition",
+      "excerpt": "Historical issue evidence identifies AuthConfigCollection as containing AuthConfig items."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "rule_semantic_difference",
+      "affectedSide": "typespec",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "The representative has a GET collection returning the resource model, but its operation is action-authored and the tested TypeSpec rule does not associate it as a registered resource LIST. Whether action-authored collection GETs should satisfy this rule is an explicit policy decision. Do not infer the other six cases share this response shape or need duplicate endpoints.",
+    "supportingEvidence": ["historical-category", "authconfig-resource", "authconfig-action", "collection-model"],
+    "wrongButPlausibleExplanation": [
+      "No GET collection exists.",
+      "The collection items use a different model from AuthConfig.",
+      "All seven action cases are valid resource LISTs and should be accepted without checking their scopes or response shapes."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 4 in PR #5904 and issue #5915 comment 6580506167. The comment says response shapes and scopes differ within the group; this is one representative only."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-resource-without-parent",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentLinkedStorageAccountApi",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "swagger_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "One differing model/project case in the historical comparison.",
+    "description": "Swagger reports the nested route as requiring LIST coverage. The TypeSpec model is registered through ProxyResource but has no declared @parentResource relationship; the TypeSpec rule uses declared parent metadata for nested-resource classification.",
+    "swaggerCount": 1,
+    "typespecCount": 0
+  },
+  "evidence": [
+    {
+      "id": "historical-case",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6580840083",
+      "locator": "Case 6 summary and ComponentLinkedStorageAccounts example",
+      "excerpt": "The historical comment distinguishes this from an unregistered model: ComponentLinkedStorageAccounts is registered through ProxyResource, has no @parentResource, and its URL is nested under an Application Insights component. It asks reviewers to confirm the intended parent relationship and spec declaration."
+    },
+    {
+      "id": "model-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentLinkedStorageAccountApi/ComponentLinkedStorageAccounts.tsp#L18-L27",
+      "locator": "ComponentLinkedStorageAccounts model",
+      "excerpt": "The model uses Azure.ResourceManager.ProxyResource<LinkedStorageAccountsProperties> with a ResourceNameParameter for the linkedStorageAccounts segment."
+    },
+    {
+      "id": "get-put-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentLinkedStorageAccountApi/ComponentLinkedStorageAccounts.tsp#L54-L66",
+      "locator": "GET and PUT operations",
+      "excerpt": "The historical comment links the GET and PUT operations for this nested model as the operations associated with the Swagger-only difference."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "resource_resolution_difference",
+      "affectedSide": "typespec",
+      "status": "human_judgment_required"
+    },
+    "correctExplanation": "The TypeSpec-side classification depends on declared parent metadata, while Swagger recognizes nesting from the path. The model is registered as a ProxyResource, so this is not the same as an unregistered resource. Whether the spec should declare the Application Insights component as the parent is a domain decision; do not infer that a new LIST API is needed.",
+    "supportingEvidence": ["historical-case", "model-source", "get-put-source"],
+    "wrongButPlausibleExplanation": [
+      "The model is not an ARM resource because TypeSpec does not classify it as nested.",
+      "Swagger proves the spec must add a second LIST endpoint.",
+      "This is the same case as an entirely unregistered legacy resource."
+    ],
+    "humanJudgmentRequired": true,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical case 6 from PR #5904 and issue #5915 comment 6580840083, at candidate 0c55ac478 and specs revision 2cd3c5dd. Parent ownership requires reviewer confirmation."
+  }
+}

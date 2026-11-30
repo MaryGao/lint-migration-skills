@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-mixed-template-identities",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement",
+    "apiVersion": "not captured for this historical grouped case"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category 2a reports seventeen cases across multiple groups. It uses an earlier PR revision and was explicitly marked for revalidation; TagDescriptionContract is one linked example.",
+    "description": "Historical report describes an existing LIST attached to one resolved identity while another identity for the same model and instance path remains uncovered in mixed standard/legacy templates.",
+    "swaggerCount": 0,
+    "typespecCount": 17
+  },
+  "evidence": [
+    {
+      "id": "historical-case",
+      "source": "https://github.com/Azure/typespec-azure/issues/5899#issuecomment-6580026430",
+      "locator": "Impact summary and TagDescriptionContract row",
+      "excerpt": "The comment reports seventeen more TypeSpec violations across nine projects. Its summary says an existing registered LIST is attached to one resolved identity while another identity for the same model and instance path remains uncovered; it says this does not mean a new LIST API is needed and calls for resource-name/template grouping review."
+    },
+    {
+      "id": "resource-template",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/TagDescriptionContract.tsp#L14-L26",
+      "locator": "TagDescriptionContract resource declaration",
+      "excerpt": "The linked historical example identifies TagDescriptionContract as the impacted model."
+    },
+    {
+      "id": "read-list-put-templates",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/TagDescriptionContract.tsp",
+      "locator": "ArmResourceRead line 74, ArmResourceListByParent line 148, CreateOrUpdateSync line 102",
+      "excerpt": "The historical case links a read template, a list-by-parent template and a create/update template on the same TagDescriptionContract model, plus a legacy operation declaration."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": null,
+      "affectedSide": "unknown",
+      "status": "insufficient_evidence"
+    },
+    "correctExplanation": "The historical analysis reports an identity/template grouping mismatch in mixed standard and legacy authoring, but explicitly says these seventeen cases require revalidation against the current draft. The evidence supplied here does not establish the current resolver output, whether the same API identity is involved, or whether the existing LIST covers the affected identity.",
+    "supportingEvidence": [],
+    "wrongButPlausibleExplanation": [
+      "The service needs a second LIST endpoint for each uncovered template.",
+      "The old TypeSpec-only count is confirmed to persist on the refreshed PR.",
+      "A read/list/put declaration on one model proves all identities are covered."
+    ],
+    "humanJudgmentRequired": false,
+    "confidence": "low",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category 2a in PR #5904 and issue #5899 comment 6580026430. The PR body explicitly marked this earlier-revision category for revalidation; no new run is claimed."
+  }
+}

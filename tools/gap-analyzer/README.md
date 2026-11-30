@@ -28,7 +28,9 @@ Private inputs are rejected by this adapter. Private case storage and model exec
 
 ## Case contract
 
-The two JSON files in `cases` were extracted from [PR #6038](https://github.com/Azure/typespec-azure/pull/6038)'s pinned public evidence. They retain the historical candidate and rule ID, not the current PR's renamed rule. Both new reference answers are **pending human review**; the original report's agent review does not approve these encoded cases.
+The cases include evidence from [PR #6038](https://github.com/Azure/typespec-azure/pull/6038), [PR #6093](https://github.com/Azure/typespec-azure/pull/6093), and the historical [PR #5904](https://github.com/Azure/typespec-azure/pull/5904) gap analysis. They retain the candidate/spec revisions and old rule identifiers actually used; they do not represent the current PR heads. PR #5904's grouped counts are explicitly marked as `grouped_model_project_cases`, not raw diagnostics or per-case labels; one example does not validate every item in its aggregate category. The mixed-template case is explicitly unresolved because it was marked for revalidation. PR #6093's selector case records its API-version and source-versus-emitted comparison limits.
+
+All imported references are **pending human review**. Historical comments and a past agent evidence review do not approve these newly encoded case answers.
 
 For each real gap, save:
 

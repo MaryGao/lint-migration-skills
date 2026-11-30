@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { analyzerInput, digest, validateAnalysis, validateCase } from "../tools/gap-analyzer/contracts.mjs";
 import { parseResponse, runCopilot } from "../tools/gap-analyzer/copilot.mjs";
@@ -29,6 +30,17 @@ function prediction(value, analysis = answer(value)) {
   return { schemaVersion: 1, executionStatus: "completed", caseId: value.caseId, inputSha256: digest(analyzerInput(value)), analysis };
 }
 
+test("every committed historical case conforms to the evidence-first contract", () => {
+  const directory = new URL("../cases/", import.meta.url);
+  const files = readdirSync(directory).filter((file) => file.endsWith(".json"));
+  assert.equal(files.length, 12);
+  for (const file of files) {
+    const value = JSON.parse(readFileSync(new URL(file, directory), "utf8"));
+    assert.equal(validateCase(value), value, file);
+    assert.equal(value.reference.reviewStatus, "pending", file);
+  }
+});
+
 test("evaluation input hides every reference field and does not share objects", () => {
   const value = fixture();
   const input = analyzerInput(value);
@@ -39,6 +51,14 @@ test("evaluation input hides every reference field and does not share objects", 
   assert.equal(value.rule.swagger.length, 1);
   value.observedGap.expectedClassification = "leak";
   assert.throws(() => analyzerInput(value), /unexpected field/);
+});
+
+test("historical grouped counts state their unit and scope", () => {
+  const value = JSON.parse(readFileSync(new URL("../cases/nested-list-singleton-exemption.json", import.meta.url), "utf8"));
+  assert.equal(value.observedGap.measurementUnit, "grouped_model_project_cases");
+  assert.match(value.observedGap.scope, /one representative/);
+  delete value.observedGap.measurementUnit;
+  assert.throws(() => validateCase(value), /missing field/);
 });
 
 test("rejects duplicate and fabricated evidence and unsupported causes", () => {

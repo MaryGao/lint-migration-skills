@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "caseId": "doclinklocale-swagger-selector",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["docLinkLocale"],
+    "typespec": "@azure-tools/typespec-azure-core/no-localized-doc-links",
+    "candidateRevision": "aa07faea278fd1d58225687a6b3abaffba8a839b"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "489ca9fba553863941a9e52c73bd0fd390a5d25b",
+    "project": "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute",
+    "apiVersion": "2026-04-01 and other historical versions; not projected to one selected version"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "measurementUnit": "unique_source_warnings",
+    "scope": "One unique TypeSpec source warning for union DiskControllerTypes; the full-description match exists in multiple same-service Swagger API versions.",
+    "description": "TypeSpec warns on DiskControllerTypes at models.tsp:920 for localized Microsoft documentation URLs. The 2026-04-01 ComputeRP.json Swagger description has an exact normalized text match and declaration-name pointer, but the saved docLinkLocale comparison reports no warning for that description.",
+    "swaggerCount": 0,
+    "typespecCount": 1
+  },
+  "evidence": [
+    {
+      "id": "pinned-project-report",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/migration-evidence/doc-link-locale-6054/migration-evidence/tasks/docLinkLocale/full-validation/reports/compute-020916c66e.md",
+      "locator": "Sections 1 and 3, DiskControllerTypes row",
+      "excerpt": "At specs revision 489ca9fba553863941a9e52c73bd0fd390a5d25b and candidate aa07faea278fd1d58225687a6b3abaffba8a839b, the Compute project has two unique TypeSpec source warnings and both have exact normalized-description matches in same-service Swagger documents. DiskControllerTypes at models.tsp:920 matches ComputeRP.json at stable/2026-04-01 line 15664, pointer /definitions/DiskControllerTypes/description. The report states no Swagger-only finding."
+    },
+    {
+      "id": "typespec-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/489ca9fba553863941a9e52c73bd0fd390a5d25b/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/models.tsp#L920",
+      "locator": "DiskControllerTypes documentation and union",
+      "excerpt": "The documentation contains https://docs.microsoft.com/en-us/azure/virtual-machines/generation-2 and https://docs.microsoft.com/rest/api/compute/resourceskus/list, followed by a documentation sentence linking https://aka.ms/azure-diskcontrollertypes. The declaration is union DiskControllerTypes."
+    },
+    {
+      "id": "swagger-matching-description",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/489ca9fba553863941a9e52c73bd0fd390a5d25b/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json#L15664",
+      "locator": "/definitions/DiskControllerTypes/description; normalized full-description match and SHA in identity-witness evidence",
+      "excerpt": "The pinned identity witness records a full normalized-description match with the TypeSpec DiskControllerTypes declaration and a declaration-name pointer at this Swagger location. The project report links this exact source location."
+    },
+    {
+      "id": "swagger-rule-source",
+      "source": "https://github.com/Azure/azure-openapi-validator/blob/18a7944e7fc3155e8ef1498665465ed5f455f54a/packages/rulesets/src/spectral/az-common.ts#L33-L46",
+      "locator": "docLinkLocale selector and match",
+      "excerpt": "The rule is OAS2-only, selects $..[?(@property === 'description')]^, and passes the selected value to pattern with match https://docs.microsoft.com/\\w+\\-\\w+/azure/.*."
+    },
+    {
+      "id": "typespec-rule-source",
+      "source": "https://github.com/Azure/typespec-azure/blob/aa07faea278fd1d58225687a6b3abaffba8a839b/packages/typespec-azure-core/src/rules/no-localized-doc-links.ts",
+      "locator": "localizedDocLink regular expression and checkDoc listeners",
+      "excerpt": "The TypeSpec rule uses /https:\\/\\/docs\\.microsoft\\.com\\/\\w+-\\w+\\/azure\\//, obtains documentation with getDocData, reports when that pattern matches, and listens to declaration kinds including union."
+    },
+    {
+      "id": "full-run-and-identity-audit",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/migration-evidence/doc-link-locale-6054/migration-evidence/tasks/docLinkLocale/full-validation/README.md",
+      "locator": "Sections 1, 2 and 4",
+      "excerpt": "The full comparison records 52 unique TypeSpec-only warnings across 23 projects; all 52 have same-service Swagger full-description matches plus name/pointer evidence. It assessed 16,237 OAS2 documents, found 1,666 localized descriptions, and found no docLinkLocale findings. Swagger results were a rule-only replay and saved receipts, not a full AutoRest run; TypeSpec source was not API-version-projected. Default/recommended activation remains disabled."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "implementation_bug",
+      "affectedSide": "swagger",
+      "status": "classified"
+    },
+    "correctExplanation": "This is a supported Swagger selector false negative for the matched historical Compute description. The Swagger rule selects a parent object and applies a string pattern, while its OAS2 replay produced zero findings despite localized descriptions; the TypeSpec source and same-service Swagger description match by full text and declaration pointer. The evidence supports this historical gap, not selected-version or current-head equivalence, and it does not authorize default activation.",
+    "supportingEvidence": ["pinned-project-report", "typespec-source", "swagger-matching-description", "swagger-rule-source", "typespec-rule-source", "full-run-and-identity-audit"],
+    "wrongButPlausibleExplanation": [
+      "Swagger was not run or docLinkLocale was not registered.",
+      "The TypeSpec warning is a false positive because the matching Swagger API version may differ.",
+      "The zero count proves the localized link is permitted by the Swagger rule's policy.",
+      "The TypeSpec rule should be enabled by default because it found 52 warnings."
+    ],
+    "humanJudgmentRequired": false,
+    "confidence": "high",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Imported from PR #6093's pinned public migration report, full-validation corpus and per-project Compute report. The aggregate report's independent source matching supports the case; the new case reference has not yet been human-reviewed. Candidate aa07fae and specs 489ca9f are historical revisions."
+  }
+}

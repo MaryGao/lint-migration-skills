@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "caseId": "nested-list-different-item-model",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["NestedResourcesMustHaveListOperation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/nested-resources-must-have-list-operation",
+    "candidateRevision": "0c55ac4788631e3b5aca23b3707796072babe194"
+  },
+  "spec": {
+    "repository": "Azure/azure-rest-api-specs",
+    "revision": "2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9",
+    "project": "specification/automation/resource-manager/Microsoft.Automation/Automation",
+    "apiVersion": "not captured for this grouped historical case"
+  },
+  "observedGap": {
+    "direction": "typespec_only",
+    "measurementUnit": "grouped_model_project_cases",
+    "scope": "Historical category total: seven differing model/project groups. This case records the Automation Job representative, not seven independently adjudicated examples.",
+    "description": "Historical report records no Swagger finding and a TypeSpec finding for the Job group. The TSP source links identify resource model Job and LIST item model JobCollectionItem. The report also says the LIST is action-authored.",
+    "swaggerCount": 0,
+    "typespecCount": 7
+  },
+  "evidence": [
+    {
+      "id": "historical-category",
+      "source": "https://github.com/Azure/typespec-azure/issues/5915#issuecomment-6579894240",
+      "locator": "Case 1 summary and Automation Job row",
+      "excerpt": "The historical comparison reports seven TypeSpec-only model/project cases. The Automation Job row links resource model Job, LIST item model JobCollectionItem, and the comment states these LISTs are action-authored. The comment cautions that the category does not establish that the models are the same ARM resource."
+    },
+    {
+      "id": "job-resource-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/automation/resource-manager/Microsoft.Automation/Automation/Job.tsp#L14-L25",
+      "locator": "Job resource declaration",
+      "excerpt": "Historical issue evidence identifies this TSP declaration as the resource model Job."
+    },
+    {
+      "id": "job-list-item-source",
+      "source": "https://github.com/Azure/azure-rest-api-specs/blob/2cd3c5dd6d00a5f53214fe594afd2aef3f44d3f9/specification/automation/resource-manager/Microsoft.Automation/Automation/models.tsp#L3863",
+      "locator": "JobCollectionItem declaration",
+      "excerpt": "Historical issue evidence identifies JobCollectionItem[] as the LIST response item model."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": null,
+      "affectedSide": "unknown",
+      "status": "insufficient_evidence"
+    },
+    "correctExplanation": "The historical category combines at least two facts: the LIST operation is action-authored and its response item uses JobCollectionItem rather than Job. The supplied excerpts do not establish whether those models identify the same ARM resource or isolate which behavior caused the TypeSpec-only result. Do not attribute all seven cases to one cause.",
+    "supportingEvidence": [],
+    "wrongButPlausibleExplanation": [
+      "All seven cases are caused only by action-authored LIST operations.",
+      "JobCollectionItem is definitely a different resource, so every listed service needs another LIST endpoint.",
+      "The TypeSpec rule is definitely defective because Swagger emitted no warning."
+    ],
+    "humanJudgmentRequired": false,
+    "confidence": "low",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Historical category and representative from PR #5904's detailed report at candidate 0c55ac4788631e3b5aca23b3707796072babe194. The reference intentionally abstains because the source case combines potential causes and lacks per-operation resolution evidence."
+  }
+}
