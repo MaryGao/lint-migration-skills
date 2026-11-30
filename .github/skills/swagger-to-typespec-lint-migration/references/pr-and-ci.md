@@ -1,0 +1,38 @@
+# Phase 6: Deliver the PR and monitor CI
+
+## PR title and description
+
+- **Draft:** Use the title in the task brief or a short descriptive title. Keep that title during review, validation, and CI fixes unless the rule is renamed.
+- **Rule rename:** Whenever you push a renamed TypeSpec rule to an existing PR, update the PR title to include the new unqualified rule name, then read the title back from GitHub. Preserve the rest of the title and the PR's draft or ready state. Do not wait for a readiness change.
+- **Ready for review:** When the user explicitly says the PR is ready or asks to mark it ready, read the current PR title and full description from GitHub and check both against this reference before changing its readiness. Correct any mismatches, read them back, and then mark the PR ready. Use `[Swagger Linter Migration] <SwaggerRuleId> -> <TypeSpecRuleName>` for the title and the final unqualified TypeSpec rule name. For many-to-one migrations, join the original IDs with `+` in the frozen group order. Follow an explicit override for the ready title, but don't treat a draft title as one. Passing checks or approval to run validation does not authorize applying the ready title or changing readiness.
+
+Use [PR #6164](https://github.com/Azure/typespec-azure/pull/6164#issue-6599378809) as the canonical description style for both draft and ready PRs. Keep this exact order: issue-closing lines first when applicable, then `Original Swagger linter`, then `Migration report` with its link and gap summary. Do not add a separate related-issues section.
+
+```markdown
+Fixes #<fully addressed issue number>
+Fixes #<another fully addressed issue number>
+
+## Original Swagger linter
+
+- linter code: [<SwaggerRuleId>](<verified implementation URL>)
+- linter doc: [<documentation basename>](<verified documentation URL>)
+
+## Migration report
+
+[migration.md](<published branch-based report URL>)
+
+**Final gap analysis:** <remaining gaps by count and classification; brief coverage totals and any material limit>
+```
+
+Lead the final gap analysis with the outcome in one short paragraph. When evidence supports it, state directly that all remaining gaps are known issues or false positives. A concise form is: `All <N> remaining gaps are accounted for: <count and direction> known issue(s) (<issue link>) and <count and direction> false positive(s).` Give the Swagger-only and TypeSpec-only counts and a brief reason for each category. Use this all-accounted-for wording only when every remaining case is supported by evidence; otherwise state the unresolved or unassessed count explicitly instead of forcing a classification. Keep scope and diagnostic totals brief, and leave case details and before/after history in `migration.md`.
+
+Repeat the code/doc link pair for every member. Verify the task brief, tracking issues, and parent epic when applicable. **For every fully addressed standalone tracking issue, include its own unbulleted `Fixes #<number>` line at the very top of the PR body, before `## Original Swagger linter`** (use `Fixes <owner>/<repo>#<number>` across repositories). These lines are issue-closing declarations, not merely links; GitHub closes those issues when the PR merges into the default branch. Omit them for partial work and parent epics; do not auto-close those or imply an issue has already closed before merge. Use the literal filename `migration.md` as the migration-report link text, not a descriptive substitute such as “Full suitable-service comparison.” If validation is pending, preserve the same structure and use a concise, accurate status in the gap-summary paragraph without inventing results. Keep this order, all applicable `Fixes` lines, and the gap-summary paragraph on **every** description update, including reformatting and marking ready. Link the same verified report branch as evidence is updated; keep detailed cases in that report. Add `## Companion suppression PR` only when a verified companion exists. Base any proposed suppressions on findings attributed to the actual linter candidate in CI, not a speculative match or a Swagger false positive.
+
+For the ready check, verify the description's section order, fully addressed issue-closing lines, all Swagger rule links, published report link, and gap summary against the current evidence and PR head. Preserve accurate pending or unresolved findings rather than inventing results. Verify the phase-appropriate title, complete description, published report, and current head. A draft or local check isn't a final CI result. Reconcile previously collected evidence with any later source change before claiming it was validated.
+
+## Own the checks
+
+1. Watch CI for the **latest PR head** until required checks finish. Rebind the watch after every fix push or external head change. Keep run links and distinguish pending, skipped, canceled and failed checks from success.
+2. Open the failing job and find the first actionable error. Reproduce the smallest relevant step from the workflow and compare the base if attribution is unclear. For generated-file cleanliness failures, run the related generator and include the reviewed intended artifacts; do not disable the check or patch unrelated output.
+3. Fix only attributable failures, rerun targeted checks, and update the PR branch when authorized. Preserve unrelated work and keep the gap and issue summaries in the PR description. For infrastructure or upstream failures, document the evidence and use a bounded retry for a credible transient failure; don't change the rule to bypass CI.
+4. Read back the newest checks and report the terminal status or exact remaining blocker. An old green run, a pending check, or a proposed companion is not a pass. Do not proceed to the next migration group without approval.
