@@ -2,6 +2,10 @@
 
 This reference describes the `typespec-azure` implementation PR. For spec-repository enablement, follow [enablement](enablement.md) and the target repository's PR conventions rather than applying the implementation PR template automatically.
 
+## PR scope
+
+Before every implementation push, including review and CI fixes, inspect the full PR diff against its base, not just the latest commit. Keep only the rule change and directly required files. Exclude migration reports, case evidence, validation artifacts, and unrelated files. After pushing, verify the live changed-files list and that any published report link points to the [separate personal evidence branch](gap-analysis.md#publish-migrationmd).
+
 ## PR title and description
 
 - **Draft:** Use the title in the task brief or a short descriptive title. Keep that title during validation, review, and CI fixes unless the rule is renamed.
@@ -22,7 +26,7 @@ Fixes #<another fully addressed issue number>
 
 ## Migration report
 
-[migration.md](<published branch-based report URL>)
+[migration.md](<verified report URL on the user's separate evidence branch>)
 
 **Final gap analysis:** <remaining gaps by count and classification; brief coverage totals and any material limit>
 ```

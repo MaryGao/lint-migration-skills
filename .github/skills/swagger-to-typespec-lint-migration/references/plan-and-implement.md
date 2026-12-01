@@ -17,7 +17,7 @@ Before designing or editing, read the [Tim and Mark reviewer checklist](reviewer
 - Include the required `## LintDiff Equivalent` section in migrated rule documentation, naming and linking the original Swagger rule or rules. Preserve this section during documentation cleanup; keep it concise and omit implementation details.
 - Register the rule while keeping it disabled by default. Update required rulesets, changelogs, and generated references per repository conventions; enabling it in a default ruleset requires explicit user approval. Run the package's documentation generator when registration or documentation changes affect generated output; include the intended files and verify regeneration leaves no further changes.
 - Run focused tests, format/lint and appropriate package checks, and review the complete diff against the plan and the [reviewer checklist](reviewer-guidance.md). Revisit the checklist after substantive review or CI fixes. Disclose blocked checks rather than claiming they passed.
-- Prepare the implementation PR with a descriptive draft title and the [standard description](pr-and-ci.md#pr-title-and-description). Apply the standard migration title only when the user explicitly authorizes marking the PR ready.
+- Verify the [rule-only PR scope](pr-and-ci.md#pr-scope) before pushing. Prepare the implementation PR with a descriptive draft title and the [standard description](pr-and-ci.md#pr-title-and-description). Apply the standard migration title only when the user explicitly authorizes marking the PR ready.
 
 ## 3. Compare, review, and refresh
 

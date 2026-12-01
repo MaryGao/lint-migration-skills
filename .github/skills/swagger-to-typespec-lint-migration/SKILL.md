@@ -17,6 +17,8 @@ Full means the eligible population in the specified repository, with the selecti
 
 **Implementation:** plan and obtain approval; implement and prepare a PR; run the required comparison and publish its migration report; obtain PR review and resolve comments; refresh affected evidence if the candidate, inputs, or conclusions change. Follow [plan and implement](references/plan-and-implement.md) and [PR and CI](references/pr-and-ci.md). Before designing or editing a rule, read the [Tim and Mark reviewer checklist](references/reviewer-guidance.md), apply it while coding, and revisit it when reviewing the diff and after substantive fixes.
 
+**Implementation PRs are rule-only.** Include only the rule and directly required tests, registration, documentation, and release files. Publish `migration.md` and case evidence on a [separate branch of the user's personal fork](references/gap-analysis.md#publish-migrationmd), never on the implementation PR branch. Put the report link and gap summary in the PR description, not in the diff.
+
 **Enablement:** verify the rule and package, prepare the enablement PR, run any required comparison and report, then handle review and CI. Follow [enablement](references/enablement.md). Public non-resource enablement still needs normal PR checks and review, but not a full gap report unless requested.
 
 Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
