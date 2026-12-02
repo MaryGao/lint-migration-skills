@@ -39,6 +39,8 @@ For the ready check, verify the description's section order, fully addressed iss
 
 ## Own the checks
 
+Use the contributor guide's external integration check: apply `int:azure-specs` to the implementation PR, or ask the user to apply it if permissions prevent it. Verify the resulting Azure REST API Specs run on the latest head. This check and the migration's scoped Swagger/TypeSpec comparison serve different purposes; neither replaces the other.
+
 1. Watch CI for the **latest PR head** until required checks finish. Rebind the watch after every fix push or external head change. Keep run links and distinguish pending, skipped, canceled and failed checks from success.
 2. Open the failing job and find the first actionable error. Reproduce the smallest relevant step from the workflow and compare the base if attribution is unclear. For generated-file cleanliness failures, run the related generator and include the reviewed intended artifacts; do not disable the check or patch unrelated output.
 3. Fix only attributable failures, rerun targeted checks, and update the PR branch when authorized. Preserve unrelated work and keep the gap and issue summaries in the PR description. For infrastructure or upstream failures, document the evidence and use a bounded retry for a credible transient failure; don't change the rule to bypass CI.
