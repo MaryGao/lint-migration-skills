@@ -1,6 +1,6 @@
 # Rule documentation template
 
-Use this structure for a migrated TypeSpec rule reference. Adapt the content to the rule; do not keep empty sections or invent behavior.
+Use this structure for a migrated TypeSpec rule reference. Follow [Step 7 of the TypeSpec Azure contributor guide](https://github.com/Azure/typespec-azure/blob/main/website/src/content/docs/docs/howtos/contributing/creating-linter-rules.md#step-7-write-documentation) for documentation requirements. Adapt the content to the rule; do not keep empty sections or invent behavior.
 
 ````markdown
 <Briefly state the authoring requirement and scope in user terms.>
@@ -29,7 +29,7 @@ Use this structure for a migrated TypeSpec rule reference. Adapt the content to 
 
 ## Suppression
 
-<State when suppression is or is not appropriate. If supported and justified, show the exact diagnostic code, placement, and a meaningful reason. Do not imply that ordinary violations should be suppressed.>
+<State whether suppression is appropriate and why. If an exception is allowed, describe exactly when. A suppression example is optional; include one when it clarifies where to put the directive. Use the full diagnostic code and a concrete justification in any example. Do not imply that ordinary violations should be suppressed.>
 
 ## LintDiff Equivalent
 
