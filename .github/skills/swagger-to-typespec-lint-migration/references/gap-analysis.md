@@ -10,6 +10,19 @@ Use this method for implementation and enablement comparisons. The workflow matr
 4. **Reconcile.** Preserve raw diagnostic counts separately from grouped cases or equivalent defects. Show how every raw count and the signed Swagger-minus-TypeSpec difference reconcile, including any unresolved remainder. Keep both directions visible even when the net difference is zero. Do not claim version-matched or suppression-inclusive parity unless demonstrated.
 5. **Publish and refresh.** Publish a report appropriate to the workflow and repository, with case evidence in an authorized location. When the rule, dependencies, specs, settings, or conclusions materially change, rerun affected checks and reconcile all affected report sections and PR summaries; do not append competing summaries or equalize counts by changing lint policy.
 
+## Classify one-sided cases
+
+For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it) separately from **disposition** (what the evidence shows). Use one current disposition per case:
+
+| Disposition | Evidence needed |
+|---|---|
+| Swagger false positive | The matched contract complies with the Swagger rule or is outside its intended scope, and evidence shows the Swagger diagnostic is incorrect. TypeSpec silence alone is not proof. |
+| TypeSpec issue | A matched contract and the expected TypeSpec behavior establish a false positive, missed finding, or other TypeSpec-side defect. Name the responsible rule or component, and link or describe the fix. |
+| Known issue | The evidence matches the mechanism of an existing tracked issue. Link it and explain why it applies. |
+| Needs investigation | The cause or expected behavior is not established. Say what is known, what is missing, and the next concrete check. |
+
+Record confirmed comparison differences (for example, an unpaired API version or an approved policy difference) separately from defects and the dispositions above. A warning outside the compared Swagger version is not evidence of a Swagger miss, a TypeSpec false positive, or a known versioning bug; neither does it establish that the warning is correct. State any remaining investigation. For each case, link the run or source evidence and record the service, resource, operation/path, compared versions, expected/observed behavior, and next action when applicable. Distinguish the rule's executable behavior from its documentation or diagnostic wording.
+
 ## Use and improve the analyzer
 
 The case analyzer is a separate project. Where authorized, run it with the observed gap and pinned evidence excerpts; do not edit the analyzer project or its case set without the necessary authorization. Only individually approved cases may be added to its case set. Keep its proposed cause separate from its decision status; insufficient evidence is an explicit unknown, not an explanation of the cause. Check every factual claim against the actual source and consider plausible competing explanations before accepting its conclusion.
@@ -26,9 +39,9 @@ Keep the main report short and put per-case details in linked evidence. Use the 
 
 For implementation, publish `migration.md` and its linked case evidence on a dedicated branch of the user's personal `typespec-azure` fork (for example, `migration-evidence/<rule>-<PR>`). This must not be the implementation PR's head branch, even if the PR also comes from that fork. Link the published report and give a brief gap summary in the PR description. Use the same evidence branch for refreshes. If authorized publication is blocked, report the blocker; do not commit the files to the implementation branch.
 
-1. **Scope:** Identify the workflow, repository and pinned revisions; map each original Swagger rule to the TypeSpec owner and link the implementation or enablement PR. For a many-to-one group, link per-member details when useful.
-2. **Coverage:** State the selected, assessed and unassessed populations. Show observed raw diagnostic counts for both linters in a small table, then give the final gap analysis. State what was confirmed and any material limits.
-3. **Why diagnostic counts differ:** Use a short table with one row per overall category, its diagnostic counts, and a brief explanation. Derive categories from the comparison rather than copying another report. Link each category directly to evidence listing its cases. Keep case details such as model names, GET paths, and investigation notes in the evidence report. Include signed reconciliation and unresolved remainder.
+1. **One-sided cases:** Lead with Swagger-only and TypeSpec-only totals and a small disposition table with separate columns for each direction. Show zero for unconfirmed classifications, and link each nonzero count to its cases and next checks. Reconcile every one-sided case; keep unassessed inputs separate from observed but unresolved cases.
+2. **Scope and coverage:** Identify the workflow, repository and pinned revisions; map each original Swagger rule to the TypeSpec owner and link the implementation or enablement PR. State the selected, assessed and unassessed populations and material comparison limits. For a many-to-one group, link per-member details when useful.
+3. **Diagnostic totals:** Show observed raw counts and the signed Swagger-minus-TypeSpec difference separately from grouped case counts. Explain aggregation and version-selection differences, report shared findings separately, and do not infer parity from matching totals.
 4. **Function-level coverage:** Map material Swagger behaviors to evidence-backed TypeSpec outcomes and limitations. Do not confuse a covered path or an authoring control with proven population-wide parity.
 
 Link pinned revisions, activation and selection settings, validation receipts, and supporting evidence. Make case links lead directly to the details. Keep raw logs, receipts, and bulk run dumps in authorized working storage; publish only concise, traceable case evidence. Verify the report is published at the approved repository location and can be read back; record its immutable revision. For private enablement, publish only in the private repository and keep all evidence and links within authorized private locations. Do not include local-only paths or unpublished raw artifacts in a PR.
