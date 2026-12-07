@@ -12,16 +12,17 @@ Use this method for implementation and enablement comparisons. The workflow matr
 
 ## Classify one-sided cases
 
-For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it) separately from **disposition** (what the evidence shows). Use one current disposition per case:
+For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it), **disposition** (what the evidence shows), and **comparison limits** (such as an unpaired API version) separately. Use one current disposition per case:
 
 | Disposition | Evidence needed |
 |---|---|
 | Swagger false positive | The matched contract complies with the Swagger rule or is outside its intended scope, and evidence shows the Swagger diagnostic is incorrect. TypeSpec silence alone is not proof. |
 | TypeSpec issue | A matched contract and the expected TypeSpec behavior establish a false positive, missed finding, or other TypeSpec-side defect. Name the responsible rule or component, and link or describe the fix. |
 | Known issue | The evidence matches the mechanism of an existing tracked issue. Link it and explain why it applies. |
+| Confirmed valid finding or intentional difference | Evidence establishes the finding is valid or the policy difference is intended. Explain the outcome and any confirmed cause, such as a Swagger miss. |
 | Needs investigation | The cause or expected behavior is not established. Say what is known, what is missing, and the next concrete check. |
 
-Record confirmed comparison differences (for example, an unpaired API version or an approved policy difference) separately from defects and the dispositions above. A warning outside the compared Swagger version is not evidence of a Swagger miss, a TypeSpec false positive, or a known versioning bug; neither does it establish that the warning is correct. State any remaining investigation. For each case, link the run or source evidence and record the service, resource, operation/path, compared versions, expected/observed behavior, and next action when applicable. Distinguish the rule's executable behavior from its documentation or diagnostic wording.
+An unpaired version is a comparison limit, not a disposition: the same case can be unpaired and a confirmed issue, a confirmed valid finding, or **Needs investigation**. Count every observed case whose cause or expected behavior is unknown as **Needs investigation**, even when the version mismatch or executable rule behavior is understood. Do not infer a no-diagnostic result for an unrun counterpart; keep unassessed inputs separate from observed cases. An unpaired version alone is not evidence of a Swagger miss, a TypeSpec false positive, a known versioning bug, or a correct warning. For each case, link the run or source evidence and record the service, resource, operation/path, compared versions, expected/observed behavior, and next action when applicable. Distinguish the rule's executable behavior from its documentation or diagnostic wording.
 
 ### Investigate unresolved cases
 
@@ -46,7 +47,7 @@ Keep the main report short and put per-case details in linked evidence. Use the 
 
 For implementation, publish `migration.md` and its linked case evidence on a dedicated branch of the user's personal `typespec-azure` fork (for example, `migration-evidence/<rule>-<PR>`). This must not be the implementation PR's head branch, even if the PR also comes from that fork. Link the published report and give a brief gap summary in the PR description. Use the same evidence branch for refreshes. If authorized publication is blocked, report the blocker; do not commit the files to the implementation branch.
 
-1. **One-sided cases:** Lead with Swagger-only and TypeSpec-only totals and a small disposition table with separate columns for each direction. Show zero for unconfirmed classifications, and link each nonzero count to its cases and next checks. Reconcile every one-sided case; keep unassessed inputs separate from observed but unresolved cases.
+1. **One-sided cases:** Lead with Swagger-only and TypeSpec-only totals and a small disposition table with separate columns for each direction. Show zero for unconfirmed classifications, and link each nonzero count to its cases and next checks. Include all observed cases with unknown cause or expected behavior in **Needs investigation**, including unpaired cases. Report comparison limits separately as overlapping counts, not additional disposition rows or totals. Reconcile every one-sided case; keep unassessed inputs separate from observed but unresolved cases.
 2. **Scope and coverage:** Identify the workflow, repository and pinned revisions; map each original Swagger rule to the TypeSpec owner and link the implementation or enablement PR. State the selected, assessed and unassessed populations and material comparison limits. For a many-to-one group, link per-member details when useful.
 3. **Diagnostic totals:** Show observed raw counts and the signed Swagger-minus-TypeSpec difference separately from grouped case counts. Explain aggregation and version-selection differences, report shared findings separately, and do not infer parity from matching totals.
 4. **Function-level coverage:** Map material Swagger behaviors to evidence-backed TypeSpec outcomes and limitations. Do not confuse a covered path or an authoring control with proven population-wide parity.
