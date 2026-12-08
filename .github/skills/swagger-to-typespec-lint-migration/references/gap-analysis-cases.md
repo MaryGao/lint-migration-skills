@@ -8,6 +8,12 @@ Use the [shared public case set](https://github.com/MaryGao/lint-migration-skill
 
 Private enablement can read the public corpus at a pinned revision and use its own authorized private cases alongside it. Keep the public corpus read-only in this workflow. Capture approved private cases into the private corpus only; never send private inputs to the public Copilot adapter or copy private evidence, results, or approvals back to the public repository.
 
+## Collection GETs modeled as parent actions
+
+For a Swagger-only collection finding, check whether the corresponding TypeSpec operation is a registered child LIST or a GET action on the parent. Resolve both the child resource and the action, inspect their exact paths and response item models, and check the published Bicep resource index and reference. Do not infer the child from a route or assume every collection-shaped action lists resources.
+
+The [Storage pilot](https://github.com/MaryGao/typespec-azure-paging/blob/migration-evidence/collection-schema-6036-draft/migration-evidence/tasks/collection-schema-6036/storage-pilot.md) shows three child collections where Swagger reports different LIST and GET response models, but the TypeSpec operation is registered as a parent action rather than a child LIST. This matches the mechanism tracked in [#5886](https://github.com/Azure/typespec-azure/issues/5886); the appropriate rule treatment remains open. Version-specific correspondence was not established in that pilot. A known issue explains the observed mechanism, not whether the Swagger warning or API design is correct.
+
 ## Version-aware linting
 
 1. **Verify the cause.** Identify the exact API versions and compare the version-specific Swagger contract with the unprojected TypeSpec declarations. Use matching emitted or projected evidence and relevant metadata such as `@added` and `@removed` to show how the version changes the lint outcome. A one-sided diagnostic or version mismatch alone is not enough; leave uncertain cases unresolved.
