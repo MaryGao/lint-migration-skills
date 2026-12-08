@@ -1,0 +1,5 @@
+{
+  "name": "lint-migration",
+  "description": "Migrate Swagger lint rules to TypeSpec with evidence-backed validation.",
+  "skills": ".github/skills"
+}

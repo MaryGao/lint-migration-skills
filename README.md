@@ -10,7 +10,16 @@ The skill's `references` directory contains workflow guidance, validation and ga
 
 ## Using the skill
 
-Copy `.github/skills/swagger-to-typespec-lint-migration` into the skills directory used by your agent. Start with the skill's `SKILL.md`; it directs you to the reference for the current phase.
+Install the Copilot CLI plugin from this repository's marketplace:
+
+```powershell
+copilot plugin marketplace add MaryGao/lint-migration-skills
+copilot plugin install lint-migration@marygao-lint-migration
+```
+
+In the user Copilot settings, set `autoUpdate: true` on the `marygao-lint-migration` entry under `extraKnownMarketplaces`. With global auto-update enabled, Copilot updates the plugin at the start of interactive and prompt sessions. Alternatively, run `copilot plugin update lint-migration@marygao-lint-migration`. Avoid registering a separate copy of the same skill, which can shadow the plugin.
+
+The plugin uses the skill in `.github/skills` directly. Its `SKILL.md` directs you to the reference for the current phase.
 
 ## Gap analyzer
 

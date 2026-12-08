@@ -1,0 +1,13 @@
+{
+  "name": "marygao-lint-migration",
+  "owner": {
+    "name": "MaryGao"
+  },
+  "plugins": [
+    {
+      "name": "lint-migration",
+      "description": "Swagger-to-TypeSpec lint migration guidance and gap analysis.",
+      "source": "./"
+    }
+  ]
+}
