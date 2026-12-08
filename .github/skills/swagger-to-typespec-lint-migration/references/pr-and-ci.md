@@ -41,6 +41,16 @@ For the ready check, verify the description's section order, fully addressed iss
 
 Use the contributor guide's external integration check: apply `int:azure-specs` to the implementation PR, or ask the user to apply it if permissions prevent it. Verify the resulting Azure REST API Specs run on the latest head. This check and the migration's scoped Swagger/TypeSpec comparison serve different purposes; neither replaces the other.
 
+### Integration branch and companion fixes
+
+The implementation PR target, migration-comparison revision, and branch checked out by external integration are separate facts. Before diagnosing an integration failure or preparing a companion change in another repository:
+
+1. Read the triggered workflow and its integration-suite configuration to identify the exact repository and branch used by the failing job. For TypeSpec Azure's specs integration, inspect `.typespec-integration/config.yaml` as well as the workflow invocation; do not infer the checkout branch from the implementation PR target or the spec repository's default branch.
+2. If the required fix is in that external repository, target the branch actually consumed by the integration unless maintainers specify another landing path. A change merged only to a different branch does not fix the tested checkout; verify the change is present on the integration branch and rerun the integration before calling it resolved.
+3. Before changing an existing companion PR's base, inspect the complete base-to-head commit and file diff. If the branches have diverged and retargeting would include unrelated commits, do not retarget, merge, or rebase that history into the fix. Instead, prepare a clean branch from the integration target and carry over only the narrowly scoped, authorized fix, then review the entire resulting diff and validate it against that checkout. Preserve repository contribution and review requirements; do not merge without authorization.
+
+Record the integration branch, companion PR base/head, and propagation or backport status in the migration evidence and PR description. A passing check against another branch, or a proposed companion PR that has not reached the tested branch, is not a pass.
+
 1. Watch CI for the **latest PR head** until required checks finish. Rebind the watch after every fix push or external head change. Keep run links and distinguish pending, skipped, canceled and failed checks from success.
 2. Open the failing job and find the first actionable error. Reproduce the smallest relevant step from the workflow and compare the base if attribution is unclear. For generated-file cleanliness failures, run the related generator and include the reviewed intended artifacts; do not disable the check or patch unrelated output.
 3. Fix only attributable failures, rerun targeted checks, and update the PR branch when authorized. Preserve unrelated work and keep the gap and issue summaries in the PR description. For infrastructure or upstream failures, document the evidence and use a bounded retry for a credible transient failure; don't change the rule to bypass CI.

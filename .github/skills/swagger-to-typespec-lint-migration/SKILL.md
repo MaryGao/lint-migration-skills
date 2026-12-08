@@ -13,6 +13,8 @@ Work on one rule or explicitly grouped set of rules at a time. Start from the us
 | Public enablement | Enable in a PR targeting public spec repository `main` | Resource rules: full public population. Non-resource rules: no full report required. |
 | Private enablement | Enable in the private `PRaaSMaster` repository | Full private population for all rules; keep the report and private evidence in the private repository. |
 
+These are migration PR and comparison targets, not assumptions about the branch checked out by external integration CI. For CI failures and companion fixes, use the workflow and suite configuration to establish the actual integration branch; see [PR and CI](references/pr-and-ci.md#integration-branch-and-companion-fixes).
+
 Full means the eligible population in the specified repository, with the selection inventory and unassessed entries recorded; it does not mean the suitable-services subset. For implementation resource rules, use the suitable-services list instead. A narrower scope is not a full report; disclose and obtain approval for any exception. Mixed groups must meet the applicable requirement for each rule.
 
 **Implementation:** plan and obtain approval; implement and prepare a PR; run the required comparison and publish its migration report; obtain PR review and resolve comments; refresh affected evidence if the candidate, inputs, or conclusions change. Follow [plan and implement](references/plan-and-implement.md) and [PR and CI](references/pr-and-ci.md). Before designing or editing a rule, read the [Tim and Mark reviewer checklist](references/reviewer-guidance.md), apply it while coding, and revisit it when reviewing the diff and after substantive fixes.
