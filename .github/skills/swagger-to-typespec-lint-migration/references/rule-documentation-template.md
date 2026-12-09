@@ -47,4 +47,4 @@ Before writing or revising examples, read the closest relevant published sample 
 <Name and link every original Swagger rule covered by this TypeSpec rule. Keep this mapping concise; do not include implementation details.>
 ````
 
-`## LintDiff Equivalent` is required for Swagger-to-TypeSpec migrations even though migration history is normally omitted from user-facing rule explanations. Keep the impact explanation focused on consequences for API authors or consumers, not implementation mechanics or rollout status.
+`## LintDiff Equivalent` is required for Swagger-to-TypeSpec migrations even though migration history is normally omitted from user-facing rule explanations. Keep the entire rule doc focused on user-facing authoring requirements and consequences—**do not include implementation details** (such as internal selection heuristics like checking for a `location` property, resolver APIs, declaration-view mechanics, or rollout status).
