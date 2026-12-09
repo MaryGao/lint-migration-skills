@@ -33,7 +33,7 @@ Implement linter rules against the declaration view, not individual API-version 
 
 Lead migration reports with classified Swagger-only and TypeSpec-only cases, linked evidence, and next checks.
 
-After every real-spec validation run or rerun, show the user the gap analysis directly, even if the run was partial, failed, or reused one side. State what ran, what remains unassessed, and whether the evidence supports a complete comparison; do not rely on a PR or report link alone.
+After every real-spec validation run or rerun, show the user the gap analysis directly **in a Markdown table**, even if the run was partial, failed, or reused one side. State what ran, what remains unassessed, and whether the evidence supports a complete comparison; do not rely on a PR or report link alone.
 
 When working from this repository, use the [executable gap analyzer and evaluator](../../../tools/gap-analyzer/README.md) to test evidence-backed cases. The adapter currently accepts only public inputs. If the skill is installed alone or the runner cannot be used, follow the shared analysis method manually; never substitute an unverified analyzer answer for case evidence.
 
