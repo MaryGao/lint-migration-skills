@@ -23,6 +23,8 @@ Read and follow the full [TypeSpec Azure linter contributor guide](https://githu
 
 **Implementation PRs are rule-only.** Include only the rule and directly required tests, registration, documentation, and release files. Publish `migration.md` and case evidence on a [separate branch of the user's personal fork](references/gap-analysis.md#publish-migrationmd), never on the implementation PR branch. Put the report link and gap summary in the PR description, not in the diff.
 
+Commit and push approved code directly to the existing PR head branch once required local checks pass; do not leave it only in the worktree because comparison gaps remain open. Keep the PR draft where applicable, disclose the gaps, and keep fixes and readiness subject to their own approvals.
+
 **Enablement:** verify the rule and package, prepare the enablement PR, run any required comparison and report, then handle review and CI. Follow [enablement](references/enablement.md). Public non-resource enablement still needs normal PR checks and review, but not a full gap report unless requested.
 
 Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
@@ -30,6 +32,8 @@ Use [paired validation](references/paired-validation.md) and the shared [gap-ana
 Implement linter rules against the declaration view, not individual API-version snapshots. Do not enumerate API versions or emit per-version findings. For evidence-backed versioning differences in gap analysis, follow the [known-issue workflow](references/gap-analysis-cases.md#versioning-differences); do not change the linter to obtain version parity.
 
 Lead migration reports with classified Swagger-only and TypeSpec-only cases, linked evidence, and next checks.
+
+After every real-spec validation run or rerun, show the user the gap analysis directly, even if the run was partial, failed, or reused one side. State what ran, what remains unassessed, and whether the evidence supports a complete comparison; do not rely on a PR or report link alone.
 
 When working from this repository, use the [executable gap analyzer and evaluator](../../../tools/gap-analyzer/README.md) to test evidence-backed cases. The adapter currently accepts only public inputs. If the skill is installed alone or the runner cannot be used, follow the shared analysis method manually; never substitute an unverified analyzer answer for case evidence.
 

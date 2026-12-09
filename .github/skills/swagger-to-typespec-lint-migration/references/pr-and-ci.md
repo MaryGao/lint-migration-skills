@@ -6,6 +6,8 @@ This reference describes the `typespec-azure` implementation PR. For spec-reposi
 
 Before every implementation push, including review and CI fixes, inspect the full PR diff against its base, not just the latest commit. Keep only the rule change and directly required files. Exclude migration reports, case evidence, validation artifacts, and unrelated files. After pushing, verify the live changed-files list and that any published report link points to the [separate personal evidence branch](gap-analysis.md#publish-migrationmd).
 
+Use the existing PR head branch for approved changes after required local checks; do not create a replacement PR or wait for gap review to publish the code to a draft. For example, push a validated rule update even if its real-spec comparison still contains false positives, then show those gaps and keep the PR draft. If a push is blocked, state exactly why and confirm which head is still live. If the head changes before its comparison is refreshed, identify the old report as evidence for the previous candidate and mark the current comparison pending or partial.
+
 ## PR title and description
 
 - **Draft:** Use the title in the task brief or a short descriptive title. Keep that title during validation, review, and CI fixes unless the rule is renamed.
