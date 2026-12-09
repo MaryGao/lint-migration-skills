@@ -14,9 +14,11 @@ For a missing-operation diagnostic, compare the declared service and resource id
 
 ## Collection GETs modeled as parent actions
 
-For a Swagger-only collection finding, check whether the corresponding TypeSpec operation is a registered child LIST or a GET action on the parent. Resolve both the child resource and the action, inspect their exact paths and response item models, and check the published Bicep resource index and reference. Do not infer the child from a route or assume every collection-shaped action lists resources.
+For a one-sided collection finding in either direction, check whether the corresponding TypeSpec operation is a registered child LIST or a GET action on the parent. Resolve both the child resource and the action, inspect their exact paths and response item models, and check the published Bicep resource index and reference. Do not infer the child from a route or assume every collection-shaped action lists resources.
 
 The [Storage pilot](https://github.com/MaryGao/typespec-azure-paging/blob/migration-evidence/collection-schema-6036-draft/migration-evidence/tasks/collection-schema-6036/storage-pilot.md) shows three child collections where Swagger reports different LIST and GET response models, but the TypeSpec operation is registered as a parent action rather than a child LIST. This matches the mechanism tracked in [#5886](https://github.com/Azure/typespec-azure/issues/5886); the appropriate rule treatment remains open. Version-specific correspondence was not established in that pilot. A known issue explains the observed mechanism, not whether the Swagger warning or API design is correct.
+
+The [LIST comparison](https://github.com/MaryGao/typespec-azure-paging/blob/06633d56dec4c26fd417a42858d23cb929ef5854/migration-evidence/resource-missing-list/cases.md) shows the reverse direction: a parent-bound GET can serve a real HTTP collection without registering as a child LIST. Distinguish contract coverage from registration; whether that action satisfies a rule depends on the approved rule scope.
 
 ## Versioning differences
 
