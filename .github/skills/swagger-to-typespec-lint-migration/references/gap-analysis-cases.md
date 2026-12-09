@@ -8,6 +8,10 @@ Use the [shared public case set](https://github.com/MaryGao/lint-migration-skill
 
 Private enablement can read the public corpus at a pinned revision and use its own authorized private cases alongside it. Keep the public corpus read-only in this workflow. Capture approved private cases into the private corpus only; never send private inputs to the public Copilot adapter or copy private evidence, results, or approvals back to the public repository.
 
+## Resource lifecycle membership
+
+For a missing-operation diagnostic, compare the declared resource identity with the actual operation route, verb, and API version, then inspect the resolved lifecycle membership for that same version. An operation on an additional path may be associated with the same model without being the resource's own lifecycle operation; conversely, an operation declared on the resource route may be absent from resolved metadata. The [Vault source](https://github.com/Azure/azure-rest-api-specs/blob/78a3ae572e8cc365591cf14bdf92561d8b094c73/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L155-L229) and [resolver replay](https://github.com/MaryGao/typespec-azure-paging/blob/c94f8559a650d58f9f5a9e90dda317178d833ad8/migration-evidence/resource-required-operations/resolver-probe.json#L196-L251) show a resource PATCH alongside a separate certificate-upload path associated with the same model. Establish the cause for each case; this observation does not establish a general resolver defect or approve an exclusion algorithm.
+
 ## Collection GETs modeled as parent actions
 
 For a Swagger-only collection finding, check whether the corresponding TypeSpec operation is a registered child LIST or a GET action on the parent. Resolve both the child resource and the action, inspect their exact paths and response item models, and check the published Bicep resource index and reference. Do not infer the child from a route or assume every collection-shaped action lists resources.

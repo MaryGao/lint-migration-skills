@@ -41,6 +41,8 @@ For the ready check, verify the description's section order, fully addressed iss
 
 Use the contributor guide's external integration check: apply `int:azure-specs` to the implementation PR, or ask the user to apply it if permissions prevent it. Verify the resulting Azure REST API Specs run on the latest head. This check and the migration's scoped Swagger/TypeSpec comparison serve different purposes; neither replaces the other.
 
+Before toggling an existing integration label, inspect the PR timeline and current-head runs for policy automation. In [#6188](https://github.com/Azure/typespec-azure/pull/6188), a policy bot repeatedly restored the label after removal; cancellations did not prevent a later run. Do not cancel external integration merely to enforce an optional comparison pilot.
+
 ### Integration branch and companion fixes
 
 The implementation PR target, migration-comparison revision, and branch checked out by external integration are separate facts. Before diagnosing an integration failure or preparing a companion change in another repository:
