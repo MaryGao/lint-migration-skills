@@ -14,7 +14,7 @@ When a Swagger diagnostic omits its source URI, recover the source only if the e
 
 ## Evidence-driven investigation and classification gate
 
-Full coverage means every eligible input is assessed and every diagnostic is reconciled; it does **not** mean every case must receive a definitive cause. Keep coverage work separate from investigation effort: automate inventory, exact matching, deduplication, and candidate grouping, while requiring case evidence before assigning a cause. Group likely repeats to prioritize investigation, but apply a representative's conclusion to another case only after verifying that member has the same decisive facts. Otherwise retain that member as **Needs investigation**.
+Full coverage means every eligible input is assessed and every diagnostic is reconciled; it does **not** mean every case must receive a definitive cause. However, **do not stop at rough triage buckets and leave one-sided cases in `Needs investigation` without first running a per-case evidence pass**. When there are many one-sided cases, write a short read-only probe against `resolveArmResources(program)`, HTTP operations, model decorators (`@singleton`, `@added`, scope), Swagger paths/definitions, and approved rule/PR policy so every member's decisive facts are checked automatically. Leave a case in **Needs investigation** only when its cause or policy genuinely remains unsettled *after* that per-case evidence pass, never as a shortcut to skip investigation. Group likely repeats to prioritize investigation, and apply a representative's conclusion to another case only after verifying that member has the same decisive facts. Otherwise retain that member as **Needs investigation**.
 
 For each one-sided or suspicious matched case, use this loop:
 
