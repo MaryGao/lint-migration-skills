@@ -95,15 +95,11 @@ Distinguish executable behavior from documentation/diagnostic wording, and link 
 
 ### 7. `## Run settings and evidence`
 
-Provide a concise bullet list with pinned, reproducible settings:
+Keep this section short — **3 concise bullets** (leave file SHA-256 hashes, plugin internals, and per-project receipts in local validation storage, and do not repeat caveats already stated above):
 
-- **TypeSpec:** Node version, compiler version, `core` commit link, compilation mode (e.g., target-only no-emit, candidate packages mapped without editing the shared specs checkout, rule explicitly enabled, source suppressions retained), assessed count, compiler error/ambient diagnostic status, and built rule file SHA-256.
-- **Swagger:** AutoRest version, validator version, rulesets version, validator core version, and README suppression policy.
-- **Swagger provenance:** Whether Swagger was newly executed at the pinned specs commit or reused from an earlier specs commit, with verified activation/completion markers and receipt/log/input hash checks.
-- **Selection:** Exact Swagger version and root-document selection policy (and manifest criteria for a selected subset).
-- **Comparison limits:** TypeSpec declaration view vs single Swagger version per service, TypeSpec-generated status, and explicit statement that version-matched and suppression-inclusive parity are not claimed.
-- **Evidence storage:** Note that per-project receipts and raw logs are retained in local validation storage (not committed to the PR), and link `[Case evidence](cases.md)`.
-- Close with a single-sentence status line summarizing whether all one-sided gaps are accounted for or which remain open/unresolved.
+- **Tools:** TypeSpec compiler version (declaration view, source suppressions kept); Swagger validator and rulesets versions (fresh run or reused from pinned commit, README suppressions off/on).
+- **Selection:** One-line Swagger version/root-document selection policy (and subset criteria if not full population).
+- **Evidence:** Link to `[cases.md](cases.md)` (note raw logs/receipts are kept locally).
 
 ## Required `cases.md` structure and conventions
 
