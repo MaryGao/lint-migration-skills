@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "gap": "node tools/gap-analyzer/cli.mjs"
+    "gap": "node tools/gap-analyzer/cli.mjs",
+    "verify:report": "node tools/report-verifier/verify-report.mjs"
   }
 }

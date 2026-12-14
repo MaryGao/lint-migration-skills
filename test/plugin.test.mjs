@@ -21,3 +21,31 @@ test("marketplace plugin includes the skill, its references and analyzer", () =>
     assert.ok(fs.existsSync(path.resolve(skill, target)), `Missing bundled reference: ${target}`);
   }
 });
+
+test("report format reference encodes the required 7-section migration.md contract", () => {
+  const skill = path.join(root, ".github", "skills", "swagger-to-typespec-lint-migration");
+  const reportFormatPath = path.join(skill, "references", "report-format.md");
+  const reportFormat = fs.readFileSync(reportFormatPath, "utf8");
+  const requiredSections = [
+    "# Migration report: \\`<rule>\\`",
+    "## One-sided cases",
+    "## Scope",
+    "## Coverage",
+    "## Why diagnostic counts differ",
+    "## Function-level coverage",
+    "## Run settings and evidence",
+  ];
+  let cursor = -1;
+  for (const heading of requiredSections) {
+    const idx = reportFormat.indexOf(heading, cursor + 1);
+    assert.ok(idx > cursor, `Missing or out-of-order section in report-format.md: ${heading}`);
+    cursor = idx;
+  }
+  const gapAnalysis = fs.readFileSync(path.join(skill, "references", "gap-analysis.md"), "utf8");
+  assert.match(gapAnalysis, /report-format\.md/);
+  const pairedValidation = fs.readFileSync(
+    path.join(skill, "references", "paired-validation.md"),
+    "utf8",
+  );
+  assert.match(pairedValidation, /report-format\.md/);
+});

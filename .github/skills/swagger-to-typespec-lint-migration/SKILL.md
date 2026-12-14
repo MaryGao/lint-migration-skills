@@ -34,7 +34,7 @@ Use [paired validation](references/paired-validation.md) and the shared [gap-ana
 
 Implement linter rules against the declaration view, not individual API-version snapshots. Do not enumerate API versions or emit per-version findings. For evidence-backed versioning differences in gap analysis, follow the [known-issue workflow](references/gap-analysis-cases.md#versioning-differences); do not change the linter to obtain version parity.
 
-Lead migration reports with classified Swagger-only and TypeSpec-only cases, linked evidence, and next checks.
+Lead migration reports with classified Swagger-only and TypeSpec-only cases, linked evidence, and next checks, strictly following the [report format contract](references/report-format.md) for `migration.md` and `cases.md`.
 
 After every real-spec validation run or rerun, show the user the gap analysis directly **in a Markdown table**, even if the run was partial, failed, or reused one side. State what ran, what remains unassessed, and whether the evidence supports a complete comparison; do not rely on a PR or report link alone.
 
