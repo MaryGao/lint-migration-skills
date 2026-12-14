@@ -10,6 +10,34 @@ Use this method for implementation and enablement comparisons. The workflow matr
 4. **Reconcile.** Preserve raw diagnostic counts separately from grouped cases or equivalent defects. Show how every raw count and the signed Swagger-minus-TypeSpec difference reconcile, including any unresolved remainder. Keep both directions visible even when the net difference is zero. Do not claim version-matched or suppression-inclusive parity unless demonstrated.
 5. **Publish and refresh.** Publish a report appropriate to the workflow and repository, with case evidence in an authorized location. When the rule, dependencies, specs, settings, or conclusions materially change, rerun affected checks and reconcile all affected report sections and PR summaries; do not append competing summaries or equalize counts by changing lint policy.
 
+## Evidence-driven investigation and classification gate
+
+Full coverage means every eligible input is assessed and every diagnostic is reconciled; it does **not** mean every case must receive a definitive cause. Keep coverage work separate from investigation effort: automate inventory, exact matching, deduplication, and candidate grouping, while requiring case evidence before assigning a cause. Group likely repeats to prioritize investigation, but apply a representative's conclusion to another case only after verifying that member has the same decisive facts. Otherwise retain that member as **Needs investigation**.
+
+For each one-sided or suspicious matched case, use this loop:
+
+1. **State the observation neutrally.** Pin the run, rule and spec revisions; record direction, exact diagnostic target, service/project, resource identity, operation/path, scope, API version, and whether either side was reused. Do not put an inferred cause in the observation.
+2. **Enumerate competing explanations.** Consider at least the relevant layers: spec authoring, resolver/resource association, linter implementation, Swagger validator implementation, comparison/selection/suppression setup, and policy/expected behavior. Add “the API really violates the requirement” and “the apparent match is a different resource, operation, scope, or version” where plausible.
+3. **Choose a discriminating check.** Ask what result would distinguish the leading explanations and what evidence could falsify the preferred one. A useful next step tests a specific uncertainty, not merely gathers more files.
+4. **Trace the causal chain.** Follow the relevant links from diagnostic through rule/helper decision to resolved metadata or Swagger association, source declaration, and HTTP contract. Establish expected behavior independently using the approved rule design, a relevant design decision, service-owner evidence, or authoritative resource references as appropriate. For resource cases inspect identity, parent/child relation, scope, lifecycle/action role, response identity and examples where material to competing explanations. A resource-shaped path or model name alone is not proof. Require proof for the bounded claim, not unrelated layers: a missing-PUT false positive caused by Swagger's response-association helper can be established on that Swagger document without a TypeSpec resolver replay. Separate response-code compliance from whether PUT exists.
+5. **Run an isolated check when source inspection cannot distinguish causes.** Change one relevant association or input at a time; compare before/after resolver output, actual rule diagnostics, and emitted HTTP contract. Check that the real resource and its other lifecycle operations remain. Label checks proposed, executed, or verified and pin their revisions. Do not infer correctness just because a warning disappeared.
+6. **Pass the classification gate or abstain.** Attribute a cause only when evidence supports the chain and the plausible alternatives are rejected or bounded. If the behavior is understood but policy is unsettled, retain **human judgment required**. If the cause/expected behavior is not established, retain **Needs investigation** and name the missing fact and next discriminating check.
+7. **Separate cause from resolution.** Record whether a change is proposed, locally verified, merged, or verified on the actual consuming revision. A known issue identifies a tracked mechanism; it does not prove a fix. Merge to one branch does not prove propagation to another integration branch.
+
+Do not compress these independent questions into one label:
+
+| Dimension | Question | Example |
+|---|---|---|
+| Observation/direction | What did each validator report on the compared target? | TypeSpec-only warning at `.../createQueryKey`. |
+| Mechanism layer | Where does the behavior originate? | A resource lifecycle template applied to a POST action in the TypeSpec declaration. |
+| Diagnostic disposition | Is the warning valid for the intended check? | False positive for a synthetic action-path resource. |
+| Policy status | Is expected behavior agreed for this scenario? | Whether a parent-bound collection action satisfies a child LIST requirement remains undecided. |
+| Resolution status | What has been verified about the proposed fix? | Resolver replay passed locally; integration consumer not yet checked. |
+
+A spec-authoring mechanism may cause a false-positive linter diagnostic; these are compatible conclusions, not competing categories. “Known issue,” “unpaired version,” and “matches a group pattern” are evidence or triage notes, not dispositions. For example, a POST incorrectly declared with a resource-create template can create a synthetic resource record; prove that chain from declaration through resolver to the exact warning before calling it a spec-authoring issue. Conversely, an HTTP collection GET authored as a parent action explains why a registered-LIST rule does not see it, but does not by itself prove either the spec or linter is wrong; settle the rule policy separately. A proposed change that removes a certificate warning but also removes a documented deployable child is not verified as a correct fix.
+
+Retain evidence-backed partial knowledge when the final cause or diagnostic validity remains unknown. A missed expected warning is a **false negative**, not a false positive; name the silent side and establish that the check ran. Keep policy-unresolved findings in **Needs investigation** totals even when their mechanism is established. Review approval means the bounded explanation was accepted, not that policy was settled or a fix verified. Missing fix verification must not erase a supported diagnosis, and a historical observation does not establish current behavior.
+
 ## Classify one-sided cases
 
 For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it), **disposition** (what the evidence shows), and **comparison limits** (such as an unpaired API version) separately. Use one current disposition per case:

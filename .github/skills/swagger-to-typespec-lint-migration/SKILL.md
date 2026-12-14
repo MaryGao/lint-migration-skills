@@ -27,7 +27,7 @@ Commit and push approved code directly to the existing PR head branch once requi
 
 **Enablement:** verify the rule and package, prepare the enablement PR, run any required comparison and report, then handle review and CI. Follow [enablement](references/enablement.md). Public non-resource enablement still needs normal PR checks and review, but not a full gap report unless requested.
 
-Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
+Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. The gap-analysis method separates full-population coverage from case-level investigation, applies an evidence-driven classification gate, and allows unresolved findings to remain unresolved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
 
 Implement linter rules against the declaration view, not individual API-version snapshots. Do not enumerate API versions or emit per-version findings. For evidence-backed versioning differences in gap analysis, follow the [known-issue workflow](references/gap-analysis-cases.md#versioning-differences); do not change the linter to obtain version parity.
 

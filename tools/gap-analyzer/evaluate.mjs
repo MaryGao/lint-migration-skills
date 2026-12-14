@@ -23,11 +23,19 @@ export function evaluateCase(value, prediction, review) {
   const expected = reference.expectedClassification;
   const actual = analysis.classification;
   const cited = new Set(analysis.claims.flatMap((claim) => claim.evidenceIds));
+  const reasoningEvidence = new Set([
+    ...analysis.investigation.hypotheses
+      .filter((hypothesis) => hypothesis.status === "supported")
+      .flatMap((hypothesis) => hypothesis.evidenceIds),
+    ...analysis.investigation.decisiveChecks.flatMap((check) => check.evidenceIds),
+    ...analysis.investigation.causalChain.flatMap((step) => step.evidenceIds),
+  ]);
   const checks = {
     cause: actual.cause === expected.cause,
     affectedSide: actual.affectedSide === expected.affectedSide,
     status: actual.status === expected.status,
     requiredEvidence: reference.supportingEvidence.every((id) => cited.has(id)),
+    causalEvidence: reference.supportingEvidence.every((id) => reasoningEvidence.has(id)),
   };
   let humanReview = null;
   if (review) {

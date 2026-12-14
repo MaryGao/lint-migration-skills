@@ -15,14 +15,81 @@ function fixture() {
 }
 
 function answer(value) {
+  const expected = value.reference.expectedClassification;
+  const insufficient = expected.status === "insufficient_evidence";
+  const mechanismLayer = insufficient
+    ? "unknown"
+    : expected.cause === "implementation_bug"
+      ? expected.affectedSide === "swagger"
+        ? "swagger_validator"
+        : "typespec_linter"
+      : expected.cause === "resource_resolution_difference"
+        ? "resolver"
+        : expected.cause === "representation_difference"
+          ? "comparison_setup"
+          : expected.cause === "rule_semantic_difference"
+            ? "spec_authoring"
+            : "none";
+  const evidenceIds = value.evidence.map((item) => item.id);
   return {
     caseId: value.caseId,
-    classification: structuredClone(value.reference.expectedClassification),
+    classification: structuredClone(expected),
+    investigation: {
+      observation: value.observedGap.description,
+      hypotheses: insufficient
+        ? [
+            { layer: "spec_authoring", status: "open", reason: "The case evidence is incomplete.", evidenceIds: [] },
+            { layer: "typespec_linter", status: "open", reason: "The case evidence is incomplete.", evidenceIds: [] },
+          ]
+        : [
+            { layer: mechanismLayer, status: "supported", reason: "Synthetic evidence-backed hypothesis.", evidenceIds },
+            { layer: "unknown", status: "open", reason: "A competing explanation remains possible.", evidenceIds: [] },
+          ],
+      decisiveChecks: [
+        {
+          question: "Does the evidence distinguish the competing explanations?",
+          result: insufficient ? "The supplied evidence does not establish a cause." : "Synthetic fixture result.",
+          evidenceIds: insufficient ? [] : evidenceIds,
+        },
+      ],
+      causalChain: insufficient
+        ? []
+        : [
+            { step: "Synthetic causal step from input to mechanism.", evidenceIds },
+            { step: "Synthetic causal step from mechanism to diagnostic.", evidenceIds },
+          ],
+      mechanismLayer,
+      diagnosticDisposition: insufficient
+        ? "unknown"
+        : expected.status === "human_judgment_required"
+          ? "behavior_difference"
+          : expected.cause === "implementation_bug"
+            ? "false_positive"
+            : expected.cause === "expected_behavior"
+              ? "valid_finding"
+              : "behavior_difference",
+      policyStatus: insufficient
+        ? "unknown"
+        : expected.status === "human_judgment_required"
+          ? "unresolved"
+          : "established",
+      policyEvidenceIds: insufficient || expected.status === "human_judgment_required" ? [] : evidenceIds,
+      resolutionStatus: "not_started",
+      resolutionEvidenceIds: [],
+      remainingUncertainty: insufficient
+        ? ["The causal mechanism is not established."]
+        : expected.status === "human_judgment_required"
+          ? ["The applicable policy decision is unresolved."]
+          : [],
+    },
     explanation: "Synthetic test answer; semantic correctness is not automatically established.",
-    claims: [{ text: "Synthetic claim", evidenceIds: [...value.reference.supportingEvidence] }],
-    alternatives: [],
-    missingEvidence: [],
-    confidence: "high",
+    claims: insufficient ? [] : [{ text: "Synthetic claim", evidenceIds }],
+    missingEvidence: insufficient
+      ? ["The decisive source or execution evidence is missing."]
+      : expected.status === "human_judgment_required"
+        ? ["The applicable policy decision is not recorded."]
+        : [],
+    confidence: insufficient ? "low" : "high",
   };
 }
 
@@ -78,15 +145,99 @@ test("supports honest abstention but rejects unsupported confident attribution",
   const value = fixture();
   const input = analyzerInput(value);
   const analysis = answer(value);
+  analysis.investigation.mechanismLayer = "unknown";
+  analysis.investigation.diagnosticDisposition = "unknown";
+  analysis.investigation.causalChain = [];
+  analysis.investigation.hypotheses = [
+    { layer: "spec_authoring", status: "open", reason: "Not enough evidence.", evidenceIds: [] },
+    { layer: "typespec_linter", status: "open", reason: "Not enough evidence.", evidenceIds: [] },
+  ];
   analysis.classification = { cause: null, affectedSide: "unknown", status: "insufficient_evidence" };
   analysis.claims = [];
   analysis.missingEvidence = ["The exact run activation is unavailable."];
+  analysis.investigation.remainingUncertainty = ["The cause is not established."];
   analysis.confidence = "low";
   assert.equal(validateAnalysis(analysis, input), analysis);
+  analysis.investigation.hypotheses[0].status = "supported";
+  analysis.investigation.hypotheses[0].evidenceIds = [value.evidence[0].id];
+  analysis.investigation.mechanismLayer = "spec_authoring";
+  assert.throws(() => validateAnalysis(analysis, input), /known mechanism requires/);
+  analysis.investigation.causalChain = [
+    { step: "The declaration uses a resource lifecycle template.", evidenceIds: [value.evidence[0].id] },
+  ];
+  assert.equal(validateAnalysis(analysis, input), analysis);
+  analysis.classification.cause = "implementation_bug";
+  assert.throws(() => validateAnalysis(analysis, input), /null cause and unknown side/);
+  analysis.classification.cause = null;
+  analysis.investigation.hypotheses[0].status = "open";
+  analysis.investigation.hypotheses[0].evidenceIds = [];
+  analysis.investigation.mechanismLayer = "swagger_validator";
+  assert.throws(() => validateAnalysis(analysis, input), /known mechanism requires/);
   analysis.confidence = "high";
+  analysis.investigation.mechanismLayer = "unknown";
   assert.throws(() => validateAnalysis(analysis, input), /low confidence/);
   analysis.classification = { cause: "implementation_bug", affectedSide: "typespec", status: "classified" };
   assert.throws(() => validateAnalysis(analysis, input), /evidence-linked claims/);
+});
+
+test("keeps a known action-authored mechanism separate from unresolved LIST policy", () => {
+  const value = JSON.parse(readFileSync(new URL("../cases/nested-list-action-authored.json", import.meta.url), "utf8"));
+  const input = analyzerInput(value);
+  const analysis = answer(value);
+  assert.equal(analysis.investigation.mechanismLayer, "spec_authoring");
+  assert.equal(analysis.investigation.diagnosticDisposition, "behavior_difference");
+  assert.equal(analysis.investigation.policyStatus, "unresolved");
+  assert.equal(validateAnalysis(analysis, input), analysis);
+
+  analysis.investigation.diagnosticDisposition = "unknown";
+  assert.equal(validateAnalysis(analysis, input), analysis);
+  analysis.investigation.policyStatus = "established";
+  analysis.investigation.policyEvidenceIds = [value.evidence[0].id];
+  assert.throws(() => validateAnalysis(analysis, input), /unresolved policy decision/);
+});
+
+test("represents a missed expected diagnostic without calling it a false positive", () => {
+  const value = fixture();
+  const analysis = answer(value);
+  analysis.investigation.diagnosticDisposition = "false_negative";
+  assert.equal(validateAnalysis(analysis, analyzerInput(value)), analysis);
+});
+
+test("requires explicit authority evidence before claiming policy is established", () => {
+  const value = fixture();
+  const input = analyzerInput(value);
+  const analysis = answer(value);
+  analysis.investigation.policyEvidenceIds = [];
+  assert.throws(() => validateAnalysis(analysis, input), /established policy requires/);
+});
+
+test("does not turn a historical unresolved case into a confident mechanism", () => {
+  const value = JSON.parse(readFileSync(new URL("../cases/nested-list-mixed-template-identities.json", import.meta.url), "utf8"));
+  const input = analyzerInput(value);
+  const analysis = answer(value);
+  assert.equal(analysis.classification.status, "insufficient_evidence");
+  assert.equal(analysis.investigation.mechanismLayer, "unknown");
+  assert.deepEqual(analysis.investigation.causalChain, []);
+  assert.equal(validateAnalysis(analysis, input), analysis);
+});
+
+test("requires evidence for causal steps and verified resolution claims", () => {
+  const value = fixture();
+  const input = analyzerInput(value);
+  const analysis = answer(value);
+  analysis.investigation.causalChain[0].evidenceIds = ["invented"];
+  assert.throws(() => validateAnalysis(analysis, input), /unknown evidence ID/);
+  const verified = answer(value);
+  verified.investigation.resolutionStatus = "merged";
+  assert.throws(() => validateAnalysis(verified, input), /verified resolution requires/);
+  verified.investigation.resolutionEvidenceIds = [value.evidence[0].id];
+  assert.equal(validateAnalysis(verified, input), verified);
+  verified.classification = { cause: null, affectedSide: "unknown", status: "insufficient_evidence" };
+  verified.confidence = "low";
+  verified.missingEvidence = ["The expected policy is not established."];
+  verified.investigation.remainingUncertainty = ["The disposition needs confirmation."];
+  verified.investigation.resolutionEvidenceIds = [];
+  assert.throws(() => validateAnalysis(verified, input), /verified resolution requires/);
 });
 
 test("matching labels and citations do not certify reference or explanation correctness", () => {
@@ -98,6 +249,24 @@ test("matching labels and citations do not certify reference or explanation corr
   assert.equal(evaluateCase(value, result).status, "explanation_needs_review");
   result.analysis.classification.affectedSide = "typespec";
   assert.equal(evaluateCase(value, result).status, "failed");
+});
+
+test("evidence cited in claims must also support the causal reasoning", () => {
+  const value = fixture();
+  const result = prediction(value);
+  const requiredId = value.reference.supportingEvidence[0];
+  const otherId = value.evidence.find((item) => item.id !== requiredId).id;
+  for (const hypothesis of result.analysis.investigation.hypotheses) {
+    if (hypothesis.status === "supported") hypothesis.evidenceIds = [otherId];
+  }
+  result.analysis.investigation.decisiveChecks[0].evidenceIds = [otherId];
+  for (const step of result.analysis.investigation.causalChain) step.evidenceIds = [otherId];
+  value.reference.reviewStatus = "reviewed";
+  value.reference.reviewedBy = ["Synthetic test reviewer"];
+  const assessment = evaluateCase(value, result);
+  assert.equal(assessment.automatedChecks.requiredEvidence, true);
+  assert.equal(assessment.automatedChecks.causalEvidence, false);
+  assert.equal(assessment.status, "failed");
 });
 
 test("human review is tied to exact input, reference and answer", () => {
@@ -171,6 +340,19 @@ test("CLI reports pending-reference mismatches, refuses duplicate outputs, and f
     const report = JSON.parse(readFileSync(secondOutput, "utf8"));
     assert.equal(report.totals.reference_needs_review, 1);
     assert.equal(report.automatedMismatches, 1);
+    result.analysis.classification.status = "human_judgment_required";
+    result.analysis.investigation.policyStatus = "unresolved";
+    result.analysis.investigation.diagnosticDisposition = "unknown";
+    result.analysis.investigation.remainingUncertainty = ["Should this action satisfy LIST?"];
+    result.analysis.missingEvidence = ["An explicit policy decision."];
+    writeFileSync(join(results, "result.json"), JSON.stringify(result));
+    const policyOutput = join(directory, "policy.json");
+    const policy = spawnSync(process.execPath, [cli, "evaluate", cases, "--results", results, "--out", policyOutput], { encoding: "utf8" });
+    assert.equal(policy.status, 2, policy.stderr);
+    const policyReport = JSON.parse(readFileSync(policyOutput, "utf8"));
+    assert.equal(policyReport.analysisTotals.human_judgment_required, 1);
+    assert.equal(policyReport.unresolvedFindings, 1);
+    assert.equal(policyReport.totals.reference_needs_review, 1);
   } finally {
     rmSync(directory, { recursive: true });
   }

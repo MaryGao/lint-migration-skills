@@ -11,6 +11,33 @@ export const causes = [
 ];
 export const statuses = ["classified", "human_judgment_required", "insufficient_evidence"];
 export const sides = ["swagger", "typespec", "neither", "unknown"];
+export const mechanismLayers = [
+  "spec_authoring",
+  "resolver",
+  "typespec_linter",
+  "swagger_validator",
+  "comparison_setup",
+  "none",
+  "unknown",
+];
+export const diagnosticDispositions = [
+  "false_positive",
+  "false_negative",
+  "valid_finding",
+  "behavior_difference",
+  "not_applicable",
+  "unknown",
+];
+export const policyStatuses = ["established", "unresolved", "not_applicable", "unknown"];
+export const resolutionStatuses = [
+  "not_started",
+  "proposed",
+  "locally_verified",
+  "merged",
+  "consumer_verified",
+  "not_applicable",
+];
+export const hypothesisStatuses = ["supported", "rejected", "open"];
 
 function requireValue(condition, message) {
   if (!condition) throw new Error(message);
@@ -105,31 +132,139 @@ export function analyzerInput(value) {
 }
 
 export function validateAnalysis(value, input) {
-  object(value, ["caseId", "classification", "explanation", "claims", "alternatives", "missingEvidence", "confidence"], "analysis");
+  object(
+    value,
+    ["caseId", "classification", "investigation", "explanation", "claims", "missingEvidence", "confidence"],
+    "analysis",
+  );
   requireValue(value.caseId === input.caseId, "analysis: case ID mismatch");
   classification(value.classification, "analysis.classification");
   text(value.explanation, "analysis.explanation");
   choice(value.confidence, ["low", "medium", "high"], "analysis.confidence");
   strings(value.missingEvidence, "analysis.missingEvidence");
-  requireValue(Array.isArray(value.claims) && Array.isArray(value.alternatives), "analysis: claims and alternatives must be arrays");
+  requireValue(Array.isArray(value.claims), "analysis: claims must be an array");
   const ids = new Set(input.evidence.map((item) => item.id));
   for (const claim of value.claims) {
     object(claim, ["text", "evidenceIds"], "claim");
     text(claim.text, "claim.text");
     evidenceIds(claim.evidenceIds, ids, "claim.evidenceIds");
   }
-  for (const alternative of value.alternatives) {
-    object(alternative, ["explanation", "disposition", "evidenceIds"], "alternative");
-    text(alternative.explanation, "alternative.explanation");
-    choice(alternative.disposition, ["rejected", "possible"], "alternative.disposition");
-    evidenceIds(alternative.evidenceIds, ids, "alternative.evidenceIds", alternative.disposition === "rejected");
+
+  const investigation = value.investigation;
+  object(
+    investigation,
+    [
+      "observation",
+      "hypotheses",
+      "decisiveChecks",
+      "causalChain",
+      "mechanismLayer",
+      "diagnosticDisposition",
+      "policyStatus",
+      "policyEvidenceIds",
+      "resolutionStatus",
+      "resolutionEvidenceIds",
+      "remainingUncertainty",
+    ],
+    "investigation",
+  );
+  text(investigation.observation, "investigation.observation");
+  choice(investigation.mechanismLayer, mechanismLayers, "investigation.mechanismLayer");
+  choice(investigation.diagnosticDisposition, diagnosticDispositions, "investigation.diagnosticDisposition");
+  choice(investigation.policyStatus, policyStatuses, "investigation.policyStatus");
+  evidenceIds(investigation.policyEvidenceIds, ids, "investigation.policyEvidenceIds", false);
+  choice(investigation.resolutionStatus, resolutionStatuses, "investigation.resolutionStatus");
+  strings(investigation.remainingUncertainty, "investigation.remainingUncertainty");
+
+  requireValue(
+    Array.isArray(investigation.hypotheses) && investigation.hypotheses.length >= 2,
+    "analysis: compare at least two plausible hypotheses",
+  );
+  for (const hypothesis of investigation.hypotheses) {
+    object(hypothesis, ["layer", "status", "reason", "evidenceIds"], "hypothesis");
+    choice(hypothesis.layer, mechanismLayers, "hypothesis.layer");
+    choice(hypothesis.status, hypothesisStatuses, "hypothesis.status");
+    text(hypothesis.reason, "hypothesis.reason");
+    evidenceIds(hypothesis.evidenceIds, ids, "hypothesis.evidenceIds", hypothesis.status !== "open");
+  }
+  requireValue(
+    investigation.hypotheses.some((hypothesis) => hypothesis.status !== "supported"),
+    "analysis: retain at least one alternative that is rejected or remains open",
+  );
+
+  requireValue(
+    Array.isArray(investigation.decisiveChecks) && investigation.decisiveChecks.length > 0,
+    "analysis: identify at least one discriminating check",
+  );
+  for (const check of investigation.decisiveChecks) {
+    object(check, ["question", "result", "evidenceIds"], "decisive check");
+    text(check.question, "decisive check.question");
+    text(check.result, "decisive check.result");
+    evidenceIds(check.evidenceIds, ids, "decisive check.evidenceIds", false);
+  }
+
+  requireValue(Array.isArray(investigation.causalChain), "investigation.causalChain: expected array");
+  for (const step of investigation.causalChain) {
+    object(step, ["step", "evidenceIds"], "causal chain step");
+    text(step.step, "causal chain step.step");
+    evidenceIds(step.evidenceIds, ids, "causal chain step.evidenceIds");
+  }
+  evidenceIds(investigation.resolutionEvidenceIds, ids, "investigation.resolutionEvidenceIds", false);
+
+  if (investigation.mechanismLayer !== "unknown") {
+    requireValue(
+      investigation.causalChain.length > 0 &&
+        investigation.hypotheses.some(
+          (hypothesis) => hypothesis.layer === investigation.mechanismLayer && hypothesis.status === "supported",
+        ),
+      "analysis: a known mechanism requires a supported hypothesis and evidence-backed causal link",
+    );
+  }
+  if (investigation.diagnosticDisposition !== "unknown") {
+    requireValue(value.claims.length > 0, "analysis: a known disposition requires evidence-linked claims");
+  }
+  if (investigation.policyStatus === "established") {
+    requireValue(
+      investigation.policyEvidenceIds.length > 0,
+      "analysis: established policy requires linked authority evidence",
+    );
+  }
+  if (["locally_verified", "merged", "consumer_verified"].includes(investigation.resolutionStatus)) {
+    requireValue(
+      investigation.resolutionEvidenceIds.length > 0,
+      "analysis: verified resolution requires linked verification evidence",
+    );
   }
   if (value.classification.status === "insufficient_evidence") {
     requireValue(value.missingEvidence.length > 0 && value.confidence === "low", "analysis: abstention requires missing evidence and low confidence");
+    requireValue(
+      investigation.remainingUncertainty.length > 0,
+      "analysis: abstention requires explicit remaining uncertainty",
+    );
   } else {
     requireValue(value.claims.length > 0, "analysis: attribution requires evidence-linked claims");
+    requireValue(
+      investigation.mechanismLayer !== "unknown" &&
+        investigation.causalChain.length >= 2 &&
+        investigation.hypotheses.some(
+          (hypothesis) =>
+            hypothesis.layer === investigation.mechanismLayer && hypothesis.status === "supported",
+        ),
+      "analysis: a category requires a supported mechanism and evidence-backed causal chain",
+    );
     if (value.classification.status === "human_judgment_required") {
-      requireValue(value.missingEvidence.length > 0, "analysis: identify the decision requiring human judgment");
+      requireValue(
+        investigation.policyStatus === "unresolved" &&
+          investigation.remainingUncertainty.length > 0 &&
+          value.missingEvidence.length > 0,
+        "analysis: identify the unresolved policy decision",
+      );
+    } else {
+      requireValue(
+        investigation.diagnosticDisposition !== "unknown" &&
+          ["established", "not_applicable"].includes(investigation.policyStatus),
+        "analysis: a classified result requires a known disposition and established or inapplicable policy",
+      );
     }
   }
   return value;

@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { runCopilot } from "./copilot.mjs";
 import { evaluateCase } from "./evaluate.mjs";
 import { captureCases } from "./capture.mjs";
-import { digest, validateCase } from "./contracts.mjs";
+import { digest, statuses, validateCase } from "./contracts.mjs";
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -82,6 +82,8 @@ function main() {
       schemaVersion: 1,
       createdAt: new Date().toISOString(),
       automatedMismatches: results.filter((item) => item.automatedChecks && Object.values(item.automatedChecks).some((passed) => !passed)).length,
+      analysisTotals: Object.fromEntries(statuses.map((status) => [status, results.filter((item) => item.actualAnswer?.classification.status === status).length])),
+      unresolvedFindings: results.filter((item) => ["human_judgment_required", "insufficient_evidence"].includes(item.actualAnswer?.classification.status)).length,
       cases: results,
       totals: Object.fromEntries(["passed", "failed", "reference_needs_review", "explanation_needs_review", "missing_result", "execution_failed"].map((status) => [status, results.filter((item) => item.status === status).length])),
     };

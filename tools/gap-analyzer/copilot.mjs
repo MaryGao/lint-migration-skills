@@ -2,7 +2,17 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { analyzerInput, causes, digest, validateAnalysis } from "./contracts.mjs";
+import {
+  analyzerInput,
+  causes,
+  diagnosticDispositions,
+  digest,
+  hypothesisStatuses,
+  mechanismLayers,
+  policyStatuses,
+  resolutionStatuses,
+  validateAnalysis,
+} from "./contracts.mjs";
 
 export const prompt = `Analyze the diagnostic gap in the JSON evidence packet appended below.
 Return exactly one JSON object, without Markdown or surrounding prose.
@@ -16,9 +26,36 @@ Distinguish a Swagger implementation defect from a TypeSpec implementation defec
 Separate source/emission or resource-resolution differences from policy decisions.
 Do not assume absent results mean a rule ran; require execution evidence.
 Historic receipts do not prove behavior on a newer revision.
+Investigate one observation at a time. State the observed diagnostic without inferring
+its cause. Compare at least two plausible explanations, identify a check that distinguishes
+them, and trace the relevant links from input through helper/rule decision to the observation.
+For resource-association claims, verify the identities, paths, scopes, operation roles,
+response identities and versions that distinguish the competing explanations.
+Require only evidence material to the bounded claim: a Swagger-only missing-PUT false
+positive can be established from the same Swagger contract and validator helper, without
+a TypeSpec resolver replay. A fix replay is not a prerequisite for identifying a mechanism.
+Use authoritative resource/design evidence when resource intent is disputed; do not make
+Bicep or service-owner approval a universal prerequisite for executable behavior.
+Pinned historical run summaries are evidence for their stated observation, not current
+execution proof. Distinguish direct source, reported observations and inferences; bound
+conclusions to the exact representative and revision supplied.
+Do not label the spec, resolver, linter, validator, comparison setup, or policy as faulty
+until the causal chain is supported by supplied evidence. Ask what observation could
+falsify the preferred explanation. A known mechanism is not automatically a defect or
+an approved policy.
+Keep four questions separate: the observation; the technical mechanism layer; whether
+the diagnostic is valid; and whether a proposed fix is verified. A spec-authoring defect
+can cause a false-positive diagnostic. Warning disappearance does not prove a fix if a
+required resource, operation, scope, or contract also disappeared. A merged change is
+not consumer-verified without evidence from the consuming revision.
+Do not apply a representative case to every member of a noisy group without checking
+that each member has the same decisive facts. Preserve each unverified member as open.
 State missing evidence and uncertainty explicitly. If the cause cannot be established,
 use insufficient_evidence with null cause, unknown affectedSide and low confidence.
-If the cause is supported but policy/action needs a human decision, use human_judgment_required.
+Preserve independently supported partial facts in the investigation, but keep unproven
+dimensions unknown and identify the missing causal link. If the mechanism is established
+but a policy/action decision remains, use human_judgment_required and identify that exact
+decision.
 Cause taxonomy: ${causes.join(", ")}.
 Definitions:
 - implementation_bug: demonstrated violation of the intended check in an identified implementation.
@@ -32,6 +69,16 @@ Definitions:
 - expected_behavior: evidence establishes the observed outcome is required by the agreed policy.
 For differences without a demonstrated faulty side, use affectedSide neither.
 Do not name typespec as faulty merely because it produces more diagnostics.
+affectedSide identifies the side with the demonstrated defect, including source authoring,
+not only the linter implementation. A demonstrated TypeSpec declaration defect can use
+typespec with mechanismLayer spec_authoring even when the resolver and linter correctly
+consume that declaration. Keep implementation_bug for a demonstrated implementation defect.
+Mechanism layers (identify where the observed behavior originates; this is not blame):
+${mechanismLayers.join(", ")}.
+Diagnostic dispositions: ${diagnosticDispositions.join(", ")}.
+Policy statuses: ${policyStatuses.join(", ")}.
+Resolution statuses: ${resolutionStatuses.join(", ")}.
+Hypothesis statuses: ${hypothesisStatuses.join(", ")}.
 Output shape:
 {
   "caseId": "the supplied caseId",
@@ -40,19 +87,68 @@ Output shape:
     "affectedSide": "swagger | typespec | neither | unknown",
     "status": "classified | human_judgment_required | insufficient_evidence"
   },
+  "investigation": {
+    "observation": "the diagnostic and exact target, stated without a cause",
+    "hypotheses": [
+      {
+        "layer": "one mechanism layer",
+        "status": "supported | rejected | open",
+        "reason": "why this explanation is supported, contradicted, or still possible",
+        "evidenceIds": ["supplied evidence IDs; empty only for an open hypothesis"]
+      },
+      {
+        "layer": "a competing mechanism layer",
+        "status": "supported | rejected | open",
+        "reason": "why this explanation is supported, contradicted, or still possible",
+        "evidenceIds": ["supplied evidence IDs; empty only for an open hypothesis"]
+      }
+    ],
+    "decisiveChecks": [
+      {
+        "question": "the check that distinguishes the hypotheses",
+        "result": "what the supplied evidence establishes or what could not be checked",
+        "evidenceIds": ["supplied evidence IDs, or empty when the check was not available"]
+      }
+    ],
+    "causalChain": [
+      {"step": "one link in the mechanism from declaration/contract to observed diagnostic", "evidenceIds": ["supplied evidence IDs"]},
+      {"step": "the next link showing how the mechanism produced the diagnostic", "evidenceIds": ["supplied evidence IDs"]}
+    ],
+    "mechanismLayer": "one mechanism layer",
+    "diagnosticDisposition": "false_positive | false_negative | valid_finding | behavior_difference | not_applicable | unknown",
+    "policyStatus": "established | unresolved | not_applicable | unknown",
+    "policyEvidenceIds": ["evidence of approved rule intent or expected behavior; required when policyStatus is established"],
+    "resolutionStatus": "not_started | proposed | locally_verified | merged | consumer_verified | not_applicable",
+    "resolutionEvidenceIds": ["evidence proving the stated resolution status, empty unless verified"],
+    "remainingUncertainty": ["what is still unknown"]
+  },
   "explanation": "a short evidence-backed explanation and its limits",
   "claims": [{"text": "a factual claim", "evidenceIds": ["supplied evidence IDs"]}],
-  "alternatives": [{
-    "explanation": "a plausible competing explanation",
-    "disposition": "rejected | possible",
-    "evidenceIds": ["evidence required for a rejection"]
-  }],
   "missingEvidence": ["specific evidence or policy decision still needed"],
   "confidence": "low | medium | high"
 }
-Each attributed cause needs factual claims citing supplied evidence IDs.
-Reject a plausible alternative only with evidence. Do not claim a rollout decision is settled
-unless the supplied evidence includes that decision.`;
+Use at least two hypotheses and retain at least one rejected or open alternative.
+A supported or rejected hypothesis and every causal-chain step must cite evidence.
+Open hypotheses may have no evidence. A classified or
+human_judgment_required result needs a supported mechanism
+and at least two evidence-backed causal links. Only a classified result requires a known
+diagnostic disposition. false_negative means an expected diagnostic is missing on the
+identified side; false_positive means a reported diagnostic is incorrect.
+A human-judgment result must mark policy
+unresolved and state the exact decision in remainingUncertainty and missingEvidence.
+For classified results, policyStatus must be established or not_applicable. Scope policy
+to the diagnostic claim being classified, not every adjacent API-design question. Keep
+unrelated design questions in remainingUncertainty; do not let an unresolved envelope or
+response-code policy stand in for the narrower question of whether an operation exists.
+When policy is marked established, cite the approved design/rule or other authority in
+policyEvidenceIds; source behavior alone does not establish intended behavior.
+Insufficient evidence must not assign a final cause or faulty side; it may retain
+evidence-linked partial knowledge with explicit remaining uncertainty and low confidence.
+A known mechanism needs a supported hypothesis and causal link; a known disposition needs
+evidence-linked claims. Verified resolution statuses always require explicit resolution
+evidence, even when classification is unresolved. Do not equate warning removal with
+resource preservation or a correct fix. Missing fix verification need not invalidate an
+otherwise established diagnosis.`;
 
 export function parseResponse(text, input) {
   const analysis = JSON.parse(text.trim());
