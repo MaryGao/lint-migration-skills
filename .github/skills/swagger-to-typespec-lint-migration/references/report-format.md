@@ -83,15 +83,15 @@ Include the reconciliation table with these exact 4 columns and 6 rows:
 
 ### 6. `## Function-level coverage`
 
-Include a 2-column table mapping every material Swagger behavior to the evidence-backed TypeSpec outcome and any limits:
+Include a concise 2-column table with **one short plain-English line per Swagger check** (lead each outcome with a status like **Covered**, **Partial**, **Different**, or **Not covered**; avoid TypeSpec compiler API jargon like `createMetadataInfo` or `Visibility.Read`):
 
 ```markdown
 | Swagger behavior | TypeSpec outcome and limit |
 | ---------------- | -------------------------- |
-| ... | ... |
+| ... | **Covered** / **Partial** / **Different** — one-line plain-English summary of behavior and key limit. |
 ```
 
-Distinguish executable behavior from documentation/diagnostic wording, and link the pinned Swagger rule implementation when clarifying non-obvious behavior.
+Distinguish executable behavior from documentation/diagnostic wording, and link the pinned Swagger rule implementation only when clarifying non-obvious behavior.
 
 ### 7. `## Run settings and evidence`
 
