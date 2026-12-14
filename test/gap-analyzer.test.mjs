@@ -128,6 +128,19 @@ test("historical grouped counts state their unit and scope", () => {
   assert.throws(() => validateCase(value), /missing field/);
 });
 
+test("private-link synthetic list-only control is blind and remains outside the real case corpus", () => {
+  const control = JSON.parse(readFileSync(new URL("./fixtures/private-link-list-only.json", import.meta.url), "utf8"));
+  const input = analyzerInput(control);
+  assert.match(input.observedGap.scope, /synthetic.*exclude/i);
+  assert.equal(Object.hasOwn(input, "reference"), false);
+  const analysis = answer(control);
+  analysis.investigation.diagnosticDisposition = "false_negative";
+  analysis.investigation.mechanismLayer = "resolver";
+  analysis.investigation.hypotheses[0].layer = "resolver";
+  assert.equal(validateAnalysis(analysis, input), analysis);
+  assert.equal(evaluateCase(control, prediction(control, analysis)).status, "reference_needs_review");
+});
+
 test("rejects duplicate and fabricated evidence and unsupported causes", () => {
   const value = fixture();
   const input = analyzerInput(value);

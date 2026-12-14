@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "private-link-list-only-control",
+  "visibility": "public",
+  "rule": {
+    "swagger": ["PrivateEndpointResourceSchemaValidation"],
+    "typespec": "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema",
+    "candidateRevision": "9fc24d4768a0c7b1a490de863958abe44085881f"
+  },
+  "spec": {
+    "repository": "synthetic control, not an actual service",
+    "revision": "historical validation against specs 1775cd6359369f2e5092d08ada94b4b4c1b8acba",
+    "project": "Microsoft.ValidationControl",
+    "apiVersion": "synthetic"
+  },
+  "observedGap": {
+    "direction": "swagger_only",
+    "measurementUnit": "raw_diagnostics",
+    "scope": "One synthetic list-only child resource control; exclude from all real-service totals.",
+    "description": "On an equivalent malformed privateLinkResources collection GET response, the Swagger validator reports one schema finding while the TypeSpec rule reports none.",
+    "swaggerCount": 1,
+    "typespecCount": 0
+  },
+  "evidence": [
+    {
+      "id": "contract",
+      "source": "synthetic control from the historical private-link validation",
+      "locator": "PrivateLinkResources GET 200 response",
+      "excerpt": "The collection response has value items containing properties.groupId and properties.requiredMembers, but not properties.requiredZoneNames. The Swagger validator reports PrivateEndpointResourceSchemaValidation for the matching privateLinkResources GET 200 response."
+    },
+    {
+      "id": "resolver",
+      "source": "synthetic control from the historical private-link validation",
+      "locator": "resolveArmResources provider-control receipt",
+      "excerpt": "Widget and its child LinkResource are declared ProxyResources, but only Widget is returned as a resolved resource. The child listLinks GET has no resolved resource owner and is present as a provider operation. The TypeSpec rule emitted no finding."
+    },
+    {
+      "id": "rule",
+      "source": "https://github.com/MaryGao/typespec-azure-paging/blob/9fc24d4768a0c7b1a490de863958abe44085881f/packages/typespec-azure-resource-manager/src/rules/private-link-resource-schema.ts",
+      "locator": "exit listener and private-link GET response check",
+      "excerpt": "The rule iterates operations attached to resolveArmResources(program).resources and checks matching GET 200 privateLinkResources collections for a value array with items containing properties.groupId, properties.requiredMembers, and properties.requiredZoneNames. It does not iterate providerOperations."
+    },
+    {
+      "id": "intent",
+      "source": "https://github.com/Azure/typespec-azure/issues/6159#issuecomment-7182718716",
+      "locator": "Scope decision and issue description",
+      "excerpt": "The issue describes checking the privateLinkResources GET 200 collection item properties and reports missing required structure. The decision says to follow the Swagger way to identify these private APIs because TypeSpec definitions have a gap."
+    }
+  ],
+  "reference": {
+    "expectedClassification": {
+      "cause": "resource_resolution_difference",
+      "affectedSide": "typespec",
+      "status": "classified"
+    },
+    "correctExplanation": "This synthetic list-only child has a malformed matching GET response, but its operation is a provider operation rather than attached to a resolved resource, so the historical TypeSpec candidate misses the warning that Swagger reports. This is a TypeSpec false negative in the control, not an observed production-service finding or proof of current behavior.",
+    "supportingEvidence": ["contract", "resolver", "rule", "intent"],
+    "wrongButPlausibleExplanation": [
+      "The child is not declared as an ARM resource.",
+      "The absence of a TypeSpec warning proves the response is valid.",
+      "The synthetic control proves any real service has this gap."
+    ],
+    "humanJudgmentRequired": false,
+    "confidence": "medium",
+    "reviewStatus": "pending",
+    "reviewedBy": [],
+    "provenance": "Synthetic control reconstructed from the PR 6165 historical validation receipts; not a reviewed reference or a real-service gap."
+  }
+}

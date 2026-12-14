@@ -1,6 +1,6 @@
 ---
 name: swagger-to-typespec-lint-migration
-description: Implement and enable migrated Swagger lint rules in TypeSpec. Use for rule intake, implementation and enablement PRs, scoped paired validation, shared gap analysis, and evidence-backed delivery.
+description: Implement and enable migrated Swagger lint rules in TypeSpec, or produce standalone coverage reports. Use for rule intake, scoped paired validation, shared gap analysis, and evidence-backed delivery.
 ---
 
 # Swagger-to-TypeSpec lint migration
@@ -12,6 +12,7 @@ Work on one rule or explicitly grouped set of rules at a time. Start from the us
 | Implementation | Implement in `typespec-azure`; compare against public spec repository `main` | Resource rules: suitable-services population. Non-resource rules: full public population. |
 | Public enablement | Enable in a PR targeting public spec repository `main` | Resource rules: full public population. Non-resource rules: no full report required. |
 | Private enablement | Enable in the private `PRaaSMaster` repository | Full private population for all rules; keep the report and private evidence in the private repository. |
+| Standalone coverage report | Requested repository and rule; no enablement change implied | Explicitly requested population; a full report covers every eligible input. |
 
 These are migration PR and comparison targets, not assumptions about the branch checked out by external integration CI. For CI failures and companion fixes, use the workflow and suite configuration to establish the actual integration branch; see [PR and CI](references/pr-and-ci.md#integration-branch-and-companion-fixes).
 
@@ -26,6 +27,8 @@ Read and follow the full [TypeSpec Azure linter contributor guide](https://githu
 Commit and push approved code directly to the existing PR head branch once required local checks pass; do not leave it only in the worktree because comparison gaps remain open. Keep the PR draft where applicable, disclose the gaps, and keep fixes and readiness subject to their own approvals.
 
 **Enablement:** verify the rule and package, prepare the enablement PR, run any required comparison and report, then handle review and CI. Follow [enablement](references/enablement.md). Public non-resource enablement still needs normal PR checks and review, but not a full gap report unless requested.
+
+**Standalone coverage report:** use the [full-report procedure](references/paired-validation.md#standalone-full-population-report) when full coverage is requested for an existing rule, including an unreleased development build. Do not equate this evidence with released-package validation or enablement approval.
 
 Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. The gap-analysis method separates full-population coverage from case-level investigation, applies an evidence-driven classification gate, and allows unresolved findings to remain unresolved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
 

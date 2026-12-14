@@ -1,5 +1,16 @@
 # Shared method: run paired validation
 
+## Standalone full-population report
+
+Use this sequence for a requested report without an implementation or enablement PR. Do not silently substitute the suitable-services list for the requested full population.
+
+1. **Define and inventory.** Pin the target repository and spec revision, rule mapping, eligibility and Swagger version/root-document selection policy. Materialize all eligible TypeSpec projects and Swagger documents, including unmatched counterparts, exclusions and selection errors. The population count is established from that inventory, not from a historical total.
+2. **Pin the runtime.** Identify an immutable rule revision, built artifacts and their hashes, compiler and dependency versions, the active rule and configuration, and suppression policies. An explicitly approved development build is acceptable for a development report, but does not establish released-package behavior or enablement readiness. Use existing checkouts and an isolated writable runtime; do not alter another task's checkout.
+3. **Prove activation.** Run rule-owned violating and compliant controls through the actual build, covering material mapped behaviors. Record outputs and exclude synthetic controls from service counts. Check historical cases and preserve approval provenance; do not present a synthetic finding as a real-service gap.
+4. **Validate both sides.** Apply the baseline-reuse checks below; otherwise run the required validator for the selected inputs. Run TypeSpec in declaration view. Preserve per-input outcomes, tool identities, raw outputs and failures; no result for an unrun side is not zero.
+5. **Inspect selection as well as findings.** Inventory the rule-relevant operations independently of the TypeSpec resolver's selected operations. Compare paths, HTTP methods, response identities, API-version limits and associations. For example, a matching private-link GET can be omitted from resolved resources and produce no TypeSpec diagnostic: that is an unassessed selection boundary, not evidence of parity.
+6. **Reconcile, investigate and publish.** Follow [gap analysis](gap-analysis.md), including matching and evidence-backed classifications in both directions. Report assessed and unassessed populations, route-selection limits, diagnostic totals and unresolved policy separately. Publish concise evidence at an authorized location; a complete inventory is not a fully assessed run, and a fully assessed run is not proof of semantic parity.
+
 ## Select and pin the population
 
 - Apply the workflow matrix in [SKILL.md](../SKILL.md). Implementation resource rules use the [services suitable for validation](https://github.com/markcowl/azure-rest-api-specs/blob/arm-validation-service-candidates/documentation/typespec-arm-resource-data/Report_20261106/provisioning-validation-services.md#services-suitable-for-validation); pin the list revision. Full public or private scope means the eligible population of the relevant repository, not that list. Materialize the selected inventory and record its selection criteria.
