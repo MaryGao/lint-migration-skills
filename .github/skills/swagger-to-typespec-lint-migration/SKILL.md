@@ -5,7 +5,7 @@ description: Implement and enable migrated Swagger lint rules in TypeSpec, or pr
 
 # Swagger-to-TypeSpec lint migration
 
-Work on one rule or explicitly grouped set of rules at a time. Start from the user's task brief and identify the workflow, target repository, and rule category. Read only the references for that workflow and the shared steps it needs. Resume at the first incomplete step using recorded approvals, revisions, and artifacts.
+Scope each task to one rule or an explicitly grouped set of rules. Start from the user's task brief and identify the workflow, target repository, and rule category. Read only the references for that workflow and the shared steps it needs. Resume at the first incomplete step using recorded approvals, revisions, and artifacts.
 
 | Workflow | PR and comparison target | Required gap report |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Commit and push approved code directly to the existing PR head branch once requi
 
 **Enablement:** verify the rule and package, prepare the enablement PR, run any required comparison and report, then handle review and CI. Follow [enablement](references/enablement.md). Public non-resource enablement still needs normal PR checks and review, but not a full gap report unless requested.
 
-**Standalone coverage report:** use the [full-report procedure](references/paired-validation.md#standalone-full-population-report) when full coverage is requested for an existing rule, including an unreleased development build. Do not equate this evidence with released-package validation or enablement approval.
+**Standalone coverage report:** use the [full-report procedure](references/paired-validation.md#standalone-full-population-report) when full coverage is requested for an existing rule, including an unreleased development build. When reports support future enablement, independent rule tasks can scan in parallel without an implementation-phase scan slot; follow the [enablement comparison guidance](references/enablement.md#compare-and-report). If only a report is requested, do not change rule implementation or enablement configuration. Do not equate development-build evidence with released-package validation or enablement approval.
 
 Use [paired validation](references/paired-validation.md) and the shared [gap-analysis method](references/gap-analysis.md) whenever a comparison is required or approved. The gap-analysis method separates full-population coverage from case-level investigation, applies an evidence-driven classification gate, and allows unresolved findings to remain unresolved. Consult [gap-analysis cases](references/gap-analysis-cases.md) for investigation patterns, not automatic classifications. A pilot may be useful when approved, but is not a mandatory prerequisite for the required report.
 
