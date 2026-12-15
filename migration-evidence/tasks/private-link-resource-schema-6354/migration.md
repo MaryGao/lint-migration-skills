@@ -6,10 +6,11 @@ The full eligible public ARM run found **0 Swagger-only** and **0 TypeSpec-only*
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
-| Confirmed Swagger false positive | 0 | 0 |
-| Confirmed TypeSpec issue | 0 | 0 |
-| Confirmed known issue | 0 | 0 |
-| Confirmed valid finding or intentional difference | 0 | 0 |
+| Swagger false positive | 0 | 0 |
+| TypeSpec rule / resolver issue | 0 | 0 |
+| TypeSpec platform / policy gap | 0 | 0 |
+| TypeSpec spec authoring | 0 | 0 |
+| Valid finding or intentional difference | 0 | 0 |
 | Needs investigation | 0 | 0 |
 | **Total (unique cases)** | **0** | **0** |
 
