@@ -4,7 +4,7 @@
 
 Tracks **`spec-authoring`** and **`resolveArmResources`** issues across migrated TypeSpec lint rules and Azure ARM spec projects for reverse impact lookup (`spec / helper -> impacted rules & gap counts`). Excludes Swagger false positives, TypeSpec rule bugs, and pure versioning differences.
 
-- **Tracked issues:** 8 (7 `spec-authoring`, 1 `resolveArmResources`)
+- **Tracked issues:** 8 (8 `spec-authoring`, 0 `resolveArmResources`)
 - **Impacted spec projects:** 35
 - **Impacted rules:** 2 (`resource-missing-list`, `tracked-resource-required-operations`)
 - **Impact entries / total gap occurrences:** 93 normalized entries / **106** grouped gaps
@@ -62,7 +62,7 @@ node tools/registry/verify-pr.mjs --pr 48894 --run --specs-repo <path-to-azure-r
 | Issue | Kind | Status | Impacted specs | Impacted rules & gap count | Total gaps |
 | --- | --- | --- | --- | --- | ---: |
 | [#6379](https://github.com/Azure/typespec-azure/issues/6379) | `spec-authoring` | open | 14: `Microsoft.RecoveryServices/RecoveryServicesBackup` (13), `Microsoft.App/ContainerApps` (9), `Microsoft.Automation/Automation` (4), `Microsoft.DataProtection/DataProtection` (4), `Microsoft.Devices/DeviceProvisioningServices` (3), +9 more | `resource-missing-list` (21), `tracked-resource-required-operations` (28) | 49 |
-| [#5886](https://github.com/Azure/typespec-azure/issues/5886) | `resolveArmResources` | open | 19: `Microsoft.Web/AppService` (9), `Microsoft.Automation/Automation` (6), `Microsoft.ApiManagement/ApiManagement` (5), `Microsoft.Storage/Storage` (3), `Microsoft.App/ContainerApps` (2), +14 more | `resource-missing-list` (41) | 41 |
+| [#5886](https://github.com/Azure/typespec-azure/issues/5886) | `spec-authoring` | open | 19: `Microsoft.Web/AppService` (9), `Microsoft.Automation/Automation` (6), `Microsoft.ApiManagement/ApiManagement` (5), `Microsoft.Storage/Storage` (3), `Microsoft.App/ContainerApps` (2), +14 more | `resource-missing-list` (41) | 41 |
 | [#6381](https://github.com/Azure/typespec-azure/issues/6381) | `spec-authoring` | open | 4: `Microsoft.Security/Security/SecuritySolutionsAPI` (2), `Microsoft.Network/FrontDoor` (1), `Microsoft.GuestConfiguration/Assignments` (1), `Microsoft.Sql/SQL` (1) | `tracked-resource-required-operations` (5) | 5 |
 | [#6304](https://github.com/Azure/typespec-azure/issues/6304) | `spec-authoring` | open | 2: `Microsoft.HealthcareApis/HealthcareApis` (3), `Microsoft.DocumentDB/DocumentDB` (1) | `tracked-resource-required-operations` (4) | 4 |
 | [#6301](https://github.com/Azure/typespec-azure/issues/6301) | `spec-authoring` | fix-pr ([PR](https://github.com/Azure/azure-rest-api-specs/pull/48894)) | 1: `Microsoft.RecoveryServices/RecoveryServices` (3) | `resource-missing-list` (3) | 3 |

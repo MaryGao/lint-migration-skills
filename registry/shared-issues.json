@@ -2,11 +2,11 @@
   {
     "issue": "#5886",
     "url": "https://github.com/Azure/typespec-azure/issues/5886",
-    "kind": "resolveArmResources",
+    "kind": "spec-authoring",
     "title": "Handle collection GETs authored as actions in ARM LIST linting",
     "status": "open",
     "fix_pr": null,
-    "summary": "Collection GET operations authored as parent actions or manually routed operations are not attached as resource LIST operations by resolveArmResources."
+    "summary": "Spec-authoring pattern (may not be fixed in existing specs): collection GET operations authored as parent actions or manually routed operations instead of resource LIST operations."
   },
   {
     "issue": "#6300",
