@@ -20,7 +20,7 @@ Before starting, confirm for the single target rule:
 
 - **Qualified rule ID** (e.g. `@azure-tools/typespec-azure-resource-manager/private-link-resource-schema`) and target ruleset profile(s) (`resource-manager`, `data-plane`, and/or `client-sdk`).
 - **Tracking issue:** `Azure/typespec-azure` issue URL (e.g. `https://github.com/Azure/typespec-azure/issues/6354`) and implementation PR.
-- **Migration Coverage Report:** immutable commit-SHA URL to the verified `migration.md` (see [enablement workflow](../swagger-to-typespec-lint-migration/references/enablement.md)).
+- **Migration Coverage Report:** fixed branch URL (`https://github.com/<owner>/lint-migration-skills/blob/main/migration-evidence/tasks/<task>/migration.md`) to the verified `migration.md` (see [enablement workflow](../swagger-to-typespec-lint-migration/references/enablement.md)).
 
 ## 1. Pre-flight check (both repos)
 
@@ -115,7 +115,7 @@ Match the exact title and body format of `Azure/azure-rest-api-specs#48723` and 
   related issue: https://github.com/Azure/typespec-azure/issues/<issue-number>
 
   **Migration Coverage Report:**
-  [migration-coverage-report](<immutable-migration.md-url>)
+  [migration-coverage-report](<fixed-branch-migration.md-url>)
   ```
   - If prepared against a dev version before release, append:
     ```markdown
