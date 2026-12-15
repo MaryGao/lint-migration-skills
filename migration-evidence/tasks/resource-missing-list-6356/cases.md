@@ -43,7 +43,7 @@ Diagnostics are grouped by `(service, model)`. A shared `(service, model)` key i
 | --- | --- | --- | --- | --- | --- |
 | `recoveryservices` / `VaultCertificateResponse` | Nested (`R4015`) (1) | 2026-11-01 | [openapi.json:3348](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/stable/2026-11-01/openapi.json#L3348) | [models.tsp:421](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/models.tsp#L421) | Tracked in [#6301](https://github.com/Azure/typespec-azure/issues/6301): `PUT .../vaults/{vaultName}/certificates/{certificateName}` is bound to parent `Vault` in TypeSpec instead of modeling `VaultCertificateResponse` as a proxy child resource. |
 
-## Swagger-only confirmed valid findings
+## Swagger-only confirmed TypeSpec issues: spec authoring
 
 **4 cases.**
 
