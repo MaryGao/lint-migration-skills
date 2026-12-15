@@ -97,7 +97,11 @@ Grouping key: `(project, case-insensitive model name, verb)`. A shared case key 
 | `cosmos-db/DocumentDB` | `GraphResourceGetResults` | PATCH | `2026-07-15` | TS: [GraphResourceGetResults.tsp](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/GraphResourceGetResults.tsp#L52); SW: *(not in selected Swagger)* | Preview-only (`@added`/`@removed`) model absent from selected `stable/2026-07-15` Swagger ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). |
 | `eventhub/Eventhub` | `FabricShortcut` | PATCH | `2026-01-01` | TS: [FabricShortcut.tsp](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/FabricShortcut.tsp#L164); SW: *(not in selected Swagger)* | Preview-only `@added(Versions.vLatestPreview)` model absent from selected `stable/2026-01-01` Swagger ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); `ProxyResource` with body `location` is intentionally selected per closed [#6305](https://github.com/Azure/typespec-azure/issues/6305). |
 
-## TypeSpec-only spec authoring: unassociated PUT and PATCH
+## TypeSpec-only spec authoring
+
+**32 cases** across two spec-authoring patterns under [`#6300`](https://github.com/Azure/typespec-azure/issues/6300).
+
+### Unassociated PUT and PATCH
 
 **4 cases.**
 
@@ -108,7 +112,7 @@ Grouping key: `(project, case-insensitive model name, verb)`. A shared case key 
 | `healthcareapis/HealthcareApis` | `FhirService` | PATCH | `2024-03-31` | TS: [FhirService.tsp](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/FhirService.tsp#L54); SW: [healthcare-apis.json](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/stable/2024-03-31/healthcare-apis.json#L3726) | `PATCH` is authored with manual `@route` in undecorated `FhirServiceOperationGroup`, exposed under `providerOperations` instead of `lifecycle.update` ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)). |
 | `healthcareapis/HealthcareApis` | `IotConnector` | PATCH | `2024-03-31` | TS: [IotConnector.tsp](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/IotConnector.tsp#L48); SW: [healthcare-apis.json](https://github.com/Azure/azure-rest-api-specs/blob/9996ffa6a62e665a11e5acb40beee696ab46c5b5/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/stable/2024-03-31/healthcare-apis.json#L3520) | `PATCH` is authored with manual `@route` in undecorated `IotConnectorOperationGroup`, exposed under `providerOperations` instead of `lifecycle.update` ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)). |
 
-## TypeSpec-only spec authoring: non-lifecycle GET paths
+### Non-lifecycle GET paths
 
 **28 cases.**
 

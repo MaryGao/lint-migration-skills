@@ -9,9 +9,10 @@ The full eligible public ARM run found **48 Swagger-only** and **70 TypeSpec-onl
 | Swagger false positive | [26](cases.md#swagger-only-false-positives) | 0 |
 | TypeSpec rule / resolver issue | 0 | 0 |
 | TypeSpec platform / policy gap ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#swagger-only-platform-policy-gaps) | [6](cases.md#typespec-only-platform-policy-gaps) |
-| TypeSpec spec authoring: unregistered Bicep-confirmed resources ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)) | [5](cases.md#swagger-only-spec-authoring) | 0 |
-| TypeSpec spec authoring: unassociated `PUT`/`PATCH` ([`#6304`](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#typespec-only-spec-authoring-unassociated-put-and-patch) |
-| TypeSpec spec authoring: non-lifecycle `GET` bound to parent ([`#6379`](https://github.com/Azure/typespec-azure/issues/6379), [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#typespec-only-spec-authoring-non-lifecycle-get-paths) |
+| **TypeSpec spec authoring** ([`#6300`](https://github.com/Azure/typespec-azure/issues/6300)) | **[5](cases.md#swagger-only-spec-authoring)** | **[32](cases.md#typespec-only-spec-authoring)** |
+| &nbsp;&nbsp;↳ Unregistered Bicep-confirmed resources ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)) | [5](cases.md#swagger-only-spec-authoring) | 0 |
+| &nbsp;&nbsp;↳ Unassociated `PUT`/`PATCH` ([`#6304`](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#unassociated-put-and-patch) |
+| &nbsp;&nbsp;↳ Non-lifecycle `GET` bound to parent ([`#6379`](https://github.com/Azure/typespec-azure/issues/6379), [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#non-lifecycle-get-paths) |
 | Valid finding or intentional difference | [15](cases.md#swagger-only-valid-findings) | [15](cases.md#typespec-only-valid-findings) |
 | Needs investigation | 0 | [17](cases.md#typespec-only-needs-investigation) |
 | **Total (unique cases)** | **48** | **70** |
@@ -49,7 +50,7 @@ Candidate: [`b8aa838`](https://github.com/Azure/typespec-azure/commit/b8aa8389ea
 | Raw diagnostics | 204 | 296 | Swagger reports per document (`sql/SQL` `Advisor` `PUT` fires in both `databaseAdvisors.json` and `serverAdvisors.json`, adding +1 raw warning); TypeSpec reports per resolved resource path/scope, adding +71 raw warnings across multi-scope/multi-path resources. |
 | [Shared case keys](cases.md#shared-cases) | 155 | 155 | Grouped by project, case-insensitive model name, and verb (includes `keyvault/KeyVault` `MHSMPrivateEndpointConnection` / `MhsmPrivateEndpointConnection` `PATCH`). |
 | [Swagger-only cases](cases.md#swagger-only-false-positives) | 48 | 0 | [26 Swagger false positives](cases.md#swagger-only-false-positives); [2 platform/policy gaps](cases.md#swagger-only-platform-policy-gaps) (`#5875`); [5 spec-authoring misses](cases.md#swagger-only-spec-authoring) (`#6381`); [15 valid unpaired legacy findings](cases.md#swagger-only-valid-findings); 0 unresolved. |
-| TypeSpec-only cases | 0 | 70 | [6 platform/policy gaps](cases.md#typespec-only-platform-policy-gaps) (`#5875`); [4 unassociated `PUT`/`PATCH`](cases.md#typespec-only-spec-authoring-unassociated-put-and-patch) (`#6304`); [28 non-lifecycle `GET` paths](cases.md#typespec-only-spec-authoring-non-lifecycle-get-paths) (`#6379`, `#6301`); [15 intentional differences](cases.md#typespec-only-valid-findings) (closed `#6305`, `#6380`); [17 needs investigation](cases.md#typespec-only-needs-investigation) (unassessed `Microsoft.Network` Swagger). |
+| TypeSpec-only cases | 0 | 70 | [6 platform/policy gaps](cases.md#typespec-only-platform-policy-gaps) (`#5875`); [32 spec authoring](cases.md#typespec-only-spec-authoring) ([4 unassociated `PUT`/`PATCH`](cases.md#unassociated-put-and-patch) `#6304`, [28 non-lifecycle `GET` paths](cases.md#non-lifecycle-get-paths) `#6379`/`#6301`); [15 intentional differences](cases.md#typespec-only-valid-findings) (closed `#6305`, `#6380`); [17 needs investigation](cases.md#typespec-only-needs-investigation) (unassessed `Microsoft.Network` Swagger). |
 | Total grouped cases | 203 | 225 | Swagger: 155 + 48; TypeSpec: 155 + 70. |
 | Raw difference | | | Swagger minus TypeSpec: **204 − 296 = −92**. |
 
