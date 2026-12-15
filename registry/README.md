@@ -13,6 +13,7 @@ Tracks **`spec-authoring`** and **`resolveArmResources`** issues across migrated
 npm run registry:build                                          # validate and regenerate this file
 node tools/registry/build-registry.mjs --project ContainerApps  # reverse lookup by spec project
 node tools/registry/build-registry.mjs --issue 6379             # reverse lookup by issue
+node tools/registry/build-registry.mjs --pr https://github.com/Azure/azure-rest-api-specs/pull/48894  # verify rules for a spec fix PR
 ```
 
 ## By Spec Project (`Spec -> Issues -> Impacted Rules & Gap Count`)
@@ -63,7 +64,7 @@ node tools/registry/build-registry.mjs --issue 6379             # reverse lookup
 | [#5886](https://github.com/Azure/typespec-azure/issues/5886) | `resolveArmResources` | open | 19: `Microsoft.Web/AppService` (9), `Microsoft.Automation/Automation` (6), `Microsoft.ApiManagement/ApiManagement` (5), `Microsoft.Storage/Storage` (3), `Microsoft.App/ContainerApps` (2), +14 more | `resource-missing-list` (41) | 41 |
 | [#6381](https://github.com/Azure/typespec-azure/issues/6381) | `spec-authoring` | open | 4: `Microsoft.Security/Security/SecuritySolutionsAPI` (2), `Microsoft.Network/FrontDoor` (1), `Microsoft.GuestConfiguration/Assignments` (1), `Microsoft.Sql/SQL` (1) | `tracked-resource-required-operations` (5) | 5 |
 | [#6304](https://github.com/Azure/typespec-azure/issues/6304) | `spec-authoring` | open | 2: `Microsoft.HealthcareApis/HealthcareApis` (3), `Microsoft.DocumentDB/DocumentDB` (1) | `tracked-resource-required-operations` (4) | 4 |
-| [#6301](https://github.com/Azure/typespec-azure/issues/6301) | `spec-authoring` | open | 1: `Microsoft.RecoveryServices/RecoveryServices` (3) | `resource-missing-list` (3) | 3 |
+| [#6301](https://github.com/Azure/typespec-azure/issues/6301) | `spec-authoring` | fix-pr ([PR](https://github.com/Azure/azure-rest-api-specs/pull/48894)) | 1: `Microsoft.RecoveryServices/RecoveryServices` (3) | `resource-missing-list` (3) | 3 |
 | [#6372](https://github.com/Azure/typespec-azure/issues/6372) | `spec-authoring` | open | 2: `Microsoft.Network/TrafficManager` (2), `Microsoft.AppConfiguration/AppConfiguration` (1) | `resource-missing-list` (3) | 3 |
-| [#6303](https://github.com/Azure/typespec-azure/issues/6303) | `spec-authoring` | open | 1: `Microsoft.Search/Search` (1) | `resource-missing-list` (1) | 1 |
+| [#6303](https://github.com/Azure/typespec-azure/issues/6303) | `spec-authoring` | fix-pr ([PR](https://github.com/Azure/azure-rest-api-specs/pull/48894)) | 1: `Microsoft.Search/Search` (1) | `resource-missing-list` (1) | 1 |
 | [#6300](https://github.com/Azure/typespec-azure/issues/6300) | `spec-authoring` | open | — | — *(umbrella epic)* | 0 |

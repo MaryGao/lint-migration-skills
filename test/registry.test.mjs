@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import {
   buildRegistryMarkdown,
   loadRegistry,
+  parsePrRef,
+  queryByFiles,
   queryByIssue,
   queryByProject,
   validateRegistry,
@@ -116,4 +118,26 @@ test("reverse-lookup markdown and CLI queries aggregate gaps by project and by i
   assert.equal(issueRes.meta?.issue, "#6379");
   assert.equal(issueRes.matches.length, 1);
   assert.ok(issueRes.text.includes("Total gaps: 2 across 1 project(s) and 1 rule(s)"));
+});
+
+test("parsePrRef and queryByFiles identify impacted rules and touched vs untouched target files", () => {
+  assert.deepEqual(
+    parsePrRef("https://github.com/Azure/azure-rest-api-specs/pull/48894"),
+    { repo: "Azure/azure-rest-api-specs", number: "48894" },
+  );
+  assert.deepEqual(parsePrRef("48894"), { repo: "Azure/azure-rest-api-specs", number: "48894" });
+
+  const prRes = queryByFiles(
+    sampleIssues,
+    sampleImpacts,
+    ["specification/app/resource-manager/Microsoft.App/ContainerApps/Diagnostic.tsp"],
+    "PR test",
+  );
+  assert.equal(prRes.matches.length, 2);
+  assert.deepEqual(prRes.rulesToVerify, [
+    ["resource-missing-list", 1],
+    ["tracked-resource-required-operations", 2],
+  ]);
+  assert.ok(prRes.text.includes("ContainerApp (Diagnostic.tsp) [file touched]"));
+  assert.ok(prRes.text.includes("AuthConfig (ContainerAppsAuthConfig.tsp) [same project, file not touched]"));
 });

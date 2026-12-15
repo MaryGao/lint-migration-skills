@@ -22,8 +22,8 @@
     "url": "https://github.com/Azure/typespec-azure/issues/6301",
     "kind": "spec-authoring",
     "title": "RecoveryServices: vaults/certificates PUT is bound to parent TrackedResource Vault instead of a proxy child resource",
-    "status": "open",
-    "fix_pr": null,
+    "status": "fix-pr",
+    "fix_pr": "https://github.com/Azure/azure-rest-api-specs/pull/48894",
     "summary": "RecoveryServices binds vaults/certificates PUT and deletedVaults/operations GET to parent resource models instead of separate child/action operations."
   },
   {
@@ -31,8 +31,8 @@
     "url": "https://github.com/Azure/typespec-azure/issues/6303",
     "kind": "spec-authoring",
     "title": "Search: createQueryKey POST action is authored with CreateOrUpdateSync<SearchService> instead of ActionSync",
-    "status": "open",
-    "fix_pr": null,
+    "status": "fix-pr",
+    "fix_pr": "https://github.com/Azure/azure-rest-api-specs/pull/48894",
     "summary": "Microsoft.Search authors createQueryKey/{name} with CreateOrUpdateSync<SearchService> instead of ActionSync, attaching a synthetic resource path."
   },
   {

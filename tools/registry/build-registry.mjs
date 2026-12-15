@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -269,6 +270,7 @@ export function buildRegistryMarkdown(issues, impacts) {
     "npm run registry:build                                          # validate and regenerate this file",
     "node tools/registry/build-registry.mjs --project ContainerApps  # reverse lookup by spec project",
     "node tools/registry/build-registry.mjs --issue 6379             # reverse lookup by issue",
+    "node tools/registry/build-registry.mjs --pr https://github.com/Azure/azure-rest-api-specs/pull/48894  # verify rules for a spec fix PR",
     "```",
     "",
     "## By Spec Project (`Spec -> Issues -> Impacted Rules & Gap Count`)",
@@ -437,6 +439,99 @@ export function queryByIssue(issues, impacts, rawIssue) {
   return { meta, matches, text: out.join("\n") };
 }
 
+export function parsePrRef(raw, defaultRepo = "Azure/azure-rest-api-specs") {
+  const s = String(raw ?? "").trim();
+  const urlMatch = s.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)/i);
+  if (urlMatch) return { repo: urlMatch[1], number: urlMatch[2] };
+  const shortMatch = s.match(/^([^/\s#]+\/[^/\s#]+)#(\d+)$/);
+  if (shortMatch) return { repo: shortMatch[1], number: shortMatch[2] };
+  const numMatch = s.match(/^#?(\d+)$/);
+  if (numMatch) return { repo: defaultRepo, number: numMatch[1] };
+  throw new Error(`Invalid PR reference: ${raw}`);
+}
+
+function extractTargetFile(target) {
+  const m = String(target).match(/\(([^)]+\.tsp)\)$/);
+  return m ? m[1] : null;
+}
+
+export function queryByFiles(issues, impacts, changedFiles, label = "Changed files") {
+  const normalizedFiles = changedFiles.map((f) => String(f).replace(/\\/g, "/").replace(/^\/+/, ""));
+  const fileSet = new Set(normalizedFiles);
+  const issueMap = new Map(issues.map((i) => [i.issue, i]));
+
+  const matches = impacts.filter((row) =>
+    normalizedFiles.some((f) => f === row.project || f.startsWith(`${row.project}/`)),
+  );
+  if (matches.length === 0) {
+    return {
+      matches: [],
+      rulesToVerify: [],
+      issuesToCheck: [],
+      text: `${label}: no registry impacts match the ${normalizedFiles.length} changed file(s).`,
+    };
+  }
+
+  const byProject = new Map();
+  const byRule = new Map();
+  const byIssue = new Map();
+  for (const row of matches) {
+    const targetFile = extractTargetFile(row.target);
+    const fullTargetFile = targetFile ? `${row.project}/${targetFile}` : null;
+    const touched = fullTargetFile ? fileSet.has(fullTargetFile) : false;
+
+    if (!byProject.has(row.project)) byProject.set(row.project, []);
+    byProject.get(row.project).push({ ...row, touched });
+
+    byRule.set(row.rule, (byRule.get(row.rule) ?? 0) + row.gap_count);
+    if (!byIssue.has(row.issue)) {
+      byIssue.set(row.issue, { gaps: 0, touchedGaps: 0, totalEntries: 0, touchedEntries: 0 });
+    }
+    const iss = byIssue.get(row.issue);
+    iss.gaps += row.gap_count;
+    iss.totalEntries += 1;
+    if (touched) {
+      iss.touchedGaps += row.gap_count;
+      iss.touchedEntries += 1;
+    }
+  }
+
+  const totalGaps = matches.reduce((s, r) => s + r.gap_count, 0);
+  const rulesToVerify = [...byRule.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const issuesToCheck = [...byIssue.entries()].sort((a, b) => issueNumber(a[0]) - issueNumber(b[0]));
+
+  const out = [
+    `${label}: ${byProject.size} impacted project(s), ${rulesToVerify.length} rule(s) to verify, ${totalGaps} tracked gap(s)`,
+    `  Rules to verify: ${rulesToVerify.map(([rule, c]) => `${rule} (${c} gap${c === 1 ? "" : "s"})`).join(", ")}`,
+    "  Issues to re-evaluate:",
+  ];
+
+  for (const [id, stats] of issuesToCheck) {
+    const meta = issueMap.get(id);
+    const scopeNote =
+      stats.touchedEntries === stats.totalEntries
+        ? "all target .tsp files touched"
+        : `${stats.touchedEntries}/${stats.totalEntries} target .tsp file(s) touched`;
+    out.push(
+      `    - ${id} [${meta.kind}, ${meta.status}] (${stats.gaps} gap(s); ${scopeNote}) — ${meta.url}`,
+    );
+  }
+
+  for (const [project, rows] of [...byProject.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const projRules = [...new Set(rows.map((r) => r.rule))].sort().join(", ");
+    out.push(`\nProject: ${project}`);
+    out.push(`  Verify rules: ${projRules}`);
+    for (const r of rows) {
+      const marker = r.touched ? "file touched" : "same project, file not touched";
+      out.push(
+        `    - ${r.rule} | ${r.issue} | ${r.direction} | gaps=${r.gap_count} | ${r.target} [${marker}] | ${r.case_link}`,
+      );
+    }
+  }
+
+  return { matches, rulesToVerify, issuesToCheck, text: out.join("\n") };
+}
+
 export function loadRegistry(registryDir) {
   const issuesPath = path.join(registryDir, "shared-issues.json");
   const impactsPath = path.join(registryDir, "spec-impacts.jsonl");
@@ -446,7 +541,7 @@ export function loadRegistry(registryDir) {
 }
 
 function parseArgs(argv) {
-  const opts = { dir: null, check: false, project: null, issue: null };
+  const opts = { dir: null, check: false, project: null, issue: null, pr: null, files: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--check") {
@@ -457,6 +552,13 @@ function parseArgs(argv) {
       opts.project = argv[++i];
     } else if (arg === "--issue" && i + 1 < argv.length) {
       opts.issue = argv[++i];
+    } else if (arg === "--pr" && i + 1 < argv.length) {
+      opts.pr = argv[++i];
+    } else if (arg === "--files" && i + 1 < argv.length) {
+      opts.files = argv[++i]
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
     } else if (arg === "--help" || arg === "-h") {
       console.log(
         [
@@ -465,6 +567,8 @@ function parseArgs(argv) {
           "  --check                Validate data files and verify registry/README.md is up to date",
           "  --project <substring>  Print reverse impact for matching spec projects",
           "  --issue <id>           Print reverse impact for a specific issue (#6379 or 6379)",
+          "  --pr <url-or-number>   Inspect a GitHub spec PR via gh CLI and list rules/issues to verify",
+          "  --files <p1,p2,...>    List rules/issues to verify for a comma-separated list of changed spec files",
         ].join("\n"),
       );
       process.exit(0);
@@ -496,6 +600,23 @@ if (isMain) {
     }
     if (opts.issue !== null) {
       console.log(queryByIssue(issues, impacts, opts.issue).text);
+      process.exit(0);
+    }
+    if (opts.files !== null) {
+      console.log(queryByFiles(issues, impacts, opts.files).text);
+      process.exit(0);
+    }
+    if (opts.pr !== null) {
+      const ref = parsePrRef(opts.pr);
+      const raw = execFileSync(
+        "gh",
+        ["pr", "view", ref.number, "--repo", ref.repo, "--json", "number,title,state,url,files"],
+        { encoding: "utf8" },
+      );
+      const pr = JSON.parse(raw);
+      const changedFiles = (pr.files ?? []).map((f) => f.path);
+      const label = `PR ${ref.repo}#${pr.number} [${pr.state}] — ${pr.title}`;
+      console.log(queryByFiles(issues, impacts, changedFiles, label).text);
       process.exit(0);
     }
 
