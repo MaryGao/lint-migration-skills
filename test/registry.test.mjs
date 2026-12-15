@@ -12,6 +12,12 @@ import {
   queryByProject,
   validateRegistry,
 } from "../tools/registry/build-registry.mjs";
+import {
+  classifyVerification,
+  formatVerificationSummary,
+  matchTargetDiagnostics,
+  parseTspDiagnostics,
+} from "../tools/registry/verify-pr.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registryDir = path.join(repoRoot, "registry");
@@ -140,4 +146,43 @@ test("parsePrRef and queryByFiles identify impacted rules and touched vs untouch
   ]);
   assert.ok(prRes.text.includes("ContainerApp (Diagnostic.tsp) [file touched]"));
   assert.ok(prRes.text.includes("AuthConfig (ContainerAppsAuthConfig.tsp) [same project, file not touched]"));
+});
+
+test("verify-pr parses tsp diagnostics, matches targets, and summarizes fixed vs still-open issues", () => {
+  const sampleOut = [
+    "specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp:16:1 - warning @azure-tools/typespec-azure-resource-manager/resource-missing-list: Resource 'SearchService' is missing a list operation.",
+    "specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp:16:1 - warning @azure-tools/typespec-azure-resource-manager/resource-missing-list: Resource 'Vault' is missing a list operation.",
+  ].join("\n");
+
+  const diags = parseTspDiagnostics(sampleOut, "resource-missing-list");
+  assert.equal(diags.length, 2);
+  assert.equal(matchTargetDiagnostics(diags, "SearchService (SearchService.tsp)").length, 1);
+  assert.equal(matchTargetDiagnostics(diags, "DeletedVault (models.tsp)").length, 0);
+
+  assert.equal(classifyVerification(sampleImpacts[0], 1, 0).verdict, "fixed");
+  assert.equal(classifyVerification(sampleImpacts[0], 1, 1).verdict, "still-open");
+  assert.equal(
+    classifyVerification({ ...sampleImpacts[0], direction: "Swagger-only" }, 0, 1).verdict,
+    "fixed",
+  );
+
+  const summary = formatVerificationSummary(
+    {
+      repo: "Azure/azure-rest-api-specs",
+      number: 48894,
+      title: "Sample fix PR",
+      state: "OPEN",
+      url: "https://github.com/Azure/azure-rest-api-specs/pull/48894",
+      baseRefOid: "11111111aaaa",
+      headRefOid: "22222222bbbb",
+    },
+    [
+      { impact: sampleImpacts[0], baseCount: 1, headCount: 0, verdict: "fixed", detail: "Cleared (1 -> 0)" },
+      { impact: sampleImpacts[1], baseCount: 2, headCount: 2, verdict: "still-open", detail: "Unchanged (2 -> 2)" },
+    ],
+    sampleIssues,
+  );
+  assert.ok(summary.includes("## Issue summary (Fixed vs. Still open)"));
+  assert.ok(summary.includes("Resolved (mark `fixed` after merge)"));
+  assert.ok(summary.includes("Keep open"));
 });

@@ -10,6 +10,7 @@
     "gap": "node tools/gap-analyzer/cli.mjs",
     "verify:report": "node tools/report-verifier/verify-report.mjs",
     "registry:build": "node tools/registry/build-registry.mjs",
-    "registry:check": "node tools/registry/build-registry.mjs --check"
+    "registry:check": "node tools/registry/build-registry.mjs --check",
+    "registry:verify-pr": "node tools/registry/verify-pr.mjs"
   }
 }

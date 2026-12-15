@@ -13,7 +13,8 @@ Tracks **`spec-authoring`** and **`resolveArmResources`** issues across migrated
 npm run registry:build                                          # validate and regenerate this file
 node tools/registry/build-registry.mjs --project ContainerApps  # reverse lookup by spec project
 node tools/registry/build-registry.mjs --issue 6379             # reverse lookup by issue
-node tools/registry/build-registry.mjs --pr https://github.com/Azure/azure-rest-api-specs/pull/48894  # verify rules for a spec fix PR
+node tools/registry/build-registry.mjs --pr https://github.com/Azure/azure-rest-api-specs/pull/48894  # list impacted rules for a spec PR
+node tools/registry/verify-pr.mjs --pr 48894 --run --specs-repo <path-to-azure-rest-api-specs>        # run before/after lint & summarize fixed vs open
 ```
 
 ## By Spec Project (`Spec -> Issues -> Impacted Rules & Gap Count`)
