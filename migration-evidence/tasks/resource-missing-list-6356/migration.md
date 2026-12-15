@@ -11,7 +11,7 @@ Across the full eligible public ARM population (**497** independent ARM TypeSpec
 | TypeSpec platform / policy gap — collection GET authored as action (`#5886`) | 0 | [41](cases.md#typespec-only-known-issues-parent-action-collection-gets-5886) |
 | TypeSpec platform / policy gap — versioning difference (`#5875`) | 0 | [7](cases.md#typespec-only-known-issues-versioning-differences-5875) |
 | TypeSpec spec authoring — unregistered Bicep resource (`#6372`) | [3](cases.md#swagger-only-confirmed-typespec-issues-spec-authoring-6372) | 0 |
-| TypeSpec spec authoring — wrong operation binding (`#6301`, `#6303`) | [1](cases.md#swagger-only-known-issues) | [24](cases.md#typespec-only-known-issues-spec-authoring-6301-6303) |
+| TypeSpec spec authoring — wrong operation binding (`#6301`, `#6303`, `#6379`) | [1](cases.md#swagger-only-known-issues) | [24](cases.md#typespec-only-known-issues-spec-authoring-6301-6303-6379) |
 | Valid finding or intentional difference | 0 | [73](cases.md#typespec-only-confirmed-valid-findings) |
 | Needs investigation | 0 | [4](cases.md#typespec-only-needs-investigation) |
 | **Total (unique cases)** | **29** | **149** |
@@ -47,7 +47,7 @@ Candidate: [`b8aa8389`](https://github.com/Azure/typespec-azure/commit/b8aa8389e
 | Raw diagnostics | 80 | 256 | Swagger emits per-root-document, per-rule diagnostics (80 raw across 70 unique `(service, model)` keys). TypeSpec emits one diagnostic per missing collection path per resolved resource model in declaration view (256 raw across 190 unique `(service, model)` keys). |
 | [Shared case keys](cases.md#shared-cases) | 41 | 41 | Grouped by `(service, model)` where both linters report at least one missing-LIST diagnostic. |
 | [Swagger-only cases](cases.md#swagger-only-false-positives) | 29 | 0 | Reported only by Swagger: 25 Swagger false positives, 3 `#6372` TypeSpec-side spec-authoring misses (unregistered Bicep resources), 1 `#6301` cross-model split. |
-| TypeSpec-only cases | 0 | 149 | [41 `#5886`](cases.md#typespec-only-known-issues-parent-action-collection-gets-5886), [24 `#6301`/`#6303`](cases.md#typespec-only-known-issues-spec-authoring-6301-6303), [7 `#5875`](cases.md#typespec-only-known-issues-versioning-differences-5875), [73 confirmed valid/intentional](cases.md#typespec-only-confirmed-valid-findings), [4 unassessed Network timeouts](cases.md#typespec-only-needs-investigation). |
+| TypeSpec-only cases | 0 | 149 | [41 `#5886`](cases.md#typespec-only-known-issues-parent-action-collection-gets-5886), [24 `#6301`/`#6303`/`#6379`](cases.md#typespec-only-known-issues-spec-authoring-6301-6303-6379), [7 `#5875`](cases.md#typespec-only-known-issues-versioning-differences-5875), [73 confirmed valid/intentional](cases.md#typespec-only-confirmed-valid-findings), [4 unassessed Network timeouts](cases.md#typespec-only-needs-investigation). |
 | Total grouped cases | 70 | 190 | Swagger: 41 + 29 = 70; TypeSpec: 41 + 149 = 190. |
 | Raw difference | | | Swagger minus TypeSpec: **80 − 256 = -176**. |
 
