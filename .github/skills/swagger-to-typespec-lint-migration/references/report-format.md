@@ -62,8 +62,9 @@ Include the reconciliation table with these exact 4 columns and 6 rows:
 
 ### 5. `## One-sided cases`
 
-- Open with a short paragraph stating the bold **N Swagger-only** and **M TypeSpec-only** grouped case counts (naming the grouping key, e.g., service/operation/kind), the disposition breakdown, and how many remain unresolved.
-- Include the disposition table with these exact column headers, right-aligned counts, and the **6 canonical top-level disposition categories** (consistent across all rules). Whenever a category is nonzero, add indented **second-level plain-English sub-rows** (`&nbsp;&nbsp;↳ <plain-English cause> (<clickable issue link if applicable>)`) under its bold parent row so readers can understand every category directly from the table and click any count to jump to its exact section in `cases.md`:
+- Keep prose minimal — let the two-level table carry the breakdown:
+  - **Before the table:** one short line stating **N Swagger-only** and **M TypeSpec-only** grouped cases and the grouping key (do not repeat per-category counts in prose).
+  - **Table:** exact column headers, right-aligned counts, and the **6 canonical top-level disposition categories** (consistent across all rules). Whenever a category is nonzero, add indented **second-level plain-English sub-rows** (`&nbsp;&nbsp;↳ <plain-English cause> (<clickable issue link if applicable>)`) under its bold parent row so readers can understand every category directly from the table and click any count to jump to its exact section in `cases.md`:
 
 ```markdown
 | Disposition | Swagger-only | TypeSpec-only |
@@ -85,8 +86,7 @@ Include the reconciliation table with these exact 4 columns and 6 rows:
 
 - Link every nonzero count (on both parent rows and sub-rows) directly to its section or `###` sub-section anchor in `cases.md`; leave zero counts as plain `0`. Avoid ` — ` em-dashes in `cases.md` headings (use `: `) so GitHub GFM anchors match `verify-report.mjs`.
 - **Mandatory tracking issues (categories 2, 3, and 4):** Every nonzero row in `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub tracking issue link (`[#NNNN](https://github.com/Azure/typespec-azure/issues/NNNN)`, not plain backticks, so links work in the separate evidence repo) alongside a short plain-English description, under `#5861` for rule/resolver and platform/policy gaps, or under `#6300` for spec authoring (create a new sub-issue if none exists). Keep `TypeSpec rule / resolver issue` strictly for linter/resolver defects in `typespec-azure` (`#5861`), `TypeSpec platform / policy gap` for tracked platform/policy issues under `#5861` (such as `#5875`, `#5886`), and `TypeSpec spec authoring` for spec-side authoring issues under `#6300` (such as `#6301`, `#6303`, `#6372`, `#6379`, `#6381`). If a case overlaps multiple tracked issues, mark the overlapping row with `*`, add an `*Overlap note:*` paragraph immediately below the table, and count each unique case once in `**Total (unique cases)**`.
-- Add concise bullet points summarizing the non-empty categories (for example, `- **Swagger-only:** ...`, `- **TypeSpec-only:** ...`).
-- Report overlapping comparison limits (such as unpaired API versions) in a separate short paragraph stating explicitly that they overlap the disposition table and are not additional cases, and that version mismatch alone is not proof of a Swagger miss or versioning bug.
+- **After the table:** keep **only** necessary overlap / comparison-limit notes (for example, an `*Overlap note:*` when a case maps to multiple rows, and a 1-line note if unpaired API versions or unassessed counterparts overlap the table). Do **not** add redundant `- **Swagger-only:**` / `- **TypeSpec-only:**` bullets that restate the table rows.
 
 ### 6. `## Function-level coverage`
 
