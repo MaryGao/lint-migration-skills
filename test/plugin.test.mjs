@@ -20,6 +20,17 @@ test("marketplace plugin includes the skill, its references and analyzer", () =>
     if (/^[a-z]+:/i.test(target)) continue;
     assert.ok(fs.existsSync(path.resolve(skill, target)), `Missing bundled reference: ${target}`);
   }
+
+  const enablementSkill = path.join(root, plugin.skills, "typespec-rule-enablement-pr");
+  const enablementContents = fs.readFileSync(path.join(enablementSkill, "SKILL.md"), "utf8");
+  assert.match(enablementContents, /name: typespec-rule-enablement-pr/);
+  for (const [, target] of enablementContents.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
+    if (/^[a-z]+:/i.test(target)) continue;
+    assert.ok(
+      fs.existsSync(path.resolve(enablementSkill, target)),
+      `Missing bundled reference in typespec-rule-enablement-pr: ${target}`,
+    );
+  }
 });
 
 test("report format reference encodes the required 7-section migration.md contract", () => {

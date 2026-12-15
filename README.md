@@ -5,6 +5,7 @@ This repository contains an agent skill for implementing Azure Swagger lint rule
 ## Available skills
 
 - [Swagger-to-TypeSpec lint migration](.github/skills/swagger-to-typespec-lint-migration/SKILL.md) — implementation and public/private enablement workflows with shared paired validation and gap analysis.
+- [TypeSpec rule enablement PR](.github/skills/typespec-rule-enablement-pr/SKILL.md) — step-by-step playbook for creating and validating single-rule enablement draft PRs in `Azure/azure-rest-api-specs` (package/duplicate-PR pre-flight, ruleset + `check-rules.json` edits, narrow `Back compat:` suppressions, local validation, and `PRaaSMaster` boundary).
 
 The skill's `references` directory contains workflow guidance, validation and gap-analysis methods, investigation patterns, reviewer guidance, and PR delivery guidance.
 
