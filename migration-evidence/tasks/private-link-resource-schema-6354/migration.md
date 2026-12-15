@@ -1,24 +1,5 @@
 # Migration report: `private-link-resource-schema`
 
-## One-sided cases
-
-The full eligible public ARM run found **0 Swagger-only** and **0 TypeSpec-only** grouped cases (grouped by service, normalized route path, and private-link kind). All 4 findings in both linters match on the same 4 grouped cases (2 private endpoint connection collection GETs and 2 private link resource collection GETs); **0** cases remain unresolved.
-
-| Disposition | Swagger-only | TypeSpec-only |
-|---|---:|---:|
-| Swagger false positive | 0 | 0 |
-| TypeSpec rule / resolver issue | 0 | 0 |
-| TypeSpec platform / policy gap | 0 | 0 |
-| TypeSpec spec authoring | 0 | 0 |
-| Valid finding or intentional difference | 0 | 0 |
-| Needs investigation | 0 | 0 |
-| **Total (unique cases)** | **0** | **0** |
-
-- **Swagger-only:** None across the 766 assessed paired Swagger documents.
-- **TypeSpec-only:** None across the 497 assessed eligible ARM TypeSpec projects.
-
-Separately, declaration-view TypeSpec includes 6 compliant private-link GET routes across 2 projects (`chaos` removed in `2026-11-01`; `hardwaresecuritymodules` added in `2025-12-01-preview` after the selected `2025-03-31` stable Swagger), and 10 compliant matching TypeSpec GETs across 6 projects are outside resolved ARM resource ownership (documented in [cases.md](cases.md#selection-boundaries-and-route-differences)). These are selection boundaries, not one-sided diagnostic cases, and do not prove operation-level or version-level parity.
-
 ## Scope
 
 - Swagger rules: `PrivateEndpointResourceSchemaValidation` ([doc](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/docs/private-endpoint-resource-schema-validation.md), [impl](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/packages/rulesets/src/native/legacyRules/PrivateEndpointResourceSchemaValidation.ts))
@@ -50,6 +31,22 @@ Candidate: [`d0ec0f0`](https://github.com/Azure/typespec-azure/commit/d0ec0f0542
 | Raw difference | | | Swagger minus TypeSpec: **4 − 4 = 0**. |
 
 Matching grouped totals do not imply individual diagnostics pair, and shared case keys do not establish operation-level or version-level parity.
+
+## One-sided cases
+
+The full eligible public ARM run found **0 Swagger-only** and **0 TypeSpec-only** grouped cases (grouped by service, normalized route path, and private-link kind).
+
+| Disposition | Swagger-only | TypeSpec-only |
+|---|---:|---:|
+| **Swagger false positive** | 0 | 0 |
+| **TypeSpec rule / resolver issue** | 0 | 0 |
+| **TypeSpec platform / policy gap** | 0 | 0 |
+| **TypeSpec spec authoring** ([#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
+| **Valid finding or intentional difference** | 0 | 0 |
+| **Needs investigation** | 0 | 0 |
+| **Total (unique cases)** | **0** | **0** |
+
+Separately, declaration-view TypeSpec includes 6 compliant private-link GET routes across 2 projects (`chaos` removed in `2026-11-01`; `hardwaresecuritymodules` added in `2025-12-01-preview` after the selected `2025-03-31` stable Swagger), and 10 compliant matching TypeSpec GETs across 6 projects are outside resolved ARM resource ownership ([cases.md](cases.md#selection-boundaries-and-route-differences)). These are selection boundaries, not one-sided diagnostic cases, and do not prove operation-level or version-level parity.
 
 ## Function-level coverage
 
