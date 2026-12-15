@@ -34,7 +34,7 @@ Use [paired validation](references/paired-validation.md) and the shared [gap-ana
 
 Implement linter rules against the declaration view, not individual API-version snapshots. Do not enumerate API versions or emit per-version findings. For evidence-backed versioning differences in gap analysis, follow the [known-issue workflow](references/gap-analysis-cases.md#versioning-differences); do not change the linter to obtain version parity.
 
-Lead migration reports with classified Swagger-only and TypeSpec-only cases, linked evidence, and next checks, strictly following the [report format contract](references/report-format.md) for `migration.md` and `cases.md`.
+Structure migration reports progressively from scope and coverage totals to reconciliation, classified Swagger-only and TypeSpec-only cases, and function-level coverage, strictly following the [report format contract](references/report-format.md) for `migration.md` and `cases.md`.
 
 When probing `(project, target)` cases during gap analysis, consult the shared [impact registry](../../../registry/README.md) (`registry/shared-issues.json`, `registry/spec-impacts.jsonl`) as a prior lead for known `spec-authoring` and `resolveArmResources` issues (still verify against current source). When a spec fix PR lands, run `node tools/registry/build-registry.mjs --pr <pr-url>` to list the exact rules and tracked issues to re-verify. Whenever a published report adds or updates `spec-authoring` or `resolveArmResources` impacts, update `registry/shared-issues.json` and `registry/spec-impacts.jsonl` and regenerate `registry/README.md` with `npm run registry:build` (exclude Swagger false positives, TypeSpec rule bugs, and pure versioning differences).
 

@@ -3,10 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REQUIRED_H2 = [
-  "One-sided cases",
   "Scope",
   "Coverage",
   "Why diagnostic counts differ",
+  "One-sided cases",
   "Function-level coverage",
   "Run settings and evidence",
 ];
