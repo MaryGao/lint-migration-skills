@@ -57,15 +57,16 @@ Do not rely only on matching historical case patterns. Classify every Swagger-on
      - **Contract complies or the flagged route is a non-resource/action artifact** → **TypeSpec issue** or tracked **Known issue** (spec authoring vs. rule/policy gap such as `#5886`).
      - **Swagger counterpart is unassessed (e.g., timed out) or contract compliance cannot be established** → **Needs investigation**.
 
-For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it), **disposition** (what the evidence shows), and **comparison limits** (such as an unpaired API version) separately. Use one current disposition per case:
+For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it), **disposition** (what the evidence shows), and **comparison limits** (such as an unpaired API version) separately. Use one of these **6 canonical dispositions** consistently across all rules:
 
-| Disposition | Evidence needed |
-|---|---|
-| Swagger false positive | The matched contract complies with the Swagger rule or is outside its intended scope, and evidence shows the Swagger diagnostic is incorrect. TypeSpec silence alone is not proof. |
-| TypeSpec issue | A matched contract and the expected TypeSpec behavior establish a false positive, missed finding, or other TypeSpec-side defect. Name the responsible rule or component, and link or describe the fix. |
-| Known issue | The evidence matches the mechanism of an existing tracked issue. Link it and explain why it applies. |
-| Confirmed valid finding or intentional difference | Evidence establishes the finding is valid or the policy difference is intended. Explain the outcome and any confirmed cause, such as a Swagger miss. |
-| Needs investigation | The cause or expected behavior is not established. Say what is known, what is missing, and the next concrete check. |
+| Disposition | Owner | Evidence needed |
+|---|---|---|
+| Swagger false positive | Swagger linter | The matched contract complies with the rule's intention or is outside its intended target (e.g., non-resource payload or `PATCH`/`DELETE`-only model with no Bicep entry), and evidence shows the Swagger diagnostic is incorrect. TypeSpec silence alone is not proof. |
+| TypeSpec rule / resolver issue | `typespec-azure` (`#5861`) | A validly authored ARM resource/operation establishes a false positive, missed finding, or other defect in the TypeSpec rule or `resolveArmResources`. Link a tracking issue under `#5861`. |
+| TypeSpec platform / policy gap | `typespec-azure` (`#5861`) | The evidence matches a tracked TypeSpec platform or lint-policy issue under `#5861` (e.g., `#5875` declaration-view vs. version-snapshot, `#5886` collection GET authored as action). Link it and explain why it applies. |
+| TypeSpec spec authoring | `azure-rest-api-specs` (`#6300`) | The evidence shows a spec-side authoring issue in `azure-rest-api-specs` (e.g., wrong operation/model binding `#6301`/`#6303`, or Bicep-confirmed resource unregistered via `CustomAzureProxyResource<false>`/`arm-custom-resource-no-key` `#6372`). Link or create a sub-issue under `#6300`. |
+| Valid finding or intentional difference | N/A | Evidence establishes the finding is a real contract violation or an approved broader scope/policy difference (e.g., tenant scope per `#6307`, extension scope, singletons, exact containing path). |
+| Needs investigation | N/A | The cause, expected behavior, or counterpart result (e.g., timed-out Swagger root) is not established. Say what is known, what is missing, and the next concrete check. |
 
 An unpaired version is a comparison limit, not a disposition: the same case can be unpaired and a confirmed issue, a confirmed valid finding, or **Needs investigation**. Count every observed case whose cause or expected behavior is unknown as **Needs investigation**, even when the version mismatch or executable rule behavior is understood. Do not infer a no-diagnostic result for an unrun counterpart; keep unassessed inputs separate from observed cases. An unpaired version alone is not evidence of a Swagger miss, a TypeSpec false positive, a known versioning bug, or a correct warning. For each case, link the run or source evidence and record the service, resource, operation/path, compared versions, expected/observed behavior, and next action when applicable. Distinguish the rule's executable behavior from its documentation or diagnostic wording.
 

@@ -21,21 +21,22 @@ Use the unqualified TypeSpec rule name in backticks (for example, `# Migration r
 ### 2. `## One-sided cases`
 
 - Open with a short paragraph stating the bold **N Swagger-only** and **M TypeSpec-only** grouped case counts (naming the grouping key, e.g., service/operation/kind), the disposition breakdown, and how many remain unresolved.
-- Include the disposition table with these exact column headers and right-aligned counts:
+- Include the disposition table with these exact column headers, right-aligned counts, and the **6 canonical disposition categories** (consistent across all rules):
 
 ```markdown
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
-| Confirmed Swagger false positive | [N](cases.md#swagger-only-false-positives) | 0 |
-| Confirmed TypeSpec issue | 0 | [N](cases.md#typespec-only-confirmed-issues) |
-| Confirmed known issue | 0 | [N](cases.md#typespec-only-known-issues) |
-| Confirmed valid finding or intentional difference | 0 | [N](cases.md#typespec-only-confirmed-valid-findings) |
+| Swagger false positive | [N](cases.md#swagger-only-false-positives) | 0 |
+| TypeSpec rule / resolver issue | 0 | [N](cases.md#typespec-only-rule-issues) |
+| TypeSpec platform / policy gap | 0 | [N](cases.md#typespec-only-platform-policy-gaps) |
+| TypeSpec spec authoring | [N](cases.md#swagger-only-spec-authoring) | [N](cases.md#typespec-only-spec-authoring) |
+| Valid finding or intentional difference | 0 | [N](cases.md#typespec-only-valid-findings) |
 | Needs investigation | 0 | 0 |
 | **Total (unique cases)** | **N** | **M** |
 ```
 
 - Link every nonzero count directly to its section anchor in `cases.md`; leave zero counts as plain `0`.
-- When a confirmed issue or known issue maps to a specific tracked issue, split or annotate the row (for example, `Confirmed known issue — spec authoring (\`#6304\`)`). If a case overlaps multiple tracked issues, mark the overlapping row with `*`, add an `*Overlap note:*` paragraph immediately below the table, and count each unique case once in `**Total (unique cases)**`.
+- Keep `TypeSpec rule / resolver issue` strictly for linter/resolver defects in `typespec-azure` (`#5861`), `TypeSpec platform / policy gap` for tracked platform/policy issues under `#5861` (such as `#5875`, `#5886`), and `TypeSpec spec authoring` for spec-side authoring issues under `#6300` (such as `#6301`, `#6303`, `#6372`). When a category maps to multiple tracked issues, split into sub-rows under that same category prefix (for example, `TypeSpec spec authoring — unregistered resource (\`#6372\`)` and `TypeSpec spec authoring — wrong operation binding (\`#6301\`, \`#6303\`)`). If a case overlaps multiple tracked issues, mark the overlapping row with `*`, add an `*Overlap note:*` paragraph immediately below the table, and count each unique case once in `**Total (unique cases)**`.
 - Add concise bullet points summarizing the non-empty categories (for example, `- **Swagger-only:** ...`, `- **TypeSpec-only:** ...`).
 - Report overlapping comparison limits (such as unpaired API versions) in a separate short paragraph stating explicitly that they overlap the disposition table and are not additional cases, and that version mismatch alone is not proof of a Swagger miss or versioning bug.
 
