@@ -8,10 +8,10 @@ Across the full eligible public ARM population (**497** independent ARM TypeSpec
 |---|---:|---:|
 | Swagger false positive | [25](cases.md#swagger-only-false-positives) | 0 |
 | TypeSpec rule / resolver issue | 0 | 0 |
-| TypeSpec platform / policy gap — collection GET authored as action (`#5886`) | 0 | [41](cases.md#typespec-only-known-issues-parent-action-collection-gets-5886) |
-| TypeSpec platform / policy gap — versioning difference (`#5875`) | 0 | [7](cases.md#typespec-only-known-issues-versioning-differences-5875) |
-| TypeSpec spec authoring — unregistered Bicep resource (`#6372`) | [3](cases.md#swagger-only-confirmed-typespec-issues-spec-authoring-6372) | 0 |
-| TypeSpec spec authoring — wrong operation binding (`#6301`, `#6303`, `#6379`) | [1](cases.md#swagger-only-known-issues) | [24](cases.md#typespec-only-known-issues-spec-authoring-6301-6303-6379) |
+| TypeSpec platform / policy gap — collection GET authored as action ([#5886](https://github.com/Azure/typespec-azure/issues/5886)) | 0 | [41](cases.md#typespec-only-known-issues-parent-action-collection-gets-5886) |
+| TypeSpec platform / policy gap — versioning difference ([#5875](https://github.com/Azure/typespec-azure/issues/5875)) | 0 | [7](cases.md#typespec-only-known-issues-versioning-differences-5875) |
+| TypeSpec spec authoring — unregistered Bicep resource ([#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [3](cases.md#swagger-only-confirmed-typespec-issues-spec-authoring-6372) | 0 |
+| TypeSpec spec authoring — wrong operation binding ([#6301](https://github.com/Azure/typespec-azure/issues/6301), [#6303](https://github.com/Azure/typespec-azure/issues/6303), [#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [1](cases.md#swagger-only-known-issues) | [24](cases.md#typespec-only-known-issues-spec-authoring-6301-6303-6379) |
 | Valid finding or intentional difference | 0 | [73](cases.md#typespec-only-confirmed-valid-findings) |
 | Needs investigation | 0 | [4](cases.md#typespec-only-needs-investigation) |
 | **Total (unique cases)** | **29** | **149** |
