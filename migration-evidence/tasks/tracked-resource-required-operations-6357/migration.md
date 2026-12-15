@@ -10,11 +10,11 @@
 
 ## Coverage
 
-All **497 / 497** selected TypeSpec ARM projects were assessed with 0 compiler errors and 0 unassessed projects. On the Swagger side, **726 / 735** selected root documents were assessed (443 hash-verified reused receipts + 283 fresh explicit-core runs); **9** `Microsoft.Network/Network/stable/2026-05-01` documents timed out in AutoRest/Spectral (`applicationGateway.json`, `expressRoute.json`, `loadBalancer.json`, `networkGateway.json`, `networkWatcher.json`, `serviceGateway.json`, `virtualNetwork.json`, `virtualNetworkAppliance.json`, `virtualWan.json`) and are explicitly reported as **unassessed** (never counted as zero). Synthetic violating and compliant controls passed on both validators and are excluded from all counts.
+All **497 / 497** selected TypeSpec ARM projects and all **735 / 735** selected Swagger root documents were assessed with **0** compiler errors, **0** timeouts, and **0** unassessed inputs (452 hash-verified reused Swagger receipts + 283 fresh explicit-core runs). Synthetic violating and compliant controls passed on both validators and are excluded from all counts.
 
 | Evidence | PUT diagnostics | PATCH diagnostics | Total |
 | -------- | --------------: | ----------------: | ----: |
-| Swagger  |              54 |               150 |   204 |
+| Swagger  |              87 |               261 |   348 |
 | TypeSpec |              86 |               210 |   296 |
 
 Candidate: [`b8aa838`](https://github.com/Azure/typespec-azure/commit/b8aa8389eabb74165b8dda4a6df1d8b2ae69350c) (rule identical to [`d0ec0f0`](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9)). Public specs `main`: [`9996ffa`](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5). Population: full eligible public ARM inventory (497 projects, 735 paired Swagger roots; 119 additional README-only static-default Swagger roots noted as unassessed selection exceptions outside the latest-version folder policy).
@@ -23,18 +23,18 @@ Candidate: [`b8aa838`](https://github.com/Azure/typespec-azure/commit/b8aa8389ea
 
 | Comparison | Swagger | TypeSpec | Explanation |
 |---|---:|---:|---|
-| Raw diagnostics | 204 | 296 | Swagger reports per document (`sql/SQL` `Advisor` `PUT` fires in both `databaseAdvisors.json` and `serverAdvisors.json`, adding +1 raw warning); TypeSpec reports per resolved resource path/scope, adding +71 raw warnings across multi-scope/multi-path resources. |
-| [Shared case keys](cases.md#shared-cases) | 155 | 155 | Grouped by project, case-insensitive model name, and verb (includes `keyvault/KeyVault` `MHSMPrivateEndpointConnection` / `MhsmPrivateEndpointConnection` `PATCH`). |
-| [Swagger-only cases](cases.md#swagger-only-false-positives) | 48 | 0 | [26 Swagger false positives](cases.md#swagger-only-false-positives); [2 platform/policy gaps](cases.md#swagger-only-platform-policy-gaps) (`#5875`); [5 spec-authoring misses](cases.md#swagger-only-spec-authoring) (`#6381`); [15 valid unpaired legacy findings](cases.md#swagger-only-valid-findings); 0 unresolved. |
-| TypeSpec-only cases | 0 | 70 | [5 rule issues](cases.md#typespec-only-rule-issues) (`#6380`); [5 unique / 6 total platform/policy gaps](cases.md#typespec-only-platform-policy-gaps) (`#5875`); [32 spec authoring](cases.md#typespec-only-spec-authoring) ([4 unassociated `PUT`/`PATCH`](cases.md#unassociated-put-and-patch) `#6304`, [28 non-lifecycle `GET` paths](cases.md#non-lifecycle-get-paths) `#6379`/`#6301`); [11 intentional per-path/scope](cases.md#typespec-only-valid-findings) (closed `#6305`); [17 needs investigation](cases.md#typespec-only-needs-investigation) (unassessed `Microsoft.Network` Swagger). |
-| Total grouped cases | 203 | 225 | Swagger: 155 + 48; TypeSpec: 155 + 70. |
-| Raw difference | | | Swagger minus TypeSpec: **204 − 296 = −92**. |
+| Raw diagnostics | 348 | 296 | Swagger reports per root document (+133 raw duplicates: +1 from `sql/SQL` `Advisor` `PUT` across 2 files and +132 from 12 `Microsoft.Network` models duplicated across 9–15 cross-referencing root files); TypeSpec reports per resolved resource path/scope (+71 raw duplicates across multi-scope/multi-path resources). |
+| [Shared case keys](cases.md#shared-cases) | 166 | 166 | Grouped by project, case-insensitive model name, and verb (includes `keyvault/KeyVault` `MHSMPrivateEndpointConnection` / `MhsmPrivateEndpointConnection` `PATCH`). |
+| [Swagger-only cases](cases.md#swagger-only-false-positives) | 49 | 0 | [26 Swagger false positives](cases.md#swagger-only-false-positives); [2 platform/policy gaps](cases.md#swagger-only-platform-policy-gaps) (`#5875`); [6 spec-authoring misses](cases.md#swagger-only-spec-authoring) (`#6381`); [15 valid unpaired legacy findings](cases.md#swagger-only-valid-findings); 0 unresolved. |
+| TypeSpec-only cases | 0 | 59 | [5 rule issues](cases.md#typespec-only-rule-issues) (`#6380`); [5 unique / 6 total platform/policy gaps](cases.md#typespec-only-platform-policy-gaps) (`#5875`); [32 spec authoring](cases.md#typespec-only-spec-authoring) ([4 unassociated `PUT`/`PATCH`](cases.md#unassociated-put-and-patch) `#6304`, [28 non-lifecycle `GET` paths](cases.md#non-lifecycle-get-paths) `#6379`/`#6301`); [17 valid/intentional](cases.md#typespec-only-valid-findings) ([15 per-path/scope](cases.md#per-path-and-scope-checks-on-read-only-secondary-views), [2 Swagger misses](cases.md#valid-findings-missed-by-swagger)); 0 unresolved. |
+| Total grouped cases | 215 | 225 | Swagger: 166 + 49; TypeSpec: 166 + 59. |
+| Raw difference | | | Swagger minus TypeSpec: **348 − 296 = +52**. |
 
 Matching grouped totals do not imply individual diagnostics pair, and shared case keys do not establish operation-level or version-level parity.
 
 ## One-sided cases
 
-**48 Swagger-only** and **70 TypeSpec-only** grouped cases (grouped by project, case-insensitive model name, and verb).
+**49 Swagger-only** and **59 TypeSpec-only** grouped cases (grouped by project, case-insensitive model name, and verb).
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
@@ -46,18 +46,18 @@ Matching grouped totals do not imply individual diagnostics pair, and shared cas
 | &nbsp;&nbsp;↳ `hasLocationProperty` matches `@path location` URL parameter on `ProxyResource` ([`#6380`](https://github.com/Azure/typespec-azure/issues/6380)) | 0 | [5](cases.md#typespec-only-rule-issues) |
 | **TypeSpec platform / policy gap** | **[2](cases.md#swagger-only-platform-policy-gaps)** | **[6*](cases.md#typespec-only-platform-policy-gaps)** |
 | &nbsp;&nbsp;↳ Declaration-view vs. version-snapshot linting ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875))* | [2](cases.md#swagger-only-platform-policy-gaps) | [6*](cases.md#typespec-only-platform-policy-gaps) |
-| **TypeSpec spec authoring** ([`#6300`](https://github.com/Azure/typespec-azure/issues/6300)) | **[5](cases.md#swagger-only-spec-authoring)** | **[32](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ Unregistered Bicep-confirmed resources using legacy `extends` / `ActionSync` ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)) | [5](cases.md#swagger-only-spec-authoring) | 0 |
+| **TypeSpec spec authoring** ([`#6300`](https://github.com/Azure/typespec-azure/issues/6300)) | **[6](cases.md#swagger-only-spec-authoring)** | **[32](cases.md#typespec-only-spec-authoring)** |
+| &nbsp;&nbsp;↳ Unregistered Bicep-confirmed resources using legacy `extends` / `ActionSync` ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)) | [6](cases.md#swagger-only-spec-authoring) | 0 |
 | &nbsp;&nbsp;↳ Unassociated `PUT`/`PATCH` outside resource lifecycle ([`#6304`](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#unassociated-put-and-patch) |
 | &nbsp;&nbsp;↳ Non-lifecycle `GET` sub-routes bound to parent resource ([`#6379`](https://github.com/Azure/typespec-azure/issues/6379), [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#non-lifecycle-get-paths) |
-| **Valid finding or intentional difference** | **[15](cases.md#swagger-only-valid-findings)** | **[11](cases.md#typespec-only-valid-findings)** |
+| **Valid finding or intentional difference** | **[15](cases.md#swagger-only-valid-findings)** | **[17](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ Unpaired legacy `Logic` (`2019-05-01`) Swagger resources absent from TypeSpec | [15](cases.md#swagger-only-valid-findings) | 0 |
-| &nbsp;&nbsp;↳ Per-path/scope checks on read-only secondary views/scopes (closed [`#6305`](https://github.com/Azure/typespec-azure/issues/6305)) | 0 | [11](cases.md#typespec-only-valid-findings) |
-| **Needs investigation** | 0 | **[17](cases.md#typespec-only-needs-investigation)** |
-| &nbsp;&nbsp;↳ `Microsoft.Network` Swagger counterparts timed out in AutoRest (9 docs unassessed) | 0 | [17](cases.md#typespec-only-needs-investigation) |
-| **Total (unique cases)** | **48** | **70** |
+| &nbsp;&nbsp;↳ Per-path/scope checks on read-only secondary views/scopes (closed [`#6305`](https://github.com/Azure/typespec-azure/issues/6305)) | 0 | [15](cases.md#per-path-and-scope-checks-on-read-only-secondary-views) |
+| &nbsp;&nbsp;↳ Valid findings missed by Swagger across external `$ref` (`ExpressRouteProviderPort`) | 0 | [2](cases.md#valid-findings-missed-by-swagger) |
+| **Needs investigation** | 0 | 0 |
+| **Total (unique cases)** | **49** | **59** |
 
-**Overlap note:* `compute/Bulkactions | LocationBasedLaunchBulkInstancesOperation | PATCH` appears under both [`#6380`](https://github.com/Azure/typespec-azure/issues/6380) and [`#5875`](https://github.com/Azure/typespec-azure/issues/5875) and is counted once in **Total (unique cases)** (**70**). Separately, 23 one-sided cases involve unpaired API versions/legacy surfaces and 17 have unassessed `Microsoft.Network` Swagger counterparts (overlapping the table, not additional cases).
+**Overlap note:* `compute/Bulkactions | LocationBasedLaunchBulkInstancesOperation | PATCH` appears under both [`#6380`](https://github.com/Azure/typespec-azure/issues/6380) and [`#5875`](https://github.com/Azure/typespec-azure/issues/5875) and is counted once in **Total (unique cases)** (**59**). Separately, 23 one-sided cases involve unpaired API versions/legacy surfaces (overlapping the table, not additional cases).
 
 ## Function-level coverage
 
@@ -71,6 +71,6 @@ Matching grouped totals do not imply individual diagnostics pair, and shared cas
 
 ## Run settings and evidence
 
-- **Tools:** TypeSpec compiler `1.19.0` / `@azure-tools/typespec-azure-resource-manager` `0.75.0` (declaration view, no-emit, source suppressions kept); AutoRest `3.8.0` with explicit `@autorest/core` `3.10.9`, `@microsoft.azure/openapi-validator` `2.2.4`, rulesets `2.2.6` (443 hash-verified reused + 283 fresh runs, README suppressions off).
-- **Selection:** All 497 independent public ARM TypeSpec projects; per project, all root Swagger JSON files in the latest stable version folder if present, otherwise latest preview (735 selected; 9 `Microsoft.Network` docs timed out and remain unassessed).
+- **Tools:** TypeSpec compiler `1.19.0` / `@azure-tools/typespec-azure-resource-manager` `0.75.0` (declaration view, no-emit, source suppressions kept); AutoRest `3.8.0` with explicit `@autorest/core` `3.10.9`, `@microsoft.azure/openapi-validator` `2.2.4`, rulesets `2.2.6` (452 hash-verified reused + 283 fresh runs, README suppressions off).
+- **Selection:** All 497 independent public ARM TypeSpec projects; per project, all root Swagger JSON files in the latest stable version folder if present, otherwise latest preview (735/735 selected and assessed).
 - **Evidence:** [cases.md](cases.md) (per-project receipts, synthetic control logs, and input hashes are kept locally).
