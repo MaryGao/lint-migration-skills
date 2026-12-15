@@ -1,0 +1,74 @@
+[
+  {
+    "issue": "#5886",
+    "url": "https://github.com/Azure/typespec-azure/issues/5886",
+    "kind": "resolveArmResources",
+    "title": "Handle collection GETs authored as actions in ARM LIST linting",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "Collection GET operations authored as parent actions or manually routed operations are not attached as resource LIST operations by resolveArmResources."
+  },
+  {
+    "issue": "#6300",
+    "url": "https://github.com/Azure/typespec-azure/issues/6300",
+    "kind": "spec-authoring",
+    "title": "[Epic] Resource encoding issues during swagger-to-typespec migration report",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "Umbrella epic tracking Azure REST API TypeSpec spec-authoring defects surfaced during Swagger-to-TypeSpec lint migration reports."
+  },
+  {
+    "issue": "#6301",
+    "url": "https://github.com/Azure/typespec-azure/issues/6301",
+    "kind": "spec-authoring",
+    "title": "RecoveryServices: vaults/certificates PUT is bound to parent TrackedResource Vault instead of a proxy child resource",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "RecoveryServices binds vaults/certificates PUT and deletedVaults/operations GET to parent resource models instead of separate child/action operations."
+  },
+  {
+    "issue": "#6303",
+    "url": "https://github.com/Azure/typespec-azure/issues/6303",
+    "kind": "spec-authoring",
+    "title": "Search: createQueryKey POST action is authored with CreateOrUpdateSync<SearchService> instead of ActionSync",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "Microsoft.Search authors createQueryKey/{name} with CreateOrUpdateSync<SearchService> instead of ActionSync, attaching a synthetic resource path."
+  },
+  {
+    "issue": "#6304",
+    "url": "https://github.com/Azure/typespec-azure/issues/6304",
+    "kind": "spec-authoring",
+    "title": "HealthcareApis: DicomService, FhirService, and IotConnector PATCH operations are authored in undecorated interfaces instead of ARM resource operations",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "PUT/PATCH operations authored in undecorated interfaces or without @armResourceCreateOrUpdate/@armResourceUpdate are left outside resource lifecycle."
+  },
+  {
+    "issue": "#6372",
+    "url": "https://github.com/Azure/typespec-azure/issues/6372",
+    "kind": "spec-authoring",
+    "title": "AppConfiguration & TrafficManager: Bicep-confirmed ARM resources unregistered due to CustomAzureProxyResource<false> and arm-custom-resource-no-key",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "Bicep-confirmed ARM resources opt out of ARM resource registration via CustomAzureProxyResource<false> or suppressing arm-custom-resource-no-key."
+  },
+  {
+    "issue": "#6379",
+    "url": "https://github.com/Azure/typespec-azure/issues/6379",
+    "kind": "spec-authoring",
+    "title": "Multiple services: operation-status, detector, test, and secret-key sub-routes bound to parent resource models via lifecycle templates",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "Non-lifecycle sub-routes (async operation status/results, detector properties, test, and secret-key endpoints) are bound to parent resource models via lifecycle Read/CreateOrUpdate templates."
+  },
+  {
+    "issue": "#6381",
+    "url": "https://github.com/Azure/typespec-azure/issues/6381",
+    "kind": "spec-authoring",
+    "title": "FrontDoor, GuestConfiguration, Security, SQL: Bicep-confirmed ARM resources unregistered due to legacy extends Resource/ProxyResource and ActionSync authoring",
+    "status": "open",
+    "fix_pr": null,
+    "summary": "Bicep-confirmed ARM resources use legacy extends Resource/ProxyResource or ActionSync without standard ARM resource template binding, so resolveArmResources skips them."
+  }
+]

@@ -36,6 +36,8 @@ Implement linter rules against the declaration view, not individual API-version 
 
 Lead migration reports with classified Swagger-only and TypeSpec-only cases, linked evidence, and next checks, strictly following the [report format contract](references/report-format.md) for `migration.md` and `cases.md`.
 
+When probing `(project, target)` cases during gap analysis, consult the shared [impact registry](../../../registry/README.md) (`registry/shared-issues.json`, `registry/spec-impacts.jsonl`) as a prior lead for known `spec-authoring` and `resolveArmResources` issues (still verify against current source). Whenever a published report adds or updates `spec-authoring` or `resolveArmResources` impacts, update `registry/shared-issues.json` and `registry/spec-impacts.jsonl` and regenerate `registry/README.md` with `npm run registry:build` (exclude Swagger false positives, TypeSpec rule bugs, and pure versioning differences).
+
 After every real-spec validation run or rerun, show the user the gap analysis directly **in a Markdown table**, even if the run was partial, failed, or reused one side. State what ran, what remains unassessed, and whether the evidence supports a complete comparison; do not rely on a PR or report link alone.
 
 When working from this repository, use the [executable gap analyzer and evaluator](../../../tools/gap-analyzer/README.md) to test evidence-backed cases. The adapter currently accepts only public inputs. If the skill is installed alone or the runner cannot be used, follow the shared analysis method manually; never substitute an unverified analyzer answer for case evidence.
