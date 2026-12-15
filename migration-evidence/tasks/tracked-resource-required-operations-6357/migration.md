@@ -6,15 +6,23 @@ The full eligible public ARM run found **48 Swagger-only** and **70 TypeSpec-onl
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
-| Swagger false positive | [26](cases.md#swagger-only-false-positives) | 0 |
-| TypeSpec rule / resolver issue | 0 | 0 |
-| TypeSpec platform / policy gap ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#swagger-only-platform-policy-gaps) | [6](cases.md#typespec-only-platform-policy-gaps) |
+| **Swagger false positive** | **[26](cases.md#swagger-only-false-positives)** | 0 |
+| &nbsp;&nbsp;↳ `PATCH` checked on unrelated first operation path (`operations[0]`) | [7](cases.md#patch-checked-on-unrelated-first-operation-path) | 0 |
+| &nbsp;&nbsp;↳ Existing `PUT` overlooked (`202`-only / empty response) or `PATCH` payload model | [6](cases.md#existing-put-overlooked-or-patch-payload-model) | 0 |
+| &nbsp;&nbsp;↳ Non-resource read-only status, analytics, or action response model | [13](cases.md#non-resource-read-only-status-analytics-or-action-models) | 0 |
+| **TypeSpec rule / resolver issue** | 0 | 0 |
+| **TypeSpec platform / policy gap** | **[2](cases.md#swagger-only-platform-policy-gaps)** | **[6](cases.md#typespec-only-platform-policy-gaps)** |
+| &nbsp;&nbsp;↳ Declaration-view vs. version-snapshot linting ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#swagger-only-platform-policy-gaps) | [6](cases.md#typespec-only-platform-policy-gaps) |
 | **TypeSpec spec authoring** ([`#6300`](https://github.com/Azure/typespec-azure/issues/6300)) | **[5](cases.md#swagger-only-spec-authoring)** | **[32](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ Unregistered Bicep-confirmed resources ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)) | [5](cases.md#swagger-only-spec-authoring) | 0 |
-| &nbsp;&nbsp;↳ Unassociated `PUT`/`PATCH` ([`#6304`](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#unassociated-put-and-patch) |
-| &nbsp;&nbsp;↳ Non-lifecycle `GET` bound to parent ([`#6379`](https://github.com/Azure/typespec-azure/issues/6379), [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#non-lifecycle-get-paths) |
-| Valid finding or intentional difference | [15](cases.md#swagger-only-valid-findings) | [15](cases.md#typespec-only-valid-findings) |
-| Needs investigation | 0 | [17](cases.md#typespec-only-needs-investigation) |
+| &nbsp;&nbsp;↳ Unregistered Bicep-confirmed resources using legacy `extends` / `ActionSync` ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)) | [5](cases.md#swagger-only-spec-authoring) | 0 |
+| &nbsp;&nbsp;↳ Unassociated `PUT`/`PATCH` outside resource lifecycle ([`#6304`](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#unassociated-put-and-patch) |
+| &nbsp;&nbsp;↳ Non-lifecycle `GET` sub-routes bound to parent resource ([`#6379`](https://github.com/Azure/typespec-azure/issues/6379), [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#non-lifecycle-get-paths) |
+| **Valid finding or intentional difference** | **[15](cases.md#swagger-only-valid-findings)** | **[15](cases.md#typespec-only-valid-findings)** |
+| &nbsp;&nbsp;↳ Unpaired legacy `Logic` (`2019-05-01`) Swagger resources absent from TypeSpec | [15](cases.md#swagger-only-valid-findings) | 0 |
+| &nbsp;&nbsp;↳ Per-path/scope checks on read-only secondary views/scopes (closed [`#6305`](https://github.com/Azure/typespec-azure/issues/6305)) | 0 | [11](cases.md#per-path-and-scope-checks-on-read-only-secondary-views) |
+| &nbsp;&nbsp;↳ `ProxyResource` with `@path location` parameter (`Bulkactions`, closed [`#6380`](https://github.com/Azure/typespec-azure/issues/6380)) | 0 | [4](cases.md#proxy-resources-with-path-location-parameter) |
+| **Needs investigation** | 0 | **[17](cases.md#typespec-only-needs-investigation)** |
+| &nbsp;&nbsp;↳ `Microsoft.Network` Swagger counterparts timed out in AutoRest (9 docs unassessed) | 0 | [17](cases.md#typespec-only-needs-investigation) |
 | **Total (unique cases)** | **48** | **70** |
 
 Historical `RecoveryServices/Vault` (`#6301`) and `Search/SearchService` (`#6303`) warnings remain eliminated by `lifecycle.read` filtering. `ProxyResource` models with a `location` property (body or `@path`) are classified as intentional per closed [`#6305`](https://github.com/Azure/typespec-azure/issues/6305) (Option A) and closed [`#6380`](https://github.com/Azure/typespec-azure/issues/6380).
