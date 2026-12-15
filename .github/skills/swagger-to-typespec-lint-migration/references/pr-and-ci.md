@@ -39,6 +39,36 @@ Repeat the code/doc link pair for every member. Verify the task brief, tracking 
 
 For the ready check, verify the description's section order, fully addressed issue-closing lines, all Swagger rule links, published report link, and gap summary against the current evidence and PR head. Preserve accurate pending or unresolved findings rather than inventing results. Verify the phase-appropriate title, complete description, published report, and current head. A draft or local check isn't a final CI result. Reconcile previously collected evidence with any later source change before claiming it was validated.
 
+## Follow-up bugfix PRs
+
+When fixing a rule or resolver issue surfaced after the initial implementation PR has merged (for example, a `TypeSpec rule / resolver issue` tracked under `#5861`):
+
+1. **PR title and description format:**
+   - **Title:** `[Swagger Linter Migration] Bugfix for <TypeSpecRuleName>: <short summary> (#<issue>)`
+   - **Description:** Follow the same canonical structure as implementation PRs (`Fixes #<issue>` at the top, `## Original Swagger linter` with code and doc links, a link to the **original rule implementation PR**, and `## Migration report` with the post-fix `migration.md` link, concise gap summary, and disposition table):
+
+```markdown
+Fixes #<issue>
+
+## Original Swagger linter
+
+- linter code: [<SwaggerRuleId>](<verified implementation URL>)
+- linter doc: [<documentation basename>](<verified documentation URL>)
+- original implementation PR: #<original implementation PR number>
+
+## Migration report
+
+[migration.md](<verified post-fix report URL>)
+
+**Gap analysis:** <summary of fix, full post-fix rerun totals, zero regressions confirmed, and before/after counts>
+
+| Disposition | Swagger-only | TypeSpec-only | Tracked issue(s) |
+| --- | ---: | ---: | --- |
+| ... | ... | ... | ... |
+```
+
+2. **Full post-fix validation rerun (required):** Do not stop at a targeted replay of only the affected services. Rerun the **full TypeSpec population** on the fixed build (reusing hash-verified Swagger receipts when Swagger inputs did not change), diff all projects against the pre-fix baseline to verify **zero regressions** and confirm the rule issue cases are eliminated, regenerate and verify `migration.md` and `cases.md` with `verify-report.mjs`, publish the post-fix report, and link that verified immutable URL in both the fix PR description and the coverage tracking issue.
+
 ## Own the checks
 
 Use the contributor guide's external integration check: apply `int:azure-specs` to the implementation PR, or ask the user to apply it if permissions prevent it. Verify the resulting Azure REST API Specs run on the latest head. This check and the migration's scoped Swagger/TypeSpec comparison serve different purposes; neither replaces the other.
