@@ -32,16 +32,6 @@ Candidate: [`b8aa838`](https://github.com/Azure/typespec-azure/commit/b8aa8389ea
 
 Matching grouped totals do not imply individual diagnostics pair, and shared case keys do not establish operation-level or version-level parity.
 
-## Function-level coverage
-
-| Swagger behavior | TypeSpec outcome and limit |
-| ---------------- | -------------------------- |
-| Identify tracked resources by `location` property | **Partial** — selects resolved ARM resources with a `GET` lifecycle read and any `location` property (intentional Option A per closed `#6305`), but currently misclassifies `ProxyResource` models with a `@path location` URL parameter (`#6380`) and skips legacy `extends Resource`/`ProxyResource` models (`#6381`). |
-| Require a `PUT` operation on each tracked resource | **Different** — checks `PUT` per resolved resource path/scope across lifecycle and resource actions rather than once per model name, catching missing `PUT` on secondary scopes and avoiding Swagger's `202`-only/empty-schema false positives, but flagging unassociated `PUT`s (`#6300`) and non-lifecycle `GET`s bound to a tracked model (`#6301`). |
-| Require a `PATCH` operation on each tracked resource | **Different** — checks `PATCH` per resolved resource path/scope, avoiding Swagger's `operations[0]` unrelated-path false positives, while missing manually routed `PATCH` operations in undecorated interfaces (`#6304`). |
-| Exempt `privateEndpointConnectionProxies` paths from `PATCH` | **Covered** — preserves the case-insensitive path exemption for `PATCH` checks. |
-| Inspect `PATCH` payload for `tags` support | **Covered** — matches executable Swagger behavior: [the Swagger rule](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/functions/arm-resource-validation.ts#L51-L65) mentions `tags` in its message text only and checks only for the presence of a `PATCH` operation. |
-
 ## One-sided cases
 
 The full eligible public ARM run found **48 Swagger-only** and **70 TypeSpec-only** grouped cases (grouped by project, case-insensitive model name, and verb). On the Swagger side, 26 are Swagger false positives, 2 are TypeSpec platform/policy gaps ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875)), 5 are TypeSpec spec-authoring misses on Bicep-confirmed ARM resources ([`#6381`](https://github.com/Azure/typespec-azure/issues/6381)), and 15 are valid Swagger findings on an unpaired legacy `Logic` Swagger surface; 0 remain unresolved. On the TypeSpec side, 5 are a confirmed TypeSpec rule bug ([`#6380`](https://github.com/Azure/typespec-azure/issues/6380)), 5 unique (6 total with 1 overlap) are TypeSpec platform/policy gaps ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875)), 32 are TypeSpec spec-authoring issues (4 unassociated `PUT`/`PATCH` under [`#6304`](https://github.com/Azure/typespec-azure/issues/6304) and 28 non-lifecycle `GET` paths bound to parent tracked resources under [`#6379`](https://github.com/Azure/typespec-azure/issues/6379) / [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)), 11 are intentional per-path/scope differences consistent with closed [`#6305`](https://github.com/Azure/typespec-azure/issues/6305) (Option A), and **17** remain in **Needs investigation** because their `Microsoft.Network` Swagger documents timed out.
@@ -73,6 +63,16 @@ The full eligible public ARM run found **48 Swagger-only** and **70 TypeSpec-onl
 - **TypeSpec-only:** 5 `Bulkactions`/`ComputeBulkActions` `ProxyResource` cases are a confirmed rule bug where `hasLocationProperty` matches a `@path location` URL parameter omitted from emitted Swagger ([`#6380`](https://github.com/Azure/typespec-azure/issues/6380)); 5 unique (6 total) preview-only cases lack a counterpart in the selected stable Swagger ([`#5875`](https://github.com/Azure/typespec-azure/issues/5875)); 4 cases (`HealthcareApis` ×3 under [`#6304`](https://github.com/Azure/typespec-azure/issues/6304) and `CosmosDB/DatabaseAccountGetResults`) author `PUT`/`PATCH` outside resource lifecycle operations; 28 cases bind async-status/diagnostic/sub-endpoint `GET`s to a parent tracked resource ([`#6379`](https://github.com/Azure/typespec-azure/issues/6379), [`#6301`](https://github.com/Azure/typespec-azure/issues/6301)); 11 flag read-only secondary views/scopes (including `AuthorizationRule` / `SBAuthorizationRule` under closed [`#6305`](https://github.com/Azure/typespec-azure/issues/6305)); and 17 `Microsoft.Network` cases cannot be paired because their Swagger documents timed out.
 
 Separately, 23 one-sided cases involve unpaired API versions or unrepresented legacy surfaces (15 `Logic` legacy-Swagger cases, 2 `AzureLargeInstance` preview-`PUT` cases, and 6 TypeSpec-only preview/removed cases including the overlapping `Bulkactions` case), and 17 `Microsoft.Network` cases have unassessed Swagger counterparts. These comparison limits overlap the disposition table and are not additional cases. Version mismatch alone is not proof of a Swagger miss or a versioning bug.
+
+## Function-level coverage
+
+| Swagger behavior | TypeSpec outcome and limit |
+| ---------------- | -------------------------- |
+| Identify tracked resources by `location` property | **Partial** — selects resolved ARM resources with a `GET` lifecycle read and any `location` property (intentional Option A per closed `#6305`), but currently misclassifies `ProxyResource` models with a `@path location` URL parameter (`#6380`) and skips legacy `extends Resource`/`ProxyResource` models (`#6381`). |
+| Require a `PUT` operation on each tracked resource | **Different** — checks `PUT` per resolved resource path/scope across lifecycle and resource actions rather than once per model name, catching missing `PUT` on secondary scopes and avoiding Swagger's `202`-only/empty-schema false positives, but flagging unassociated `PUT`s (`#6300`) and non-lifecycle `GET`s bound to a tracked model (`#6301`). |
+| Require a `PATCH` operation on each tracked resource | **Different** — checks `PATCH` per resolved resource path/scope, avoiding Swagger's `operations[0]` unrelated-path false positives, while missing manually routed `PATCH` operations in undecorated interfaces (`#6304`). |
+| Exempt `privateEndpointConnectionProxies` paths from `PATCH` | **Covered** — preserves the case-insensitive path exemption for `PATCH` checks. |
+| Inspect `PATCH` payload for `tags` support | **Covered** — matches executable Swagger behavior: [the Swagger rule](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/functions/arm-resource-validation.ts#L51-L65) mentions `tags` in its message text only and checks only for the presence of a `PATCH` operation. |
 
 ## Run settings and evidence
 
