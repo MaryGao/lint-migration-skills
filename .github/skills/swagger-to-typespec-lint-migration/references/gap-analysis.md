@@ -42,6 +42,20 @@ Retain evidence-backed partial knowledge when the final cause or diagnostic vali
 
 ## Classify one-sided cases
 
+### Rule-intention-first decision steps
+
+Do not rely only on matching historical case patterns. Classify every Swagger-only or TypeSpec-only case from first principles with explicit evidence:
+
+1. **Understand the rule and its intention.** State the real ARM API contract requirement the rule is meant to enforce, independent of either linter's implementation quirks.
+2. **Test whether the underlying API contract actually violates that intention, then identify which side's translation or authoring diverged:**
+   - **Swagger-only:**
+     - **Contract complies (or is outside the rule's intended target)** — e.g., Swagger flags a non-resource payload/wrapper or misses an existing compliant operation → **Swagger false positive**.
+     - **Contract genuinely violates the rule's intention, and TypeSpec did not report it** — first check whether TypeSpec flagged the exact same route under a different model name (cross-model split from spec authoring, e.g., `#6301`). Otherwise classify as a **TypeSpec issue** (or tracked **Known issue**) and explicitly distinguish **spec authoring** (e.g., `CustomAzureProxyResource<false>`, `arm-custom-resource-no-key`, or unkeyed legacy models preventing ARM resource registration) from **TypeSpec rule / resolver implementation**. Do not label a real missed violation as an intentional difference merely because TypeSpec did not detect the model as a resource.
+   - **TypeSpec-only:**
+     - **Contract genuinely violates the rule's intention** (including approved broader scope such as tenant, extension, singleton, or exact containing-path checks) → **Confirmed valid finding or intentional difference**.
+     - **Contract complies or the flagged route is a non-resource/action artifact** → **TypeSpec issue** or tracked **Known issue** (spec authoring vs. rule/policy gap such as `#5886`).
+     - **Swagger counterpart is unassessed (e.g., timed out) or contract compliance cannot be established** → **Needs investigation**.
+
 For each Swagger-only or TypeSpec-only case, record **direction** (which linter reported it), **disposition** (what the evidence shows), and **comparison limits** (such as an unpaired API version) separately. Use one current disposition per case:
 
 | Disposition | Evidence needed |
