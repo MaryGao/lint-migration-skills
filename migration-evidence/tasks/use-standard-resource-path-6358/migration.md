@@ -25,7 +25,7 @@ Candidate: [`d0ec0f0`](https://github.com/Azure/typespec-azure/blob/d0ec0f054243
 |---|---:|---:|---|
 | Raw diagnostics | 903 | 180 | Swagger reports per-path (and per-method for `GET`/`PUT` in `PathForTrackedResourceTypes`) across 766 versioned files (including multi-file services like `Network`), producing 903 raw diagnostics across 589 grouped cases. TypeSpec reports per-operation in declaration view (and once per namespace for `providerNamespaceCase`), producing 180 raw diagnostics across 102 grouped cases. |
 | [Shared case keys](cases.md#shared-cases) | 93 | 93 | Grouped by `(project, normalizedPath, category)` across all 5 mapped checks (5 resource type, 2 nested, 31 tracked, 34 provider case, 21 provider namespace). |
-| [Swagger-only cases](cases.md#swagger-only-false-positives) | 496 | 0 | Reported only by Swagger for the grouped key (474 Swagger false positives, 11 TypeSpec rule/resolver gaps, 5 versioning/legacy-Swagger gaps, 6 intentional namespace-deduplication differences). |
+| [Swagger-only cases](cases.md#swagger-only-false-positives) | 496 | 0 | Reported only by Swagger for the grouped key (476 Swagger false positives, 9 TypeSpec rule/resolver gaps, 5 versioning/legacy-Swagger gaps, 6 intentional namespace-deduplication differences). |
 | TypeSpec-only cases | 0 | 9 | Reported only by TypeSpec: [4](cases.md#typespec-only-rule-issues) rule bug, [1](cases.md#typespec-only-spec-authoring) spec authoring, [4](cases.md#typespec-only-valid-findings) valid/intentional findings. |
 | Total grouped cases | 589 | 102 | Swagger: 93 + 496 = 589; TypeSpec: 93 + 9 = 102. |
 | Raw difference | | | Swagger minus TypeSpec: **903 − 180 = +723**. |
@@ -38,7 +38,7 @@ There are **496 Swagger-only** and **9 TypeSpec-only** grouped cases keyed by `(
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
-| **Swagger false positive** | **[474](cases.md#swagger-only-false-positives)** | 0 |
+| **Swagger false positive** | **[476](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Overly strict PascalCase regex rejecting valid Azure RP acronyms/names (`AVS`, `AAD`, `AzureStackHCI`, `DBforPostgreSQL`, `DBforMySQL`, etc.) | [329](cases.md#swagger-fp-provider-case) | 0 |
 | &nbsp;&nbsp;↳ Declared non-`default` ARM singleton child resources rejected by hardcoded `(?!default)` regex | [45](cases.md#swagger-fp-nested-singletons) | 0 |
 | &nbsp;&nbsp;↳ Non-resource `@action` sub-routes rejected by nested-path regex | [36](cases.md#swagger-fp-nested-actions) | 0 |
@@ -47,8 +47,9 @@ There are **496 Swagger-only** and **9 TypeSpec-only** grouped cases keyed by `(
 | &nbsp;&nbsp;↳ Swagger folder-name mismatch (`Microsoft.PowerBIdedicated` folder vs. `Microsoft.PowerBIDedicated` paths) | [12](cases.md#swagger-fp-provider-namespace-folder) | 0 |
 | &nbsp;&nbsp;↳ LRO async-operation polling routes flagged by `PathForNestedResource` | [9](cases.md#swagger-fp-nested-lro-polling) | 0 |
 | &nbsp;&nbsp;↳ Resource-group-scoped non-`default` singletons falsely flagged by `PathForTrackedResourceTypes` | [4](cases.md#swagger-fp-tracked-rg-singleton) | 0 |
-| **TypeSpec rule / resolver issue** | **[11](cases.md#swagger-only-rule-issues)** | **[4](cases.md#typespec-only-rule-issues)** |
-| &nbsp;&nbsp;↳ Parameterized resource-type operations omitted by `resolveArmResources` ([#6388](https://github.com/Azure/typespec-azure/issues/6388)) | [11](cases.md#swagger-only-rule-issues) | 0 |
+| &nbsp;&nbsp;↳ Non-resource legacy `@route` returning a plain non-ARM model (`ApplicationInsights/AnalyticsItems`) | [2](cases.md#swagger-fp-nested-non-resource-routes) | 0 |
+| **TypeSpec rule / resolver issue** | **[9](cases.md#swagger-only-rule-issues)** | **[4](cases.md#typespec-only-rule-issues)** |
+| &nbsp;&nbsp;↳ Parameterized resource-type operations omitted by `resolveArmResources` ([#6388](https://github.com/Azure/typespec-azure/issues/6388)) | [9](cases.md#swagger-only-rule-issues) | 0 |
 | &nbsp;&nbsp;↳ Un-substituted `Microsoft.ThisWillBeReplaced` placeholder in `ArmProviderActionSync` ([#6389](https://github.com/Azure/typespec-azure/issues/6389)) | 0 | [4](cases.md#typespec-only-rule-issues) |
 | **TypeSpec platform / policy gap** | **[5](cases.md#swagger-only-platform-policy-gaps)** | 0 |
 | &nbsp;&nbsp;↳ Declaration-view TypeSpec vs. older/legacy Swagger snapshot ([#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [5](cases.md#swagger-only-platform-policy-gaps) | 0 |
