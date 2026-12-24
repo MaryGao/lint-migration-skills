@@ -41,14 +41,15 @@ Grouping warnings by `(project, model, verb)` produces **49 Swagger-only** and *
 | &nbsp;&nbsp;↳ Swagger checked for PATCH on an unrelated first operation path instead of the resource's real path | [7](cases.md#patch-checked-on-unrelated-first-operation-path) | 0 |
 | &nbsp;&nbsp;↳ Existing PUT overlooked (`202`-only or empty response) or PATCH request body flagged as a resource | [6](cases.md#existing-put-overlooked-or-patch-payload-model) | 0 |
 | &nbsp;&nbsp;↳ Non-resource read-only status, analytics, or action response model | [13](cases.md#non-resource-read-only-status-analytics-or-action-models) | 0 |
+| **TypeSpec false positive** | 0 | **[32](cases.md#unassociated-put-and-patch)** |
+| &nbsp;&nbsp;↳ PUT or PATCH defined outside standard resource operations ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#unassociated-put-and-patch) |
+| &nbsp;&nbsp;↳ Non-resource GET sub-routes attached to a parent resource model ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#non-lifecycle-get-paths) |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | **[17](cases.md#swagger-only-platform-policy-gaps)** | **[5](cases.md#typespec-only-platform-policy-gaps)** |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks one selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#swagger-only-platform-policy-gaps) | [5](cases.md#typespec-only-platform-policy-gaps) |
 | &nbsp;&nbsp;↳ Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [15](cases.md#swagger-only-valid-findings) | 0 |
-| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[6](cases.md#swagger-only-spec-authoring)** | **[32](cases.md#typespec-only-spec-authoring)** |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[6](cases.md#swagger-only-spec-authoring)** | 0 |
 | &nbsp;&nbsp;↳ Real Azure resources (confirmed in Bicep) left unregistered via legacy base models or custom actions ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [6](cases.md#swagger-only-spec-authoring) | 0 |
-| &nbsp;&nbsp;↳ PUT or PATCH defined outside standard resource operations ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [4](cases.md#unassociated-put-and-patch) |
-| &nbsp;&nbsp;↳ Non-resource GET sub-routes attached to a parent resource model ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [28](cases.md#non-lifecycle-get-paths) |
 | **TypeSpec Improvements** | 0 | **[17](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ Per-path and per-scope checks on secondary read-only views (approved in [Azure/typespec-azure#6305](https://github.com/Azure/typespec-azure/issues/6305)) | 0 | [15](cases.md#per-path-and-scope-checks-on-read-only-secondary-views) |
 | &nbsp;&nbsp;↳ Valid missing PUT/PATCH violations missed by Swagger across external schema links | 0 | [2](cases.md#valid-findings-missed-by-swagger) |

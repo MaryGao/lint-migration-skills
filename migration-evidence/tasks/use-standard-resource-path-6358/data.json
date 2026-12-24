@@ -231,11 +231,46 @@
         ]
       },
       {
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 5,
+        "typespecAnchor": "typespec-only-rule-issues",
+        "subrows": [
+          {
+            "label": "Un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6389",
+                "url": "https://github.com/Azure/typespec-azure/issues/6389"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 4,
+            "typespecAnchor": "typespec-only-rule-issues"
+          },
+          {
+            "label": "Async status endpoint attached to a tracked resource as a standard read operation",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6379",
+                "url": "https://github.com/Azure/typespec-azure/issues/6379"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "typespec-only-spec-authoring"
+          }
+        ]
+      },
+      {
         "key": "ruleIssue",
         "swagger": 9,
         "swaggerAnchor": "swagger-only-rule-issues",
-        "typespec": 4,
-        "typespecAnchor": "typespec-only-rule-issues",
+        "typespec": 0,
+        "typespecAnchor": null,
         "subrows": [
           {
             "label": "Operations with parameterized resource-type segments omitted by TypeSpec resource discovery",
@@ -249,19 +284,6 @@
             "swaggerAnchor": "swagger-only-rule-issues",
             "typespec": 0,
             "typespecAnchor": null
-          },
-          {
-            "label": "Un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6389",
-                "url": "https://github.com/Azure/typespec-azure/issues/6389"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 4,
-            "typespecAnchor": "typespec-only-rule-issues"
           }
         ]
       },
@@ -304,23 +326,9 @@
         "key": "specAuthoring",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 1,
-        "typespecAnchor": "typespec-only-spec-authoring",
-        "subrows": [
-          {
-            "label": "Async status endpoint attached to a tracked resource as a standard read operation",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6379",
-                "url": "https://github.com/Azure/typespec-azure/issues/6379"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 1,
-            "typespecAnchor": "typespec-only-spec-authoring"
-          }
-        ]
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "typespecImprovements",

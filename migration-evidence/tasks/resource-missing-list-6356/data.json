@@ -156,19 +156,11 @@
         ]
       },
       {
-        "key": "ruleIssue",
+        "key": "typespecFalsePositive",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 0,
-        "typespecAnchor": null,
-        "subrows": []
-      },
-      {
-        "key": "platformGap",
-        "swagger": 0,
-        "swaggerAnchor": null,
-        "typespec": 50,
-        "typespecAnchor": "typespec-only-platform-and-policy-gaps",
+        "typespec": 43,
+        "typespecAnchor": "typespec-only-platform-and-policy-gaps-parent-action-gets-5886",
         "subrows": [
           {
             "label": "List GET written as a parent action or custom-routed operation instead of a standard resource list",
@@ -182,7 +174,24 @@
             "swaggerAnchor": null,
             "typespec": 43,
             "typespecAnchor": "typespec-only-platform-and-policy-gaps-parent-action-gets-5886"
-          },
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "platformGap",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 7,
+        "typespecAnchor": "typespec-only-platform-and-policy-gaps",
+        "subrows": [
           {
             "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
             "issues": [

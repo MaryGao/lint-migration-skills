@@ -40,9 +40,10 @@ Grouping warnings by `(service, model)` produces **29 Swagger-only** and **147 T
 | **Swagger false positive** | **[25](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ List GET already exists, or Swagger misidentified the resource scope | [18](cases.md#swagger-only-fp-existing-collection-get) | 0 |
 | &nbsp;&nbsp;↳ Not an Azure resource (payload wrapper or model without standard resource operations) | [7](cases.md#swagger-only-fp-non-resource-models) | 0 |
-| **TypeSpec rule / resolver issue** | 0 | 0 |
-| **TypeSpec platform / policy gap** | 0 | **[50](cases.md#typespec-only-platform-and-policy-gaps)** |
+| **TypeSpec false positive** | 0 | **[43](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886)** |
 | &nbsp;&nbsp;↳ List GET written as a parent action or custom-routed operation instead of a standard resource list ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) | 0 | [43](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) |
+| **TypeSpec rule / resolver issue** | 0 | 0 |
+| **TypeSpec platform / policy gap** | 0 | **[7](cases.md#typespec-only-platform-and-policy-gaps)** |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks one selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | 0 | [7](cases.md#typespec-only-platform-and-policy-gaps-versioning-5875) |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[4](cases.md#swagger-only-spec-authoring)** | **[24](cases.md#typespec-only-spec-authoring)** |
 | &nbsp;&nbsp;↳ Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [3](cases.md#swagger-only-spec-authoring-unregistered-bicep-resources-6372) | 0 |

@@ -7,7 +7,7 @@
 - **Swagger rules:** [`PutResponseCodes`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/put-response-codes.md).
 - **TypeSpec rule:** [`arm-put-operation-response-codes`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-put-operation-response-codes.md).
 - **Implementation PR:** [Azure/typespec-azure#369](https://github.com/Azure/typespec-azure/pull/369)
-- **Enablement PR:**
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -38,6 +38,7 @@ Grouping warnings by `(project, normalized HTTP PUT path)` produces **191 Swagge
 | Disposition | Swagger-only | TypeSpec-only |
 | --- | ---: | ---: |
 | **Swagger false positive** | 0 | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[191](cases.md#swagger-only-rule-issues)** | 0 |
 | &nbsp;&nbsp;↳ Older resource lookup misclassifies legacy or multi-path PUT operations as list operations ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [139](cases.md#getarmresources-misclassified-as-lists) | 0 |
 | &nbsp;&nbsp;↳ Older resource lookup omits multi-scope or legacy resource PUT operations found by updated resource discovery ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [28](cases.md#missed-by-getarmresources-found-by-resolvearmresources) | 0 |

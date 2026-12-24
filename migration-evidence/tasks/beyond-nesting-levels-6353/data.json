@@ -21,8 +21,14 @@
       "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.md",
       "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.ts"
     },
-    "implementationPr": null,
-    "enablementPr": null
+    "implementationPr": {
+      "label": "Azure/typespec-azure@8b8d7c05 (initial pre-split import)",
+      "url": "https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652"
+    },
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#29193",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"
+    }
   },
   "population": {
     "scopeType": "full-public-arm",
@@ -126,6 +132,14 @@
             "typespecAnchor": null
           }
         ]
+      },
+      {
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "ruleIssue",

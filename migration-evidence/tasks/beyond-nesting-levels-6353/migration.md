@@ -6,8 +6,8 @@
 
 - **Swagger rules:** [`TrackedResourceBeyondsThirdLevel`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-resource-beyond-thrid-level.md).
 - **TypeSpec rule:** [`beyond-nesting-levels`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.md).
-- **Implementation PR:**
-- **Enablement PR:**
+- **Implementation PR:** [Azure/typespec-azure@8b8d7c05 (initial pre-split import)](https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652)
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -40,6 +40,7 @@ Grouping warnings by `(project, model)` produces **18 Swagger-only** and **2 Typ
 | **Swagger false positive** | **[12](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Proxy resource with `location` and no `tags` misclassified as a tracked resource | [10](cases.md#proxy-resources-with-location-and-no-tags) | 0 |
 | &nbsp;&nbsp;↳ Shallow (1–3 level) resource flagged because it is returned by a deep read-only sub-route | [2](cases.md#shallow-resources-flagged-on-non-lifecycle-or-cross-rp-sub-routes) | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[4](cases.md#swagger-only-rule-issues)** | 0 |
 | &nbsp;&nbsp;↳ Rule checks only declared parent-resource links, missing deep custom or legacy routes ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) | [4](cases.md#swagger-only-rule-issues) | 0 |
 | **TypeSpec platform / policy gap** | **[2](cases.md#swagger-only-valid-findings)** | 0 |

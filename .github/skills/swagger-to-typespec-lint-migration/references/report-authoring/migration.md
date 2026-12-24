@@ -39,6 +39,8 @@ Grouping by {{GROUPING_KEY}} produces **{{SWAGGER_ONLY_GROUPS}} Swagger-only** a
 | --- | ---: | ---: |
 | **Swagger false positive** | **[{{SWAGGER_FP}}]({{CASE_EVIDENCE_FILE}}#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ {{SWAGGER_FP_MECHANISM_PLAIN_ENGLISH}} | [{{SWAGGER_FP_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-false-positives) | 0 |
+| **TypeSpec false positive** | 0 | **[{{TYPESPEC_FP}}]({{CASE_EVIDENCE_FILE}}#typespec-only-false-positives)** |
+| &nbsp;&nbsp;↳ {{TYPESPEC_FP_MECHANISM_PLAIN_ENGLISH}} ([{{ISSUE_OWNER_REPO_NUMBER}}]({{ISSUE_URL}})) | 0 | [{{TYPESPEC_FP_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-false-positives) |
 | **TypeSpec rule / resolver issue** | **[{{SWAGGER_RULE_ISSUES}}]({{CASE_EVIDENCE_FILE}}#swagger-only-rule-issues)** | **[{{TYPESPEC_RULE_ISSUES}}]({{CASE_EVIDENCE_FILE}}#typespec-only-rule-issues)** |
 | &nbsp;&nbsp;↳ {{RULE_ISSUE_PLAIN_ENGLISH}} ([{{RULE_ISSUE_OWNER_REPO_NUMBER}}]({{RULE_ISSUE_URL}})) | [{{SWAGGER_RULE_ISSUE_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-rule-issues) | [{{TYPESPEC_RULE_ISSUE_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-rule-issues) |
 | **TypeSpec platform / policy gap** | **[{{SWAGGER_PLATFORM}}]({{CASE_EVIDENCE_FILE}}#swagger-only-platform-policy-gaps)** | **[{{TYPESPEC_PLATFORM}}]({{CASE_EVIDENCE_FILE}}#typespec-only-platform-policy-gaps)** |

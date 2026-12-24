@@ -25,7 +25,10 @@
       "label": "Azure/typespec-azure#369",
       "url": "https://github.com/Azure/typespec-azure/pull/369"
     },
-    "enablementPr": null
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#29193",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"
+    }
   },
   "population": {
     "scopeType": "full-public-arm",
@@ -110,6 +113,14 @@
     "categories": [
       {
         "key": "swaggerFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "typespecFalsePositive",
         "swagger": 0,
         "swaggerAnchor": null,
         "typespec": 0,

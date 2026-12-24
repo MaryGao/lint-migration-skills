@@ -40,6 +40,7 @@ Grouping warnings by `(project, model, category)` produces **587 Swagger-only** 
 | **Swagger false positive** | **[560](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ List wrappers and provider `/operations` responses flagged as ARM resources | [388](cases.md#swagger-fp-list-and-operations-wrappers) | 0 |
 | &nbsp;&nbsp;↳ Non-resource GET/PUT/PATCH response payloads without a published Bicep resource | [172](cases.md#swagger-fp-non-resource-payloads) | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | 0 | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[27](cases.md#swagger-only-spec-authoring)** | 0 |

@@ -6,8 +6,8 @@
 
 - **Swagger rules:** [`ProvisioningStateMustBeReadOnly / RPC-Async-V1-16`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/provisioning-state-must-be-read-only.md), [`ProvisioningStateValidation / RPC-Async-V1-03`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/provisioning-state-validation.md).
 - **TypeSpec rule:** [`arm-resource-provisioning-state`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state.md).
-- **Implementation PR:**
-- **Enablement PR:**
+- **Implementation PR:** [Azure/typespec-azure#323](https://github.com/Azure/typespec-azure/pull/323)
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -40,6 +40,7 @@ Grouping warnings by `(service, target, check)` produces **414 Swagger-only** an
 | **Swagger false positive** | **[398](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Swagger ignores `readOnly: true` placed alongside a `$ref` schema link | [394](cases.md#swagger-only-fp-ref-sibling-readonly) | 0 |
 | &nbsp;&nbsp;↳ Non-resource request payload, nested sub-object, or status-polling record flagged | [4](cases.md#swagger-only-fp-non-resource-targets) | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | **[13](cases.md#swagger-only-platform-policy-gaps)** | **[4](cases.md#typespec-only-platform-policy-gaps)** |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks an older selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [13](cases.md#swagger-only-platform-policy-gaps) | [4](cases.md#typespec-only-platform-policy-gaps) |

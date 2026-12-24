@@ -106,17 +106,19 @@ Include the 4-column comparison table with **these exact 7 rows in this exact or
 ### 5. `## One-sided cases`
 
 - **Before the table:** one short line stating **N Swagger-only**, **M TypeSpec-only**, and **[S](cases.md#shared-cases)** shared keys, noting dispositions are observed causes rather than validity totals.
-- **Table:** exact column headers (`Disposition | Swagger-only | TypeSpec-only`) and these **6 canonical top-level disposition categories in exact order**:
-  1. `**Swagger false positive**`
-  2. `**TypeSpec rule / resolver issue**`
-  3. `**TypeSpec platform / policy gap**`
-  4. `**TypeSpec spec authoring**` (link `[Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)` when non-zero)
-  5. `**TypeSpec Improvements**`
-  6. `**Needs investigation**`
+- **Table:** exact column headers (`Disposition | Swagger-only | TypeSpec-only`) and these **7 canonical top-level disposition categories in exact order** (aligned 1-to-1 with `Why diagnostic counts differ` and `Coverage`):
+  1. `**Swagger false positive**` (`Swagger-only` = `Swagger False positives`; `TypeSpec-only` = `0`)
+  2. `**TypeSpec false positive**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec False Positives`)
+  3. `**TypeSpec rule / resolver issue**`
+  4. `**TypeSpec platform / policy gap**`
+  5. `**TypeSpec spec authoring**` (link `[Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)`)
+     - *(Rows 3 + 4 + 5 sum exactly to `Functional issues` in `Why diagnostic counts differ` on both Swagger and TypeSpec columns.)*
+  6. `**TypeSpec Improvements**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec Improvements`)
+  7. `**Needs investigation**`
   followed by `**Total (unique observed cases)**`.
-- Add indented plain-English sub-rows (`&nbsp;&nbsp;↳ <plain-English cause> ([owner/repo#NNNN](...))`) for every non-zero category; omit zero-only sub-rows.
+- Add indented plain-English sub-rows (`&nbsp;&nbsp;↳ <plain-English cause> ([owner/repo#NNNN](...))`) summing exactly to each non-zero parent row; omit zero-only sub-rows.
 - Link every non-zero count (parent and sub-row) directly to its `cases.md#<anchor>` heading; leave zero counts as plain `0`. Avoid ` — ` em-dashes in `cases.md` headings so GitHub GFM anchors match `verify-report.mjs`.
-- **Mandatory tracking issues (categories 2, 3, and 4):** Every non-zero row in `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub issue link under `Azure/typespec-azure#5861` (rule/resolver or platform/policy) or `Azure/typespec-azure#6300` (spec authoring).
+- **Mandatory tracking issues (categories 2–5):** Every non-zero row in `TypeSpec false positive`, `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub issue link under `Azure/typespec-azure#5861` (rule/resolver or platform/policy) or `Azure/typespec-azure#6300` (spec authoring).
 - **After the table:** keep only necessary overlap or comparison-limit notes (e.g., unpaired API versions).
 
 ### 6. `## Function-level coverage`

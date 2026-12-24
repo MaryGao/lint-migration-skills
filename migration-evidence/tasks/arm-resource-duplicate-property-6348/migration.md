@@ -6,8 +6,8 @@
 
 - **Swagger rules:** [`ArmResourcePropertiesBag`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/arm-resource-properties-bag.md).
 - **TypeSpec rule:** [`arm-resource-duplicate-property`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-duplicate-property.md).
-- **Implementation PR:**
-- **Enablement PR:**
+- **Implementation PR:** [Azure/typespec-azure@8b8d7c05 (initial pre-split import)](https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652)
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -39,6 +39,7 @@ Grouping warnings by `(project, model, property)` produces **51 Swagger-only** a
 | --- | ---: | ---: |
 | **Swagger false positive** | **[2](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Non-resource read-only analytics report response flagged as an ARM resource | [2](cases.md#swagger-only-false-positives) | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[40](cases.md#swagger-only-rule-issues)** | 0 |
 | &nbsp;&nbsp;↳ Rule checks only declared top-level properties and misses reserved ARM names (`sku`, `etag`, `zones`, `identity`) placed inside `properties` ([Azure/typespec-azure#6398](https://github.com/Azure/typespec-azure/issues/6398)) | [38](cases.md#optional-reserved-arm-envelope-properties-absent-from-top-level-6398) | 0 |
 | &nbsp;&nbsp;↳ Custom Azure resources omitted by TypeSpec resource discovery ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [2](cases.md#custom-azure-resources-omitted-by-typespec-resource-discovery-5919) | 0 |

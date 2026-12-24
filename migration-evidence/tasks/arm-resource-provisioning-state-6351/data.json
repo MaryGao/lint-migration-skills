@@ -27,8 +27,14 @@
       "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state.md",
       "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state-rule.ts"
     },
-    "implementationPr": null,
-    "enablementPr": null
+    "implementationPr": {
+      "label": "Azure/typespec-azure#323",
+      "url": "https://github.com/Azure/typespec-azure/pull/323"
+    },
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#29193",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"
+    }
   },
   "population": {
     "scopeType": "full-public-arm",
@@ -145,6 +151,14 @@
             "typespecAnchor": null
           }
         ]
+      },
+      {
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "ruleIssue",

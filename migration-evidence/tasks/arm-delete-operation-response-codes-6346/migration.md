@@ -7,7 +7,7 @@
 - **Swagger rules:** [`DeleteResponseCodes / RPC-Delete-V1-01 / RPC-Async-V1-09`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/delete-response-codes.md), [`DeleteOperationResponses / R4011`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/delete-operation-responses.md).
 - **TypeSpec rule:** [`arm-delete-operation-response-codes`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-delete-operation-response-codes.md).
 - **Implementation PR:** [Azure/typespec-azure#298](https://github.com/Azure/typespec-azure/pull/298)
-- **Enablement PR:**
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -38,6 +38,7 @@ Grouping warnings by `(project, normalized HTTP path)` produces **150 Swagger-on
 | Disposition | Swagger-only | TypeSpec-only |
 | --- | ---: | ---: |
 | **Swagger false positive** | 0 | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[149](cases.md#swagger-only-rule-and-resolver-issues)** | 0 |
 | &nbsp;&nbsp;↳ Older resource lookup misses multi-scope or legacy resource DELETE operations ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [103](cases.md#swagger-only-rule-issues-deprecated-getarmresources-6395) | 0 |
 | &nbsp;&nbsp;↳ Custom-route or action HTTP DELETE operations skipped outside standard resource deletes ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [30](cases.md#swagger-only-rule-issues-non-lifecycle-deletes-6395) | 0 |

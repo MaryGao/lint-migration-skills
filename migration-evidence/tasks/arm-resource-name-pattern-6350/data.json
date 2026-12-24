@@ -25,7 +25,10 @@
       "label": "Azure/typespec-azure#359",
       "url": "https://github.com/Azure/typespec-azure/pull/359"
     },
-    "enablementPr": null
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#29193",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"
+    }
   },
   "population": {
     "scopeType": "full-public-arm",
@@ -124,51 +127,12 @@
         ]
       },
       {
-        "key": "ruleIssue",
-        "swagger": 496,
-        "swaggerAnchor": "swagger-only-rule-issues",
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 21,
-        "typespecAnchor": "typespec-only-rule-issues",
+        "typespecAnchor": "typespec-only-singleton-resources",
         "subrows": [
-          {
-            "label": "Empty name pattern (`\"\"`) accepted as a valid pattern by the TypeSpec rule",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6393",
-                "url": "https://github.com/Azure/typespec-azure/issues/6393"
-              }
-            ],
-            "swagger": 426,
-            "swaggerAnchor": "swagger-only-empty-pattern-bypass",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "Resource-name path parameters defined directly on operations skipped by model-only check",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6394",
-                "url": "https://github.com/Azure/typespec-azure/issues/6394"
-              }
-            ],
-            "swagger": 65,
-            "swaggerAnchor": "swagger-only-inline-path-parameters",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "Shared library private-link name parameter lacks a pattern and is skipped",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6394",
-                "url": "https://github.com/Azure/typespec-azure/issues/6394"
-              }
-            ],
-            "swagger": 5,
-            "swaggerAnchor": "swagger-only-library-privatelink-parameter",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
           {
             "label": "Singleton resources with fixed literal names flagged despite having no variable path parameter",
             "issues": [
@@ -220,6 +184,54 @@
             "swaggerAnchor": null,
             "typespec": 1,
             "typespecAnchor": "typespec-only-virtual-external-scope-parameter"
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 496,
+        "swaggerAnchor": "swagger-only-rule-issues",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Empty name pattern (`\"\"`) accepted as a valid pattern by the TypeSpec rule",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6393",
+                "url": "https://github.com/Azure/typespec-azure/issues/6393"
+              }
+            ],
+            "swagger": 426,
+            "swaggerAnchor": "swagger-only-empty-pattern-bypass",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Resource-name path parameters defined directly on operations skipped by model-only check",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6394",
+                "url": "https://github.com/Azure/typespec-azure/issues/6394"
+              }
+            ],
+            "swagger": 65,
+            "swaggerAnchor": "swagger-only-inline-path-parameters",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Shared library private-link name parameter lacks a pattern and is skipped",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6394",
+                "url": "https://github.com/Azure/typespec-azure/issues/6394"
+              }
+            ],
+            "swagger": 5,
+            "swaggerAnchor": "swagger-only-library-privatelink-parameter",
+            "typespec": 0,
+            "typespecAnchor": null
           }
         ]
       },

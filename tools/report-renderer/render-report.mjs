@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export const CANONICAL_DISPOSITIONS = [
   { key: "swaggerFalsePositive", label: "**Swagger false positive**" },
+  { key: "typespecFalsePositive", label: "**TypeSpec false positive**" },
   { key: "ruleIssue", label: "**TypeSpec rule / resolver issue**" },
   { key: "platformGap", label: "**TypeSpec platform / policy gap**" },
   {
@@ -100,8 +101,13 @@ export function validateReportData(data) {
   if (!data.scope?.typespecRule?.name || !data.scope?.typespecRule?.docUrl) {
     errors.push("scope.typespecRule must include 'name' and 'docUrl'.");
   }
-  if (data.scope?.implementationPr?.url && !/\/pull\/\d+/.test(data.scope.implementationPr.url)) {
-    errors.push(`scope.implementationPr must link to a PR (/pull/N), found: ${data.scope.implementationPr.url}`);
+  if (
+    data.scope?.implementationPr?.url &&
+    !/\/(?:pull\/\d+|commit\/[0-9a-f]{7,40})/.test(data.scope.implementationPr.url)
+  ) {
+    errors.push(
+      `scope.implementationPr must link to a PR (/pull/N) or initial import commit (/commit/SHA), found: ${data.scope.implementationPr.url}`,
+    );
   }
   if (data.scope?.enablementPr?.url && !/\/pull\/\d+/.test(data.scope.enablementPr.url)) {
     errors.push(`scope.enablementPr must link to a PR (/pull/N), found: ${data.scope.enablementPr.url}`);
@@ -125,6 +131,12 @@ export function validateReportData(data) {
   for (const cat of data.oneSided?.categories ?? []) {
     sumSw += cat.swagger ?? 0;
     sumTs += cat.typespec ?? 0;
+    if (cat.key === "swaggerFalsePositive" && (cat.typespec ?? 0) !== 0) {
+      errors.push(`oneSided category 'swaggerFalsePositive' must have typespec=0 (found ${cat.typespec}).`);
+    }
+    if (cat.key === "typespecFalsePositive" && (cat.swagger ?? 0) !== 0) {
+      errors.push(`oneSided category 'typespecFalsePositive' must have swagger=0 (found ${cat.swagger}).`);
+    }
     if (cat.key === "typespecImprovements" && (cat.swagger ?? 0) !== 0) {
       errors.push(
         `oneSided category 'typespecImprovements' must have swagger=0 (found ${cat.swagger}); place Swagger-only version/policy differences under 'platformGap' so comparison columns sum cleanly.`,
@@ -136,11 +148,20 @@ export function validateReportData(data) {
     if (cat.typespec > 0 && !cat.typespecAnchor) {
       errors.push(`oneSided category '${cat.key}' has typespec=${cat.typespec} without typespecAnchor.`);
     }
+    if ((cat.subrows ?? []).length > 0) {
+      const subSw = cat.subrows.reduce((a, b) => a + (b.swagger ?? 0), 0);
+      const subTs = cat.subrows.reduce((a, b) => a + (b.typespec ?? 0), 0);
+      if (subSw !== (cat.swagger ?? 0) || subTs !== (cat.typespec ?? 0)) {
+        errors.push(
+          `oneSided category '${cat.key}' subrows sum to (${subSw}, ${subTs}) != parent (${cat.swagger ?? 0}, ${cat.typespec ?? 0}).`,
+        );
+      }
+    }
     for (const sub of cat.subrows ?? []) {
       if ((sub.swagger ?? 0) === 0 && (sub.typespec ?? 0) === 0) {
         errors.push(`oneSided category '${cat.key}' has zero-only subrow '${sub.label}'.`);
       }
-      if (["ruleIssue", "platformGap", "specAuthoring"].includes(cat.key)) {
+      if (["typespecFalsePositive", "ruleIssue", "platformGap", "specAuthoring"].includes(cat.key)) {
         if (!sub.issues || sub.issues.length === 0) {
           errors.push(`Tracked category '${cat.key}' subrow '${sub.label}' must include at least one tracking issue link.`);
         }
@@ -200,6 +221,33 @@ export function validateReportData(data) {
       errors.push(
         `Comparison TypeSpec column must sum to Grouped TypeSpec (${groupedTs}): Equivalent (${eqTs}) + TypeSpec FP (${tsFp}) + Functional (${tsFunc}) + Improvements (${tsImp}) = ${eqTs + tsFp + tsFunc + tsImp}.`,
       );
+    }
+    // Cross-table 1-to-1 alignment between Why diagnostic counts differ and One-sided cases
+    const osSwFp = catMap.get("swaggerFalsePositive")?.swagger ?? 0;
+    const osTsFp = catMap.get("typespecFalsePositive")?.typespec ?? 0;
+    const osSwFunc =
+      (catMap.get("ruleIssue")?.swagger ?? 0) +
+      (catMap.get("platformGap")?.swagger ?? 0) +
+      (catMap.get("specAuthoring")?.swagger ?? 0);
+    const osTsFunc =
+      (catMap.get("ruleIssue")?.typespec ?? 0) +
+      (catMap.get("platformGap")?.typespec ?? 0) +
+      (catMap.get("specAuthoring")?.typespec ?? 0);
+    const osTsImp = catMap.get("typespecImprovements")?.typespec ?? 0;
+    if (swFp !== osSwFp) {
+      errors.push(`Comparison Swagger FP (${swFp}) != One-sided Swagger false positive (${osSwFp}).`);
+    }
+    if (tsFp !== osTsFp) {
+      errors.push(`Comparison TypeSpec FP (${tsFp}) != One-sided TypeSpec false positive (${osTsFp}).`);
+    }
+    if (swFunc !== osSwFunc) {
+      errors.push(`Comparison Swagger Functional issues (${swFunc}) != One-sided rule+platform+authoring Swagger (${osSwFunc}).`);
+    }
+    if (tsFunc !== osTsFunc) {
+      errors.push(`Comparison TypeSpec Functional issues (${tsFunc}) != One-sided rule+platform+authoring TypeSpec (${osTsFunc}).`);
+    }
+    if (tsImp !== osTsImp) {
+      errors.push(`Comparison TypeSpec Improvements (${tsImp}) != One-sided TypeSpec Improvements (${osTsImp}).`);
     }
     if (typeof swFp === "number" && data.coverage?.swaggerValid?.value !== groupedSw - swFp) {
       errors.push(

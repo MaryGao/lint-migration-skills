@@ -24,6 +24,7 @@ const REQUIRED_COMPARISON_ROWS = [
 
 const REQUIRED_DISPOSITIONS = [
   "Swagger false positive",
+  "TypeSpec false positive",
   "TypeSpec rule / resolver issue",
   "TypeSpec platform / policy gap",
   "TypeSpec spec authoring",
@@ -266,6 +267,7 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
   let dispSwTotal = null;
   let dispTsTotal = null;
   let introShared = null;
+  const oneSidedByParent = new Map();
   if (byHeading["One-sided cases"]) {
     const introText = byHeading["One-sided cases"].join("\n");
     const sharedIntroMatch = introText.match(/alongside\s+\*\*(?:\[([\d,]+)\]\([^)]+\)|([\d,]+))\*\*\s+shared keys/i);
@@ -309,15 +311,20 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
       }
 
       let currentParent = "";
+      const subSums = new Map();
       for (const row of table.rows) {
         const label = row[0] ?? "";
         if (/Total \(unique observed cases\)/i.test(label)) continue;
         const isSub = label.includes("↳");
-        if (!isSub) {
-          currentParent = label.replace(/\s*\(\[[^\]]+\]\([^)]+\)\)/g, "").replace(/[*`]/g, "").trim();
-        }
         const swParsed = parseCountCell(row[1] ?? "");
         const tsParsed = parseCountCell(row[2] ?? "");
+        if (!isSub) {
+          currentParent = label.replace(/\s*\(\[[^\]]+\]\([^)]+\)\)/g, "").replace(/[*`]/g, "").trim();
+          oneSidedByParent.set(currentParent, { sw: swParsed?.value ?? 0, ts: tsParsed?.value ?? 0 });
+        } else {
+          const prev = subSums.get(currentParent) ?? { sw: 0, ts: 0 };
+          subSums.set(currentParent, { sw: prev.sw + (swParsed?.value ?? 0), ts: prev.ts + (tsParsed?.value ?? 0) });
+        }
         for (const [colName, parsed] of [
           ["Swagger-only", swParsed],
           ["TypeSpec-only", tsParsed],
@@ -328,6 +335,12 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
             errors.push(`## One-sided cases row '${label}' has non-zero ${colName} count ${parsed.value} without a cases.md link.`);
           }
         }
+        if (!isSub && currentParent === "Swagger false positive" && tsParsed?.value !== 0) {
+          errors.push(`## One-sided cases 'Swagger false positive' TypeSpec-only count must be 0, found ${tsParsed?.value}.`);
+        }
+        if (!isSub && currentParent === "TypeSpec false positive" && swParsed?.value !== 0) {
+          errors.push(`## One-sided cases 'TypeSpec false positive' Swagger-only count must be 0, found ${swParsed?.value}.`);
+        }
         if (!isSub && currentParent === "TypeSpec Improvements" && swParsed?.value !== 0) {
           errors.push(`## One-sided cases 'TypeSpec Improvements' Swagger-only count must be 0, found ${swParsed?.value}.`);
         }
@@ -336,12 +349,23 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
         }
         if (
           isSub &&
-          ["TypeSpec rule / resolver issue", "TypeSpec platform / policy gap", "TypeSpec spec authoring"].includes(
-            currentParent,
-          ) &&
+          [
+            "TypeSpec false positive",
+            "TypeSpec rule / resolver issue",
+            "TypeSpec platform / policy gap",
+            "TypeSpec spec authoring",
+          ].includes(currentParent) &&
           !/https:\/\/github\.com\/[^)]+\/issues\/\d+/.test(label)
         ) {
           errors.push(`## One-sided cases tracked sub-row '${label}' under '${currentParent}' must include a clickable GitHub issue link.`);
+        }
+      }
+      for (const [parentName, sums] of subSums.entries()) {
+        const expected = oneSidedByParent.get(parentName);
+        if (expected && (sums.sw !== expected.sw || sums.ts !== expected.ts)) {
+          errors.push(
+            `## One-sided cases '${parentName}' sub-rows sum to (${sums.sw}, ${sums.ts}) != parent (${expected.sw}, ${expected.ts}).`,
+          );
         }
       }
     }
@@ -434,6 +458,35 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           errors.push(
             `TypeSpec comparison rows must sum to Grouped TypeSpec (${grpTs}): Equivalent (${eqTsParsed.value}) + TypeSpec FP (${tsFpVal}) + Functional (${tsFuncVal}) + Improvements (${tsImpVal}) = ${eqTsParsed.value + tsFpVal + tsFuncVal + tsImpVal}.`,
           );
+        }
+        // Cross-table alignment between Table 2 (Why) and Table 3 (One-sided)
+        if (oneSidedByParent.size === REQUIRED_DISPOSITIONS.length) {
+          const osSwFp = oneSidedByParent.get("Swagger false positive").sw;
+          const osTsFp = oneSidedByParent.get("TypeSpec false positive").ts;
+          const osSwFunc =
+            oneSidedByParent.get("TypeSpec rule / resolver issue").sw +
+            oneSidedByParent.get("TypeSpec platform / policy gap").sw +
+            oneSidedByParent.get("TypeSpec spec authoring").sw;
+          const osTsFunc =
+            oneSidedByParent.get("TypeSpec rule / resolver issue").ts +
+            oneSidedByParent.get("TypeSpec platform / policy gap").ts +
+            oneSidedByParent.get("TypeSpec spec authoring").ts;
+          const osTsImp = oneSidedByParent.get("TypeSpec Improvements").ts;
+          if (swFpVal !== osSwFp) {
+            errors.push(`Why table Swagger FP (${swFpVal}) != One-sided Swagger false positive (${osSwFp}).`);
+          }
+          if (tsFpVal !== osTsFp) {
+            errors.push(`Why table TypeSpec FP (${tsFpVal}) != One-sided TypeSpec false positive (${osTsFp}).`);
+          }
+          if (swFuncVal !== osSwFunc) {
+            errors.push(`Why table Swagger Functional issues (${swFuncVal}) != One-sided rule+platform+authoring Swagger (${osSwFunc}).`);
+          }
+          if (tsFuncVal !== osTsFunc) {
+            errors.push(`Why table TypeSpec Functional issues (${tsFuncVal}) != One-sided rule+platform+authoring TypeSpec (${osTsFunc}).`);
+          }
+          if (tsImpVal !== osTsImp) {
+            errors.push(`Why table TypeSpec Improvements (${tsImpVal}) != One-sided TypeSpec Improvements (${osTsImp}).`);
+          }
         }
 
         if (introShared !== null && dispSwTotal !== null && grpSw !== null && grpSw !== introShared + dispSwTotal) {

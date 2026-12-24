@@ -6,8 +6,8 @@
 
 - **Swagger rules:** [`AllTrackedResourcesMustHaveDelete`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/all-tracked-resources-must-have-delete.md).
 - **TypeSpec rule:** [`no-resource-delete-operation`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/no-resource-delete-operation.md).
-- **Implementation PR:**
-- **Enablement PR:**
+- **Implementation PR:** [Azure/typespec-azure@8b8d7c05 (initial pre-split import)](https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652)
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -40,15 +40,17 @@ Grouping warnings by `(project, model)` produces **60 Swagger-only** and **114 T
 | **Swagger false positive** | **[16](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Swagger checked for DELETE on an unrelated first operation path instead of the resource's real path | [9](cases.md#delete-checked-on-unrelated-first-operation-path) | 0 |
 | &nbsp;&nbsp;↳ Non-resource read-only status, analytics, recommendation, or action response model | [7](cases.md#non-resource-read-only-status-analytics-recommendation-or-action-payload-models) | 0 |
-| **TypeSpec rule / resolver issue** | **[2](cases.md#swagger-only-rule-issues)** | **[2](cases.md#typespec-only-rule-issues)** |
-| &nbsp;&nbsp;↳ Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) | [2](cases.md#swagger-only-rule-issues) | [2](cases.md#typespec-only-rule-issues) |
+| **TypeSpec false positive** | 0 | **[5](cases.md#typespec-only-rule-issues)** |
+| &nbsp;&nbsp;↳ Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) | 0 | [2](cases.md#typespec-only-rule-issues) |
+| &nbsp;&nbsp;↳ DELETE operation defined outside standard resource operations (false positive) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [3](cases.md#typespec-only-spec-authoring) |
+| **TypeSpec rule / resolver issue** | **[2](cases.md#swagger-only-rule-issues)** | 0 |
+| &nbsp;&nbsp;↳ Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) | [2](cases.md#swagger-only-rule-issues) | 0 |
 | **TypeSpec platform / policy gap** | **[41](cases.md#swagger-only-platform-and-policy-gaps)** | 0 |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks one selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#swagger-only-platform-and-policy-gaps) | 0 |
 | &nbsp;&nbsp;↳ Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately) ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [36](cases.md#read-only-resources-without-put-intentionally-excluded-by-typespec) | 0 |
 | &nbsp;&nbsp;↳ Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [3](cases.md#unpaired-legacy-logic-swagger-resources) | 0 |
-| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[1](cases.md#swagger-only-spec-authoring)** | **[3](cases.md#typespec-only-spec-authoring)** |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[1](cases.md#swagger-only-spec-authoring)** | 0 |
 | &nbsp;&nbsp;↳ Real Azure resource (confirmed in Bicep) left unregistered via a legacy base model ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [1](cases.md#swagger-only-spec-authoring) | 0 |
-| &nbsp;&nbsp;↳ DELETE operation defined outside standard resource operations (false positive) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) | 0 | [3](cases.md#typespec-only-spec-authoring) |
 | **TypeSpec Improvements** | 0 | **[109](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ Proxy, extension, and non-tracked sub-resources with PUT and no DELETE (Swagger checks only tracked resources) | 0 | [109](cases.md#typespec-only-valid-findings) |
 | **Needs investigation** | 0 | 0 |

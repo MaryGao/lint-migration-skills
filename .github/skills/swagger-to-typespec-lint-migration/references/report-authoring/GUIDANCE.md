@@ -50,14 +50,16 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
   7. `Raw diagnostics` — raw emitted occurrences before grouping
   Rows 1–5 form a clean, non-overlapping partition of `Grouped cases (all observations)` so every column adds up directly and `Swagger valid grouped findings = Grouped Swagger − Swagger FP = Equivalent + Functional (Swagger)`. Use `-` for inapplicable cells and `0` only for measured zeroes. Link every non-zero count to its explanation (`cases.md#...`, `#one-sided-cases`, or `#notes`). Keep the matching caveat directly below the table.
 - **Difference:** `Swagger valid grouped findings` minus `TypeSpec valid grouped findings`, stated in `Notes` alongside `Raw difference` (`rawSwagger - rawTypespec`).
-- **One-sided cases:** Preserve the two-level disposition table (`Disposition | Swagger-only | TypeSpec-only`) with the **6 canonical top-level categories in exact order**:
-  1. `**Swagger false positive**`
-  2. `**TypeSpec rule / resolver issue**`
-  3. `**TypeSpec platform / policy gap**`
-  4. `**TypeSpec spec authoring**`
-  5. `**TypeSpec Improvements**`
-  6. `**Needs investigation**`
-  followed by `**Total (unique observed cases)**`. Include indented plain-English cause sub-rows (`&nbsp;&nbsp;↳ ...`) for every non-zero category, with clickable tracking issue links beside tracked causes and clickable `cases.md#<anchor>` links on every non-zero count. Use plain `0` for zero counts and omit zero-only sub-rows. Keep comparison-limit or overlap notes concisely below the table.
+- **One-sided cases:** Preserve the two-level disposition table (`Disposition | Swagger-only | TypeSpec-only`) with the **7 canonical top-level categories in exact order**, aligned 1-to-1 with `Why diagnostic counts differ` and `Coverage`:
+  1. `**Swagger false positive**` (`Swagger-only` = `Swagger False positives` in Table 2; `TypeSpec-only` = `0`)
+  2. `**TypeSpec false positive**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec False Positives` in Table 2)
+  3. `**TypeSpec rule / resolver issue**` (non-FP rule/resolver gaps)
+  4. `**TypeSpec platform / policy gap**` (non-FP platform/versioning/policy gaps)
+  5. `**TypeSpec spec authoring**` (non-FP spec-authoring gaps)
+     - *(The sum of rows 3 + 4 + 5 equals `Functional issues` in Table 2 on both columns!)*
+  6. `**TypeSpec Improvements**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec Improvements` in Table 2)
+  7. `**Needs investigation**`
+  followed by `**Total (unique observed cases)**`. Include indented plain-English cause sub-rows (`&nbsp;&nbsp;↳ ...`) summing to each non-zero parent row, with clickable tracking issue links beside tracked causes and clickable `cases.md#<anchor>` links on every non-zero count. Use plain `0` for zero counts and omit zero-only sub-rows. Keep comparison-limit or overlap notes concisely below the table.
 - **Function-level coverage:** One short, plain-English row per mapped Swagger requirement, linking every Swagger rule name/code to its documentation and avoiding internal compiler/validator API jargon.
 - **Notes:** Put count basis, TypeSpec impact and files basis (including impacted `.tsp` source files and any `#suppress` directives bypassed during the comparison), percentage formula and fraction, valid difference, raw difference, population scope, revisions and run policy, and evidence links (`cases.md` and `data.json`) here in simple, direct bullets.
 

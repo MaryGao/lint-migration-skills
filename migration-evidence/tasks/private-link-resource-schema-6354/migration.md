@@ -38,6 +38,7 @@ Grouping warnings by `(service, normalized path, kind)` produces **0 Swagger-onl
 | Disposition | Swagger-only | TypeSpec-only |
 | --- | ---: | ---: |
 | **Swagger false positive** | 0 | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | 0 | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |

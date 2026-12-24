@@ -6,8 +6,8 @@
 
 - **Swagger rules:** [`PathResourceTypeNameCamelCase / R3021`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/path-resource-type-name-camel-case.md).
 - **TypeSpec rule:** [`arm-resource-path-segment-invalid-chars`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-path-segment-invalid-chars.md).
-- **Implementation PR:**
-- **Enablement PR:**
+- **Implementation PR:** [Azure/typespec-azure@8b8d7c05 (initial pre-split import)](https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652)
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -39,6 +39,7 @@ Grouping warnings by `(project, path)` produces **75 Swagger-only** and **0 Type
 | --- | ---: | ---: |
 | **Swagger false positive** | **[1](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Path parameter placeholder (`{VirtualWANName}`) misread as a static resource segment | [1](cases.md#swagger-only-false-positives) | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[74](cases.md#swagger-only-rule-issues)** | 0 |
 | &nbsp;&nbsp;↳ Warnings silently dropped when the segment comes from a shared resource-name parameter helper ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396)) | [24](cases.md#typespec-rule-issue-resourcenameparameter-spread-dropped) | 0 |
 | &nbsp;&nbsp;↳ Older resource check skips custom and generic resource models ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [25](cases.md#typespec-rule-issue-custom-and-generic-resource-models-skipped) | 0 |

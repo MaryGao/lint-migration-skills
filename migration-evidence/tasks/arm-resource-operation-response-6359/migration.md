@@ -7,7 +7,7 @@
 - **Swagger rules:** [`PutGetPatchResponseSchema`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/put-get-patch-response-schema.md), [`PutRequestResponseSchemeArm`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/put-request-response-scheme-arm.md), [`XmsResourceInPutResponse`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/xms-resource-in-put-response.md), [`GetCollectionResponseSchema`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/get-collection-response-schema.md).
 - **TypeSpec rule:** [`arm-resource-operation-response`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-operation-response.md).
 - **Implementation PR:** [Azure/typespec-azure#5423](https://github.com/Azure/typespec-azure/pull/5423)
-- **Enablement PR:**
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -42,6 +42,11 @@ Grouping warnings by `(project, category, normalizedPath)` produces **96 Swagger
 | &nbsp;&nbsp;↳ Collection path defining both a list GET and a PUT | [3](cases.md#collection-path-with-both-list-get-and-put) | 0 |
 | &nbsp;&nbsp;↳ List GET compared against an unrelated single-item GET | [3](cases.md#collection-get-paired-with-unrelated-individual-get) | 0 |
 | &nbsp;&nbsp;↳ Valid bare-array or matching collection response misflagged | [2](cases.md#bare-array-or-matching-collection-response) | 0 |
+| **TypeSpec false positive** | 0 | **[48](cases.md#non-lifecycle-sub-routes-bound-to-parent-resource-models)** |
+| &nbsp;&nbsp;↳ Non-resource or child sub-routes attached to a parent resource model ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | 0 | [38](cases.md#non-lifecycle-sub-routes-bound-to-parent-resource-models) |
+| &nbsp;&nbsp;↳ Local wrapper resource model overriding request or response with a different model ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | [8](cases.md#local-wrapper-resource-model-overriding-response-or-request-with-commontypes-or-sibling-model) |
+| &nbsp;&nbsp;↳ RecoveryServices `vaults/certificates` bound to parent `Vault` instead of its own child resource ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [1](cases.md#recoveryservices-vaultscertificates-bound-to-parent-vault) |
+| &nbsp;&nbsp;↳ Search `createQueryKey` POST written as a resource create operation ([Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303)) | 0 | [1](cases.md#search-createquerykey-post-authored-with-createorupdatesync) |
 | **TypeSpec rule / resolver issue** | **[2](cases.md#swagger-only-rule-issues)** | 0 |
 | &nbsp;&nbsp;↳ Custom Azure resources omitted by TypeSpec resource discovery ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [2](cases.md#resources-marked-with-customazureresource-omitted-by-resolvearmresources) | 0 |
 | **TypeSpec platform / policy gap** | **[39](cases.md#swagger-only-platform-and-policy-gaps)** | **[21](cases.md#typespec-only-platform-and-policy-gaps)** |
@@ -50,13 +55,10 @@ Grouping warnings by `(project, category, normalizedPath)` produces **96 Swagger
 | &nbsp;&nbsp;↳ Non-resource action or provider PUT intentionally outside resource request-body check ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [7](cases.md#non-resource-action-or-provider-put-outside-lifecycle-request-check) | 0 |
 | &nbsp;&nbsp;↳ Duplicate secondary warning skipped when the primary response mismatch is already reported ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [4](cases.md#duplicate-nonresourceresponse-suppressed-after-default-failure) | 0 |
 | &nbsp;&nbsp;↳ Issue already caught under response mismatch or valid discriminated subtype allowed ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [3](cases.md#violation-reported-under-response-mismatch-or-discriminated-subtype-allowed) | 0 |
-| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[12](cases.md#swagger-only-spec-authoring)** | **[48](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ Non-resource or child sub-routes attached to a parent resource model ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [1](cases.md#sub-route-put-misbound-as-lifecycle-read) | [38](cases.md#non-lifecycle-sub-routes-bound-to-parent-resource-models) |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[12](cases.md#swagger-only-spec-authoring)** | 0 |
+| &nbsp;&nbsp;↳ Non-resource or child sub-routes attached to a parent resource model ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [1](cases.md#sub-route-put-misbound-as-lifecycle-read) | 0 |
 | &nbsp;&nbsp;↳ Legacy Azure resource models not registered as standard ARM resources ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [8](cases.md#legacy-unregistered-resource-models) | 0 |
-| &nbsp;&nbsp;↳ Local wrapper resource model overriding request or response with a different model ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | [8](cases.md#local-wrapper-resource-model-overriding-response-or-request-with-commontypes-or-sibling-model) |
 | &nbsp;&nbsp;↳ Resource PUT authored outside standard resource operations ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) | [3](cases.md#resource-put-authored-outside-resource-lifecycle) | 0 |
-| &nbsp;&nbsp;↳ RecoveryServices `vaults/certificates` bound to parent `Vault` instead of its own child resource ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)) | 0 | [1](cases.md#recoveryservices-vaultscertificates-bound-to-parent-vault) |
-| &nbsp;&nbsp;↳ Search `createQueryKey` POST written as a resource create operation ([Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303)) | 0 | [1](cases.md#search-createquerykey-post-authored-with-createorupdatesync) |
 | **TypeSpec Improvements** | 0 | **[35](cases.md#typespec-only-valid-findings-and-intentional-differences)** |
 | &nbsp;&nbsp;↳ PUT operation missing a request body (skipped by Swagger) | 0 | [20](cases.md#put-operation-missing-request-body) |
 | &nbsp;&nbsp;↳ Stricter checks against the canonical resource model across all `2xx` responses (including GET-only and `201`/`202`) | 0 | [13](cases.md#canonical-resource-model-and-all-2xx-response-checks) |

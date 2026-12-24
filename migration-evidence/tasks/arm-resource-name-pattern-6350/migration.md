@@ -7,7 +7,7 @@
 - **Swagger rules:** [`ResourceNameRestriction`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/resource-name-restriction.md).
 - **TypeSpec rule:** [`arm-resource-name-pattern`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-name-pattern.md).
 - **Implementation PR:** [Azure/typespec-azure#359](https://github.com/Azure/typespec-azure/pull/359)
-- **Enablement PR:**
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -39,14 +39,15 @@ Grouping warnings by `(project, parameterName)` produces **563 Swagger-only** an
 | --- | ---: | ---: |
 | **Swagger false positive** | **[29](cases.md#swagger-only-false-positives)** | 0 |
 | &nbsp;&nbsp;↳ Non-resource or system path parameter ending in `Name` (such as `locationName` or `groupName`) | [29](cases.md#swagger-only-false-positives) | 0 |
-| **TypeSpec rule / resolver issue** | **[496](cases.md#swagger-only-rule-issues)** | **[21](cases.md#typespec-only-rule-issues)** |
-| &nbsp;&nbsp;↳ Empty name pattern (`""`) accepted as a valid pattern by the TypeSpec rule ([Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393)) | [426](cases.md#swagger-only-empty-pattern-bypass) | 0 |
-| &nbsp;&nbsp;↳ Resource-name path parameters defined directly on operations skipped by model-only check ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | [65](cases.md#swagger-only-inline-path-parameters) | 0 |
-| &nbsp;&nbsp;↳ Shared library private-link name parameter lacks a pattern and is skipped ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | [5](cases.md#swagger-only-library-privatelink-parameter) | 0 |
+| **TypeSpec false positive** | 0 | **[21](cases.md#typespec-only-singleton-resources)** |
 | &nbsp;&nbsp;↳ Singleton resources with fixed literal names flagged despite having no variable path parameter ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | 0 | [15](cases.md#typespec-only-singleton-resources) |
 | &nbsp;&nbsp;↳ List-only or action-response resource models flagged despite having no resource-name path parameter ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | 0 | [4](cases.md#typespec-only-list-only-and-action-response-models) |
 | &nbsp;&nbsp;↳ Closed-enum singleton parameter flagged on model placeholder despite fixed enum operation path ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | 0 | [1](cases.md#typespec-only-closed-enum-singleton-parameter) |
 | &nbsp;&nbsp;↳ External system scope parameter (`managementGroupName`) declared as a virtual parent resource ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | 0 | [1](cases.md#typespec-only-virtual-external-scope-parameter) |
+| **TypeSpec rule / resolver issue** | **[496](cases.md#swagger-only-rule-issues)** | 0 |
+| &nbsp;&nbsp;↳ Empty name pattern (`""`) accepted as a valid pattern by the TypeSpec rule ([Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393)) | [426](cases.md#swagger-only-empty-pattern-bypass) | 0 |
+| &nbsp;&nbsp;↳ Resource-name path parameters defined directly on operations skipped by model-only check ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | [65](cases.md#swagger-only-inline-path-parameters) | 0 |
+| &nbsp;&nbsp;↳ Shared library private-link name parameter lacks a pattern and is skipped ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)) | [5](cases.md#swagger-only-library-privatelink-parameter) | 0 |
 | **TypeSpec platform / policy gap** | **[20](cases.md#swagger-only-platform-policy-gaps)** | 0 |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks an older or sibling version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [20](cases.md#swagger-only-platform-policy-gaps) | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[18](cases.md#swagger-only-spec-authoring)** | 0 |

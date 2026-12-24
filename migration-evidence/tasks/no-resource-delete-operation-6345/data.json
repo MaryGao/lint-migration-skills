@@ -21,8 +21,14 @@
       "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/no-resource-delete-operation.md",
       "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/no-resource-delete-operation.ts"
     },
-    "implementationPr": null,
-    "enablementPr": null
+    "implementationPr": {
+      "label": "Azure/typespec-azure@8b8d7c05 (initial pre-split import)",
+      "url": "https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652"
+    },
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#29193",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"
+    }
   },
   "population": {
     "scopeType": "full-public-arm",
@@ -129,11 +135,46 @@
         ]
       },
       {
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 5,
+        "typespecAnchor": "typespec-only-rule-issues",
+        "subrows": [
+          {
+            "label": "Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6392",
+                "url": "https://github.com/Azure/typespec-azure/issues/6392"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 2,
+            "typespecAnchor": "typespec-only-rule-issues"
+          },
+          {
+            "label": "DELETE operation defined outside standard resource operations (false positive)",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6304",
+                "url": "https://github.com/Azure/typespec-azure/issues/6304"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 3,
+            "typespecAnchor": "typespec-only-spec-authoring"
+          }
+        ]
+      },
+      {
         "key": "ruleIssue",
         "swagger": 2,
         "swaggerAnchor": "swagger-only-rule-issues",
-        "typespec": 2,
-        "typespecAnchor": "typespec-only-rule-issues",
+        "typespec": 0,
+        "typespecAnchor": null,
         "subrows": [
           {
             "label": "Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns",
@@ -145,8 +186,8 @@
             ],
             "swagger": 2,
             "swaggerAnchor": "swagger-only-rule-issues",
-            "typespec": 2,
-            "typespecAnchor": "typespec-only-rule-issues"
+            "typespec": 0,
+            "typespecAnchor": null
           }
         ]
       },
@@ -202,8 +243,8 @@
         "key": "specAuthoring",
         "swagger": 1,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 3,
-        "typespecAnchor": "typespec-only-spec-authoring",
+        "typespec": 0,
+        "typespecAnchor": null,
         "subrows": [
           {
             "label": "Real Azure resource (confirmed in Bicep) left unregistered via a legacy base model",
@@ -217,19 +258,6 @@
             "swaggerAnchor": "swagger-only-spec-authoring",
             "typespec": 0,
             "typespecAnchor": null
-          },
-          {
-            "label": "DELETE operation defined outside standard resource operations (false positive)",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6304",
-                "url": "https://github.com/Azure/typespec-azure/issues/6304"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 3,
-            "typespecAnchor": "typespec-only-spec-authoring"
           }
         ]
       },

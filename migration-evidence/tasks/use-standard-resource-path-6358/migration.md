@@ -47,14 +47,15 @@ Grouping warnings by `(project, normalizedPath, category)` produces **496 Swagge
 | &nbsp;&nbsp;↳ Long-running async polling routes flagged as invalid nested resource paths | [9](cases.md#swagger-fp-nested-lro-polling) | 0 |
 | &nbsp;&nbsp;↳ Resource-group-scoped non-`default` singletons misflagged as invalid tracked resource paths | [4](cases.md#swagger-fp-tracked-rg-singleton) | 0 |
 | &nbsp;&nbsp;↳ Non-resource legacy route returning a plain non-ARM model (`ApplicationInsights/AnalyticsItems`) | [2](cases.md#swagger-fp-nested-non-resource-routes) | 0 |
-| **TypeSpec rule / resolver issue** | **[9](cases.md#swagger-only-rule-issues)** | **[4](cases.md#typespec-only-rule-issues)** |
-| &nbsp;&nbsp;↳ Operations with parameterized resource-type segments omitted by TypeSpec resource discovery ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) | [9](cases.md#swagger-only-rule-issues) | 0 |
+| **TypeSpec false positive** | 0 | **[5](cases.md#typespec-only-rule-issues)** |
 | &nbsp;&nbsp;↳ Un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) | 0 | [4](cases.md#typespec-only-rule-issues) |
+| &nbsp;&nbsp;↳ Async status endpoint attached to a tracked resource as a standard read operation ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | 0 | [1](cases.md#typespec-only-spec-authoring) |
+| **TypeSpec rule / resolver issue** | **[9](cases.md#swagger-only-rule-issues)** | 0 |
+| &nbsp;&nbsp;↳ Operations with parameterized resource-type segments omitted by TypeSpec resource discovery ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) | [9](cases.md#swagger-only-rule-issues) | 0 |
 | **TypeSpec platform / policy gap** | **[11](cases.md#swagger-only-platform-policy-gaps)** | 0 |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks an older legacy snapshot ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [5](cases.md#swagger-only-platform-policy-gaps) | 0 |
 | &nbsp;&nbsp;↳ Invalid provider namespace casing reported once at the service namespace instead of repeating per path ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [6](cases.md#swagger-only-valid-findings) | 0 |
-| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | **[1](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ Async status endpoint attached to a tracked resource as a standard read operation ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | 0 | [1](cases.md#typespec-only-spec-authoring) |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
 | **TypeSpec Improvements** | 0 | **[4](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ Invalid provider namespace casing reported once at the service namespace instead of repeating per path | 0 | [2](cases.md#typespec-only-valid-findings) |
 | &nbsp;&nbsp;↳ Extension-scoped client interfaces imported by the TypeSpec spec but omitted from Swagger | 0 | [2](cases.md#typespec-only-valid-findings) |

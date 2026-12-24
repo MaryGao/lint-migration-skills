@@ -107,6 +107,7 @@ const sampleData = {
           },
         ],
       },
+      { key: "typespecFalsePositive", swagger: 0, swaggerAnchor: null, typespec: 0, typespecAnchor: null, subrows: [] },
       { key: "ruleIssue", swagger: 0, swaggerAnchor: null, typespec: 0, typespecAnchor: null, subrows: [] },
       { key: "platformGap", swagger: 0, swaggerAnchor: null, typespec: 0, typespecAnchor: null, subrows: [] },
       { key: "specAuthoring", swagger: 0, swaggerAnchor: null, typespec: 0, typespecAnchor: null, subrows: [] },

@@ -154,6 +154,45 @@
         ]
       },
       {
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 32,
+        "typespecAnchor": "unassociated-put-and-patch",
+        "subrows": [
+          {
+            "label": "PUT or PATCH defined outside standard resource operations",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6304",
+                "url": "https://github.com/Azure/typespec-azure/issues/6304"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 4,
+            "typespecAnchor": "unassociated-put-and-patch"
+          },
+          {
+            "label": "Non-resource GET sub-routes attached to a parent resource model",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6379",
+                "url": "https://github.com/Azure/typespec-azure/issues/6379"
+              },
+              {
+                "label": "Azure/typespec-azure#6301",
+                "url": "https://github.com/Azure/typespec-azure/issues/6301"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 28,
+            "typespecAnchor": "non-lifecycle-get-paths"
+          }
+        ]
+      },
+      {
         "key": "ruleIssue",
         "swagger": 0,
         "swaggerAnchor": null,
@@ -200,8 +239,8 @@
         "key": "specAuthoring",
         "swagger": 6,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 32,
-        "typespecAnchor": "typespec-only-spec-authoring",
+        "typespec": 0,
+        "typespecAnchor": null,
         "subrows": [
           {
             "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy base models or custom actions",
@@ -215,36 +254,6 @@
             "swaggerAnchor": "swagger-only-spec-authoring",
             "typespec": 0,
             "typespecAnchor": null
-          },
-          {
-            "label": "PUT or PATCH defined outside standard resource operations",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6304",
-                "url": "https://github.com/Azure/typespec-azure/issues/6304"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 4,
-            "typespecAnchor": "unassociated-put-and-patch"
-          },
-          {
-            "label": "Non-resource GET sub-routes attached to a parent resource model",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6379",
-                "url": "https://github.com/Azure/typespec-azure/issues/6379"
-              },
-              {
-                "label": "Azure/typespec-azure#6301",
-                "url": "https://github.com/Azure/typespec-azure/issues/6301"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 28,
-            "typespecAnchor": "non-lifecycle-get-paths"
           }
         ]
       },

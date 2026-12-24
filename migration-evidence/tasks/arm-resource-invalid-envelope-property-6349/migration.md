@@ -6,8 +6,8 @@
 
 - **Swagger rules:** [`BodyTopLevelProperties`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/body-top-level-properties.md), [`SystemDataDefinitionsCommonTypes`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/system-data-definitions-common-types.md), [`TrackedExtensionResourcesAreNotAllowed`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-extension-resources-are-not-allowed.md).
 - **TypeSpec rule:** [`arm-resource-invalid-envelope-property`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-envelope-property.md).
-- **Implementation PR:**
-- **Enablement PR:**
+- **Implementation PR:** [Azure/typespec-azure@8b8d7c05 (initial pre-split import)](https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652)
+- **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
 
@@ -41,6 +41,7 @@ Grouping warnings by `(project, rule, model, property)` / `(project, rule, path)
 | &nbsp;&nbsp;↳ Non-resource payloads (async status, list wrappers, query responses) flagged as ARM resources | [569](cases.md#bodytoplevelproperties-non-resource-payloads) | 0 |
 | &nbsp;&nbsp;↳ Unused non-resource orphan model flagged for custom `systemData` | [1](cases.md#systemdatadefinitionscommontypes-orphan-model) | 0 |
 | &nbsp;&nbsp;↳ Read-only non-resource status or query responses flagged as tracked extension resources | [3](cases.md#trackedextensionresourcesarenotallowed-non-resource-get-payloads) | 0 |
+| **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | **[9](cases.md#swagger-only-platform-policy-gaps)** | 0 |
 | &nbsp;&nbsp;↳ Valid `systemData` findings on older unpaired Swagger API versions already fixed in newer TypeSpec versions ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [8](cases.md#swagger-only-platform-policy-gaps) | 0 |
