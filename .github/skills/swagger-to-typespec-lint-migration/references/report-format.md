@@ -120,7 +120,7 @@ Include the 4-column comparison table with **these exact 7 rows in this exact or
   followed by `**Total (unique observed cases)**`.
 - Add indented plain-English sub-rows (`&nbsp;&nbsp;↳ <plain-English cause> ([owner/repo#NNNN](...))`) summing exactly to each non-zero parent row; omit zero-only sub-rows.
 - Link every non-zero count (parent and sub-row) directly to its `cases.md#<anchor>` heading; leave zero counts as plain `0`. Avoid ` — ` em-dashes in `cases.md` headings so GitHub GFM anchors match `verify-report.mjs`.
-- **Mandatory tracking issues (categories 2–5):** Every non-zero row in `TypeSpec false positive`, `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub issue link under `Azure/typespec-azure#5861` (rule/resolver or platform/policy) or `Azure/typespec-azure#6300` (spec authoring).
+- **Mandatory tracking issues and canonical definitions (categories 2–5):** Every non-zero row in `TypeSpec false positive`, `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub issue link and follow the canonical issue-to-category mapping and definitions in [`registry/issue-catalog.json`](../../../../registry/issue-catalog.json) (for example, `#5919` and `#6388` are always **Resolver issue** under `TypeSpec rule / resolver issue`; `#5886` and `#6300`/`#6301`/`#6303`/`#6304`/`#6372`/`#6379`/`#6381`/`#6390` are always **Spec authoring** under `TypeSpec spec authoring`; `#5875` and `#5861` are always under `TypeSpec platform / policy gap`).
 - **After the table:** keep only necessary overlap or comparison-limit notes (e.g., unpaired API versions).
 
 ### 6. `## Function-level coverage`

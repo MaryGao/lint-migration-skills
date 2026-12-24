@@ -40,13 +40,13 @@ Grouping warnings by `(project, normalized HTTP PUT path)` produces **191 Swagge
 | **Swagger false positive** | 0 | 0 |
 | **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[191](cases.md#swagger-only-rule-issues)** | 0 |
-| &nbsp;&nbsp;↳ Older resource lookup misclassifies legacy or multi-path PUT operations as list operations ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [139](cases.md#getarmresources-misclassified-as-lists) | 0 |
-| &nbsp;&nbsp;↳ Older resource lookup omits multi-scope or legacy resource PUT operations found by updated resource discovery ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [28](cases.md#missed-by-getarmresources-found-by-resolvearmresources) | 0 |
-| &nbsp;&nbsp;↳ Non-resource or provider-level PUT operations skipped by TypeSpec rule ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [13](cases.md#non-resource-provideroperations-puts) | 0 |
-| &nbsp;&nbsp;↳ Custom or legacy resource PUT operations outside standard resource discovery ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [10](cases.md#custom-or-legacy-resource-puts-outside-standard-resource-discovery) | 0 |
-| &nbsp;&nbsp;↳ PUT operation defined using a read operation pattern skipped by TypeSpec rule ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [1](cases.md#put-authored-with-armresourceread) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Older resource lookup misclassifies legacy or multi-path PUT operations as list operations ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [139](cases.md#getarmresources-misclassified-as-lists) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Older resource lookup omits multi-scope or legacy resource PUT operations found by updated resource discovery ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [28](cases.md#missed-by-getarmresources-found-by-resolvearmresources) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Non-resource or provider-level PUT operations skipped by TypeSpec rule ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [13](cases.md#non-resource-provideroperations-puts) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Custom or legacy resource PUT operations outside standard resource discovery ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [10](cases.md#custom-or-legacy-resource-puts-outside-standard-resource-discovery) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: PUT operation defined using a read operation pattern skipped by TypeSpec rule ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)) | [1](cases.md#put-authored-with-armresourceread) | 0 |
 | **TypeSpec platform / policy gap** | 0 | **[21](cases.md#typespec-only-platform-and-policy-gaps)** |
-| &nbsp;&nbsp;↳ TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | 0 | [21](cases.md#typespec-only-platform-and-policy-gaps) |
+| &nbsp;&nbsp;↳ API version difference: TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | 0 | [21](cases.md#typespec-only-platform-and-policy-gaps) |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
 | **TypeSpec Improvements** | 0 | 0 |
 | **Needs investigation** | 0 | 0 |

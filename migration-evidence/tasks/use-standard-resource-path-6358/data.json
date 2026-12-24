@@ -239,7 +239,7 @@
         "typespecAnchor": "typespec-only-rule-issues",
         "subrows": [
           {
-            "label": "Un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions",
+            "label": "Rule issue: un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6389",
@@ -261,7 +261,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Operations with parameterized resource-type segments omitted by TypeSpec resource discovery",
+            "label": "Resolver issue: operations with parameterized resource-type segments omitted by TypeSpec resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6388",
@@ -283,7 +283,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together, while Swagger checks an older legacy snapshot",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks an older legacy snapshot",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -296,7 +296,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Invalid provider namespace casing reported once at the service namespace instead of repeating per path",
+            "label": "Policy difference: Invalid provider namespace casing reported once at the service namespace instead of repeating per path",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5861",
@@ -318,7 +318,7 @@
         "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
-            "label": "Async status endpoint attached to a tracked resource as a standard read operation",
+            "label": "Spec authoring: non-resource or child sub-routes attached to a parent resource model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6379",

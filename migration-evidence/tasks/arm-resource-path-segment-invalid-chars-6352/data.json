@@ -138,7 +138,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Warnings silently dropped when the segment comes from a shared resource-name parameter helper",
+            "label": "Rule issue: Warnings silently dropped when the segment comes from a shared resource-name parameter helper",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6396",
@@ -151,7 +151,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Older resource check skips custom and generic resource models",
+            "label": "Rule / resolver issue: Older resource check skips custom and generic resource models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6396",
@@ -168,7 +168,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Model-only check misses static segments defined on operations, actions, legacy routes, and singletons",
+            "label": "Rule issue: Model-only check misses static segments defined on operations, actions, legacy routes, and singletons",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6396",

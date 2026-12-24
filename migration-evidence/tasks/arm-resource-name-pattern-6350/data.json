@@ -134,7 +134,7 @@
         "typespecAnchor": "typespec-only-singleton-resources",
         "subrows": [
           {
-            "label": "Singleton resources with fixed literal names flagged despite having no variable path parameter",
+            "label": "Rule issue: Singleton resources with fixed literal names flagged despite having no variable path parameter",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6394",
@@ -147,7 +147,7 @@
             "typespecAnchor": "typespec-only-singleton-resources"
           },
           {
-            "label": "List-only or action-response resource models flagged despite having no resource-name path parameter",
+            "label": "Rule issue: List-only or action-response resource models flagged despite having no resource-name path parameter",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6394",
@@ -160,7 +160,7 @@
             "typespecAnchor": "typespec-only-list-only-and-action-response-models"
           },
           {
-            "label": "Closed-enum singleton parameter flagged on model placeholder despite fixed enum operation path",
+            "label": "Rule issue: Closed-enum singleton parameter flagged on model placeholder despite fixed enum operation path",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6394",
@@ -173,7 +173,7 @@
             "typespecAnchor": "typespec-only-closed-enum-singleton-parameter"
           },
           {
-            "label": "External system scope parameter (`managementGroupName`) declared as a virtual parent resource",
+            "label": "Rule issue: External system scope parameter (`managementGroupName`) declared as a virtual parent resource",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6394",
@@ -195,7 +195,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Empty name pattern (`\"\"`) accepted as a valid pattern by the TypeSpec rule",
+            "label": "Rule issue: empty name pattern (`\"\"`) accepted as a valid pattern",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6393",
@@ -208,7 +208,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Resource-name path parameters defined directly on operations skipped by model-only check",
+            "label": "Rule issue: Resource-name path parameters defined directly on operations skipped by model-only check",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6394",
@@ -221,7 +221,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Shared library private-link name parameter lacks a pattern and is skipped",
+            "label": "Rule issue: Shared library private-link name parameter lacks a pattern and is skipped",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6394",
@@ -243,7 +243,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together, while Swagger checks an older or sibling version",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks an older or sibling version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -265,7 +265,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6390",
@@ -278,7 +278,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",
@@ -291,7 +291,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6372",
@@ -304,7 +304,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Child resource operation attached to parent `Vault` model instead of its own child model",
+            "label": "Spec authoring: child resource operation bound to a parent resource model instead of its own child model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6301",

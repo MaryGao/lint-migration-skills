@@ -174,7 +174,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "TrafficManager resources opted out of standard ARM resource registration",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6372",
@@ -187,7 +187,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "FrontDoor, GuestConfiguration, and SQL resources left unregistered via legacy base models",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",
@@ -200,7 +200,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Network, AppInsights, OffAzure, Compute, Automation, and AppService resources left unregistered via legacy or plain models",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6390",

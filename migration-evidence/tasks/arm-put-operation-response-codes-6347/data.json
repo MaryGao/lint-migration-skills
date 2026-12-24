@@ -135,7 +135,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Older resource lookup misclassifies legacy or multi-path PUT operations as list operations",
+            "label": "Rule issue: Older resource lookup misclassifies legacy or multi-path PUT operations as list operations",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6397",
@@ -148,7 +148,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Older resource lookup omits multi-scope or legacy resource PUT operations found by updated resource discovery",
+            "label": "Rule issue: Older resource lookup omits multi-scope or legacy resource PUT operations found by updated resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6397",
@@ -161,7 +161,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Non-resource or provider-level PUT operations skipped by TypeSpec rule",
+            "label": "Rule issue: Non-resource or provider-level PUT operations skipped by TypeSpec rule",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6397",
@@ -174,7 +174,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Custom or legacy resource PUT operations outside standard resource discovery",
+            "label": "Rule issue: Custom or legacy resource PUT operations outside standard resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6397",
@@ -187,7 +187,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "PUT operation defined using a read operation pattern skipped by TypeSpec rule",
+            "label": "Rule issue: PUT operation defined using a read operation pattern skipped by TypeSpec rule",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6397",
@@ -209,7 +209,7 @@
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
+            "label": "API version difference: TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",

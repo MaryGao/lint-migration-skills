@@ -182,7 +182,7 @@
         "typespecAnchor": "typespec-only-platform-policy-gaps",
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks one selected version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -217,7 +217,7 @@
         "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
-            "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy base models or custom actions",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",
@@ -230,7 +230,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "PUT or PATCH defined outside standard resource operations",
+            "label": "Spec authoring: resource PUT, PATCH, or DELETE defined outside standard resource operations",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6304",
@@ -243,7 +243,7 @@
             "typespecAnchor": "unassociated-put-and-patch"
           },
           {
-            "label": "Non-resource GET sub-routes attached to a parent resource model",
+            "label": "Spec authoring: Non-resource GET sub-routes attached to a parent resource model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6379",

@@ -44,9 +44,9 @@ Grouping warnings by `(project, model, category)` produces **587 Swagger-only** 
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | 0 | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[27](cases.md#swagger-only-spec-authoring)** | 0 |
-| &nbsp;&nbsp;↳ TrafficManager resources opted out of standard ARM resource registration ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [5](cases.md#spec-authoring-6372) | 0 |
-| &nbsp;&nbsp;↳ FrontDoor, GuestConfiguration, and SQL resources left unregistered via legacy base models ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [4](cases.md#spec-authoring-6381) | 0 |
-| &nbsp;&nbsp;↳ Network, AppInsights, OffAzure, Compute, Automation, and AppService resources left unregistered via legacy or plain models ([Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390)) | [18](cases.md#spec-authoring-6390) | 0 |
+| &nbsp;&nbsp;↳ Spec authoring: real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [5](cases.md#spec-authoring-6372) | 0 |
+| &nbsp;&nbsp;↳ Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [4](cases.md#spec-authoring-6381) | 0 |
+| &nbsp;&nbsp;↳ Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models ([Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390)) | [18](cases.md#spec-authoring-6390) | 0 |
 | **TypeSpec Improvements** | 0 | 0 |
 | **Needs investigation** | 0 | 0 |
 | **Total (unique observed cases)** | **587** | **0** |

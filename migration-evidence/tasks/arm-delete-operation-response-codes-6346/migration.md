@@ -40,13 +40,13 @@ Grouping warnings by `(project, normalized HTTP path)` produces **150 Swagger-on
 | **Swagger false positive** | 0 | 0 |
 | **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[149](cases.md#swagger-only-rule-and-resolver-issues)** | 0 |
-| &nbsp;&nbsp;↳ Older resource lookup misses multi-scope or legacy resource DELETE operations ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [103](cases.md#swagger-only-rule-issues-deprecated-getarmresources-6395) | 0 |
-| &nbsp;&nbsp;↳ Custom-route or action HTTP DELETE operations skipped outside standard resource deletes ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [30](cases.md#swagger-only-rule-issues-non-lifecycle-deletes-6395) | 0 |
-| &nbsp;&nbsp;↳ Custom Azure resources omitted by TypeSpec resource discovery ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [13](cases.md#swagger-only-rule-issues-custom-azure-resource-5919) | 0 |
-| &nbsp;&nbsp;↳ Long-running DELETE `202` response body not checked by TypeSpec rule ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [2](cases.md#swagger-only-rule-issues-202-response-schema-6395) | 0 |
-| &nbsp;&nbsp;↳ Parameterized resource-type DELETE path omitted by TypeSpec resource discovery ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) | [1](cases.md#swagger-only-rule-issues-parameterized-resource-type-6388) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Older resource lookup misses multi-scope or legacy resource DELETE operations ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [103](cases.md#swagger-only-rule-issues-deprecated-getarmresources-6395) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Custom-route or action HTTP DELETE operations skipped outside standard resource deletes ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [30](cases.md#swagger-only-rule-issues-non-lifecycle-deletes-6395) | 0 |
+| &nbsp;&nbsp;↳ Resolver issue: custom Azure resources omitted by TypeSpec resource discovery ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [13](cases.md#swagger-only-rule-issues-custom-azure-resource-5919) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Long-running DELETE `202` response body not checked by TypeSpec rule ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395)) | [2](cases.md#swagger-only-rule-issues-202-response-schema-6395) | 0 |
+| &nbsp;&nbsp;↳ Resolver issue: operations with parameterized resource-type segments omitted by TypeSpec resource discovery ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) | [1](cases.md#swagger-only-rule-issues-parameterized-resource-type-6388) | 0 |
 | **TypeSpec platform / policy gap** | **[1](cases.md#swagger-only-platform-and-policy-gaps)** | **[19](cases.md#typespec-only-platform-and-policy-gaps)** |
-| &nbsp;&nbsp;↳ TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [1](cases.md#swagger-only-platform-and-policy-gaps) | [19](cases.md#typespec-only-platform-and-policy-gaps) |
+| &nbsp;&nbsp;↳ API version difference: TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [1](cases.md#swagger-only-platform-and-policy-gaps) | [19](cases.md#typespec-only-platform-and-policy-gaps) |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
 | **TypeSpec Improvements** | 0 | 0 |
 | **Needs investigation** | 0 | 0 |

@@ -2,6 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const ISSUE_CATALOG_PATH = path.join(REPO_ROOT, "registry", "issue-catalog.json");
+export const ISSUE_CATALOG = fs.existsSync(ISSUE_CATALOG_PATH)
+  ? JSON.parse(fs.readFileSync(ISSUE_CATALOG_PATH, "utf8")).issues
+  : {};
+
 export const CANONICAL_DISPOSITIONS = [
   { key: "swaggerFalsePositive", label: "**Swagger false positive**" },
   { key: "typespecFalsePositive", label: "**TypeSpec false positive**" },
@@ -175,6 +181,15 @@ export function validateReportData(data) {
       if (["typespecFalsePositive", "ruleIssue", "platformGap", "specAuthoring"].includes(cat.key)) {
         if (!sub.issues || sub.issues.length === 0) {
           errors.push(`Tracked category '${cat.key}' subrow '${sub.label}' must include at least one tracking issue link.`);
+        } else {
+          for (const iss of sub.issues) {
+            const spec = ISSUE_CATALOG[iss.label];
+            if (spec && !spec.allowedCategories.includes(cat.key)) {
+              errors.push(
+                `Issue '${iss.label}' (${spec.type}) is placed in '${cat.key}', but registry/issue-catalog.json requires one of ${JSON.stringify(spec.allowedCategories)}.`,
+              );
+            }
+          }
         }
       }
     }

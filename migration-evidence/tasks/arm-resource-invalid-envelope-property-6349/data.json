@@ -185,7 +185,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Valid `systemData` findings on older unpaired Swagger API versions already fixed in newer TypeSpec versions",
+            "label": "API version difference: Valid `systemData` findings on older unpaired Swagger API versions already fixed in newer TypeSpec versions",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -198,7 +198,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Second extension-resource path for `ConfigurationAssignment` reported once at the model level in TypeSpec instead of per path",
+            "label": "Policy difference: Second extension-resource path for `ConfigurationAssignment` reported once at the model level in TypeSpec instead of per path",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5861",
@@ -220,7 +220,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Extension resource uses a custom local base model with `location` instead of the standard ARM resource type",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",

@@ -176,7 +176,7 @@
         "typespecAnchor": "typespec-only-platform-policy-gaps",
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together, while Swagger checks an older selected version",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks an older selected version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -198,7 +198,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Child resources attached to a parent model instead of registered as their own ARM resources",
+            "label": "Spec authoring: non-resource or child sub-routes attached to a parent resource model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6379",

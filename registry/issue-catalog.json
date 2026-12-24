@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "issues": {
+    "Azure/typespec-azure#5919": {
+      "url": "https://github.com/Azure/typespec-azure/issues/5919",
+      "type": "resolver-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Resolver issue: custom Azure resources omitted by TypeSpec resource discovery"
+    },
+    "Azure/typespec-azure#6388": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6388",
+      "type": "resolver-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Resolver issue: operations with parameterized resource-type segments omitted by TypeSpec resource discovery"
+    },
+    "Azure/typespec-azure#5875": {
+      "url": "https://github.com/Azure/typespec-azure/issues/5875",
+      "type": "platform-policy",
+      "allowedCategories": ["platformGap"],
+      "definition": "API version difference: TypeSpec checks all API versions together, while Swagger checks one selected version"
+    },
+    "Azure/typespec-azure#5861": {
+      "url": "https://github.com/Azure/typespec-azure/issues/5861",
+      "type": "platform-policy",
+      "allowedCategories": ["platformGap"],
+      "definition": "Policy difference: intentional scope or deduplication difference between TypeSpec and Swagger"
+    },
+    "Azure/typespec-azure#5886": {
+      "url": "https://github.com/Azure/typespec-azure/issues/5886",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: list GET written as a parent action or custom-routed operation instead of a standard resource list"
+    },
+    "Azure/typespec-azure#6300": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6300",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: non-standard resource model or wrapper definition in TypeSpec spec"
+    },
+    "Azure/typespec-azure#6301": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6301",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: child resource operation bound to a parent resource model instead of its own child model"
+    },
+    "Azure/typespec-azure#6303": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6303",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: POST action (`createQueryKey`) written as a resource create operation"
+    },
+    "Azure/typespec-azure#6304": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6304",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: resource PUT, PATCH, or DELETE defined outside standard resource operations"
+    },
+    "Azure/typespec-azure#6372": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6372",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration"
+    },
+    "Azure/typespec-azure#6379": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6379",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: non-resource or child sub-routes attached to a parent resource model"
+    },
+    "Azure/typespec-azure#6381": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6381",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models"
+    },
+    "Azure/typespec-azure#6390": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6390",
+      "type": "spec-authoring",
+      "allowedCategories": ["specAuthoring"],
+      "definition": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models"
+    },
+    "Azure/typespec-azure#6389": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6389",
+      "type": "rule-issue",
+      "allowedCategories": ["typespecFalsePositive"],
+      "definition": "Rule issue: un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions"
+    },
+    "Azure/typespec-azure#6392": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6392",
+      "type": "rule-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Rule issue: older resource lookup misses PUT or DELETE operations defined with legacy operation patterns"
+    },
+    "Azure/typespec-azure#6393": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6393",
+      "type": "rule-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Rule issue: empty name pattern (`\"\"`) accepted as a valid pattern"
+    },
+    "Azure/typespec-azure#6394": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6394",
+      "type": "rule-issue",
+      "allowedCategories": ["typespecFalsePositive", "ruleIssue"],
+      "definition": "Rule issue: model-only name check flags fixed/non-parameter models and misses inline operation or library parameters"
+    },
+    "Azure/typespec-azure#6395": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6395",
+      "type": "rule-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Rule issue: older resource lookup misses multi-scope, custom-route, or action DELETEs and skips `202` body checks"
+    },
+    "Azure/typespec-azure#6396": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6396",
+      "type": "rule-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Rule issue: model-only segment check drops shared name-parameter helper warnings and skips custom, generic, or operation-level segments"
+    },
+    "Azure/typespec-azure#6397": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6397",
+      "type": "rule-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Rule issue: older resource lookup misclassifies or skips legacy, multi-scope, provider-level, and custom PUT operations"
+    },
+    "Azure/typespec-azure#6398": {
+      "url": "https://github.com/Azure/typespec-azure/issues/6398",
+      "type": "rule-issue",
+      "allowedCategories": ["ruleIssue"],
+      "definition": "Rule issue: checks only declared top-level properties and misses reserved ARM names placed inside `properties`"
+    }
+  }
+}

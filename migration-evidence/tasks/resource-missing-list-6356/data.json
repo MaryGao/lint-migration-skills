@@ -117,7 +117,7 @@
       "swaggerLink": "cases.md#swagger-only-spec-authoring",
       "typespec": 74,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Swagger-only: [4 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)). TypeSpec-only: [50 platform/policy cases](cases.md#typespec-only-platform-and-policy-gaps) (43 parent-action list GETs under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 7 API version differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [24 spec-authoring binding cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
+      "explanation": "Swagger-only: [4 spec-authoring issues](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)). TypeSpec-only: [7 API version differences](cases.md#typespec-only-platform-and-policy-gaps-versioning-5875) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [67 spec-authoring issues](cases.md#typespec-only-spec-authoring) ([43 parent-action list GETs](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 24 wrong operation bindings under [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
     },
     "typespecImprovements": {
       "typespec": 73,
@@ -174,11 +174,11 @@
         "key": "platformGap",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 50,
+        "typespec": 7,
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks one selected version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -189,9 +189,18 @@
             "swaggerAnchor": null,
             "typespec": 7,
             "typespecAnchor": "typespec-only-platform-and-policy-gaps-versioning-5875"
-          },
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 4,
+        "swaggerAnchor": "swagger-only-spec-authoring",
+        "typespec": 67,
+        "typespecAnchor": "typespec-only-spec-authoring",
+        "subrows": [
           {
-            "label": "List GET written as a parent action or custom-routed operation instead of a standard resource list",
+            "label": "Spec authoring: list GET written as a parent action or custom-routed operation instead of a standard resource list",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5886",
@@ -202,18 +211,9 @@
             "swaggerAnchor": null,
             "typespec": 43,
             "typespecAnchor": "typespec-only-platform-and-policy-gaps-parent-action-gets-5886"
-          }
-        ]
-      },
-      {
-        "key": "specAuthoring",
-        "swagger": 4,
-        "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 24,
-        "typespecAnchor": "typespec-only-spec-authoring",
-        "subrows": [
+          },
           {
-            "label": "Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6372",
@@ -226,7 +226,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Non-resource or child sub-route attached to a parent resource model",
+            "label": "Spec authoring: Non-resource or child sub-route attached to a parent resource model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6301",

@@ -44,10 +44,10 @@ Grouping warnings by `(project, rule, model, property)` / `(project, rule, path)
 | **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | **[9](cases.md#swagger-only-platform-policy-gaps)** | 0 |
-| &nbsp;&nbsp;↳ Valid `systemData` findings on older unpaired Swagger API versions already fixed in newer TypeSpec versions ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [8](cases.md#swagger-only-platform-policy-gaps) | 0 |
-| &nbsp;&nbsp;↳ Second extension-resource path for `ConfigurationAssignment` reported once at the model level in TypeSpec instead of per path ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [1](cases.md#swagger-only-valid-findings) | 0 |
+| &nbsp;&nbsp;↳ API version difference: Valid `systemData` findings on older unpaired Swagger API versions already fixed in newer TypeSpec versions ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [8](cases.md#swagger-only-platform-policy-gaps) | 0 |
+| &nbsp;&nbsp;↳ Policy difference: Second extension-resource path for `ConfigurationAssignment` reported once at the model level in TypeSpec instead of per path ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [1](cases.md#swagger-only-valid-findings) | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[4](cases.md#swagger-only-spec-authoring)** | 0 |
-| &nbsp;&nbsp;↳ Extension resource uses a custom local base model with `location` instead of the standard ARM resource type ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [4](cases.md#swagger-only-spec-authoring) | 0 |
+| &nbsp;&nbsp;↳ Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [4](cases.md#swagger-only-spec-authoring) | 0 |
 | **TypeSpec Improvements** | 0 | **[1,428](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ Wrong-case `eTag` top-level properties (instead of standard lowercase `etag`), missed by Swagger's case-insensitive name check | 0 | [23](cases.md#typespec-only-wrong-case-etag-properties) |
 | &nbsp;&nbsp;↳ Other extra non-standard top-level properties missed by Swagger (action-only resource and preview/older API versions) | 0 | [7](cases.md#typespec-only-non-standard-properties-missed-by-swagger) |

@@ -141,7 +141,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Older resource lookup misses multi-scope or legacy resource DELETE operations",
+            "label": "Rule issue: Older resource lookup misses multi-scope or legacy resource DELETE operations",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6395",
@@ -154,7 +154,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Custom-route or action HTTP DELETE operations skipped outside standard resource deletes",
+            "label": "Rule issue: Custom-route or action HTTP DELETE operations skipped outside standard resource deletes",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6395",
@@ -167,7 +167,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Custom Azure resources omitted by TypeSpec resource discovery",
+            "label": "Resolver issue: custom Azure resources omitted by TypeSpec resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5919",
@@ -180,7 +180,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Long-running DELETE `202` response body not checked by TypeSpec rule",
+            "label": "Rule issue: Long-running DELETE `202` response body not checked by TypeSpec rule",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6395",
@@ -193,7 +193,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Parameterized resource-type DELETE path omitted by TypeSpec resource discovery",
+            "label": "Resolver issue: operations with parameterized resource-type segments omitted by TypeSpec resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6388",
@@ -215,7 +215,7 @@
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
+            "label": "API version difference: TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",

@@ -150,7 +150,7 @@
         "typespecAnchor": "typespec-only-rule-issues",
         "subrows": [
           {
-            "label": "Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns",
+            "label": "Rule issue: older resource lookup misses PUT or DELETE operations defined with legacy operation patterns",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6392",
@@ -172,7 +172,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks one selected version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -185,7 +185,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately)",
+            "label": "Policy difference: Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately)",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5861",
@@ -220,7 +220,7 @@
         "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
-            "label": "Real Azure resource (confirmed in Bicep) left unregistered via a legacy base model",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",
@@ -233,7 +233,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "DELETE operation defined outside standard resource operations",
+            "label": "Spec authoring: resource PUT, PATCH, or DELETE defined outside standard resource operations",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6304",

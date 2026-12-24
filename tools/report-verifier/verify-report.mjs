@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderMigrationReport, validateReportData } from "../report-renderer/render-report.mjs";
+import { ISSUE_CATALOG, renderMigrationReport, validateReportData } from "../report-renderer/render-report.mjs";
 
 const REQUIRED_H2 = [
   "Scope",
@@ -388,6 +388,28 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           errors.push(
             `## One-sided cases 'TypeSpec false positive' sub-row '${label}' cites a spec-authoring, versioning, or shared-helper issue; TypeSpec FPs must only contain rule-introduced bugs.`,
           );
+        }
+        // Enforce canonical cross-rule issue-to-category alignment from registry/issue-catalog.json
+        if (isSub) {
+          const parentToKey = {
+            "Swagger false positive": "swaggerFalsePositive",
+            "TypeSpec false positive": "typespecFalsePositive",
+            "TypeSpec rule / resolver issue": "ruleIssue",
+            "TypeSpec platform / policy gap": "platformGap",
+            "TypeSpec spec authoring": "specAuthoring",
+            "TypeSpec Improvements": "typespecImprovements",
+            "Needs investigation": "needsInvestigation",
+          };
+          const parentKey = parentToKey[currentParent];
+          for (const [, ownerRepo, num] of label.matchAll(/https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\/(\d+)/g)) {
+            const issueKey = `${ownerRepo}#${num}`;
+            const spec = ISSUE_CATALOG[issueKey];
+            if (spec && parentKey && !spec.allowedCategories.includes(parentKey)) {
+              errors.push(
+                `## One-sided cases sub-row '${label}' places '${issueKey}' (${spec.type}) under '${currentParent}', but registry/issue-catalog.json requires ${JSON.stringify(spec.allowedCategories)}.`,
+              );
+            }
+          }
         }
       }
       for (const [parentName, sums] of subSums.entries()) {

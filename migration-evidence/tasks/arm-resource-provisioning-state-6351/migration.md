@@ -43,9 +43,9 @@ Grouping warnings by `(service, target, check)` produces **414 Swagger-only** an
 | **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | **[13](cases.md#swagger-only-platform-policy-gaps)** | **[4](cases.md#typespec-only-platform-policy-gaps)** |
-| &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks an older selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [13](cases.md#swagger-only-platform-policy-gaps) | [4](cases.md#typespec-only-platform-policy-gaps) |
+| &nbsp;&nbsp;↳ API version difference: TypeSpec checks all API versions together, while Swagger checks an older selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [13](cases.md#swagger-only-platform-policy-gaps) | [4](cases.md#typespec-only-platform-policy-gaps) |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[3](cases.md#swagger-only-spec-authoring)** | 0 |
-| &nbsp;&nbsp;↳ Child resources attached to a parent model instead of registered as their own ARM resources ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [3](cases.md#swagger-only-spec-authoring) | 0 |
+| &nbsp;&nbsp;↳ Spec authoring: non-resource or child sub-routes attached to a parent resource model ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [3](cases.md#swagger-only-spec-authoring) | 0 |
 | **TypeSpec Improvements** | 0 | **[1,091](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ ARM resource properties model omits `provisioningState` completely (extra TypeSpec check beyond Swagger) | 0 | [899](cases.md#typespec-only-missing-provisioningstate-property) |
 | &nbsp;&nbsp;↳ `provisioningState` typed as plain string or non-enum instead of a terminal-state enum/union | 0 | [143](cases.md#typespec-only-non-enum-provisioningstate-property) |

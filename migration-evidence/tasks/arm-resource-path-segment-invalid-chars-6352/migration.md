@@ -41,9 +41,9 @@ Grouping warnings by `(project, path)` produces **75 Swagger-only** and **0 Type
 | &nbsp;&nbsp;↳ Path parameter placeholder (`{VirtualWANName}`) misread as a static resource segment | [1](cases.md#swagger-only-false-positives) | 0 |
 | **TypeSpec false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | **[74](cases.md#swagger-only-rule-issues)** | 0 |
-| &nbsp;&nbsp;↳ Warnings silently dropped when the segment comes from a shared resource-name parameter helper ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396)) | [24](cases.md#typespec-rule-issue-resourcenameparameter-spread-dropped) | 0 |
-| &nbsp;&nbsp;↳ Older resource check skips custom and generic resource models ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [25](cases.md#typespec-rule-issue-custom-and-generic-resource-models-skipped) | 0 |
-| &nbsp;&nbsp;↳ Model-only check misses static segments defined on operations, actions, legacy routes, and singletons ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396)) | [25](cases.md#typespec-rule-issue-operation-level-and-singleton-segments-unchecked) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Warnings silently dropped when the segment comes from a shared resource-name parameter helper ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396)) | [24](cases.md#typespec-rule-issue-resourcenameparameter-spread-dropped) | 0 |
+| &nbsp;&nbsp;↳ Rule / resolver issue: Older resource check skips custom and generic resource models ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) | [25](cases.md#typespec-rule-issue-custom-and-generic-resource-models-skipped) | 0 |
+| &nbsp;&nbsp;↳ Rule issue: Model-only check misses static segments defined on operations, actions, legacy routes, and singletons ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396)) | [25](cases.md#typespec-rule-issue-operation-level-and-singleton-segments-unchecked) | 0 |
 | **TypeSpec platform / policy gap** | 0 | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
 | **TypeSpec Improvements** | 0 | 0 |

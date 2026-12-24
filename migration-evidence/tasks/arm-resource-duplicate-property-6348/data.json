@@ -146,7 +146,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Rule checks only declared top-level properties and misses reserved ARM names (`sku`, `etag`, `zones`, `identity`) placed inside `properties`",
+            "label": "Rule issue: checks only declared top-level properties and misses reserved ARM names placed inside `properties`",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6398",
@@ -159,7 +159,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Custom Azure resources omitted by TypeSpec resource discovery",
+            "label": "Resolver issue: custom Azure resources omitted by TypeSpec resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5919",
@@ -181,7 +181,7 @@
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
-            "label": "Older legacy Swagger versions not present in the TypeSpec spec (`Logic`, `Migrate`)",
+            "label": "API version difference: Older legacy Swagger versions not present in the TypeSpec spec (`Logic`, `Migrate`)",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -194,7 +194,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
+            "label": "API version difference: TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -216,7 +216,7 @@
         "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
-            "label": "Real Azure resources (confirmed in Bicep) not registered as standard ARM resources in TypeSpec",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",
@@ -229,7 +229,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Client-only compatibility alternate resource model imported into the main TypeSpec spec",
+            "label": "Spec authoring: client-only compatibility alternate resource model imported into the main TypeSpec spec",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6300",

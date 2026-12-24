@@ -113,6 +113,26 @@ Define each report's exact grouping key and population in `Notes`. These shared 
 | `0` | A measured count of zero. |
 | `N/A` | Not established from current evidence (for example, shared cases not individually verified or different suppression settings across linters). Explained in `Notes`. |
 
+### Shared issue definitions (consistent across all rules)
+
+Every tracked cross-rule issue has one canonical type, disposition category, and plain-English definition in [`registry/issue-catalog.json`](../../../../../registry/issue-catalog.json) (enforced by `render-report.mjs` and `verify-report.mjs`):
+
+| Issue | Type | Canonical category | Consistent definition |
+| --- | --- | --- | --- |
+| [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919) | Resolver issue | `TypeSpec rule / resolver issue` | Custom Azure resources omitted by TypeSpec resource discovery |
+| [Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388) | Resolver issue | `TypeSpec rule / resolver issue` | Operations with parameterized resource-type segments omitted by TypeSpec resource discovery |
+| [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) | Platform / versioning gap | `TypeSpec platform / policy gap` | API version difference: TypeSpec checks all API versions together, while Swagger checks one selected version |
+| [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861) | Platform / policy gap | `TypeSpec platform / policy gap` | Policy difference: intentional scope or deduplication difference between TypeSpec and Swagger |
+| [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) | Spec authoring issue | `TypeSpec spec authoring` | List GET written as a parent action or custom-routed operation instead of a standard resource list |
+| [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300) | Spec authoring issue | `TypeSpec spec authoring` | Umbrella epic for TypeSpec spec-authoring issues (`#6301`, `#6303`, `#6304`, `#6372`, `#6379`, `#6381`, `#6390`) |
+| [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301) | Spec authoring issue | `TypeSpec spec authoring` | Child resource operation bound to a parent resource model instead of its own child model |
+| [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303) | Spec authoring issue | `TypeSpec spec authoring` | POST action (`createQueryKey`) written as a resource create operation |
+| [Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304) | Spec authoring issue | `TypeSpec spec authoring` | Resource PUT, PATCH, or DELETE defined outside standard resource operations |
+| [Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372) | Spec authoring issue | `TypeSpec spec authoring` | Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration |
+| [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379) | Spec authoring issue | `TypeSpec spec authoring` | Non-resource or child sub-routes attached to a parent resource model |
+| [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381) | Spec authoring issue | `TypeSpec spec authoring` | Real Azure resources (confirmed in Bicep) left unregistered via legacy base models |
+| [Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390) | Spec authoring issue | `TypeSpec spec authoring` | Real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models |
+
 ### Validity is separate from cause
 
 Cause categories (`Swagger false positive`, `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, `TypeSpec spec authoring`, `TypeSpec Improvements`) explain **why** a difference happened, while validity (**valid**, **false positive**, or **unresolved**) records **whether the API actually violates the rule**. Record both independently in `data.json` and `cases.md`:

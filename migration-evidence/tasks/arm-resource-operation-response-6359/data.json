@@ -127,7 +127,7 @@
       "swaggerLink": "#one-sided-cases",
       "typespec": 69,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Swagger-only: [2 custom-resource misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [39 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) (24 parent-action lists under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 1 version gap under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [14 scope/deduplication policy differences](cases.md#swagger-only-valid-findings-and-intentional-differences) under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)), and [12 spec-authoring misses](cases.md#swagger-only-spec-authoring). TypeSpec-only: [21 API version differences](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [48 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303))."
+      "explanation": "Swagger-only: [2 resolver issues](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [15 platform/policy differences](cases.md#swagger-only-platform-and-policy-gaps) (1 API version difference under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [14 scope/deduplication policy differences](cases.md#swagger-only-valid-findings-and-intentional-differences) under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)), and [36 spec-authoring issues](cases.md#swagger-only-spec-authoring) ([24 parent-action list GETs](cases.md#collection-get-authored-as-parent-action-or-provider-operation) under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 12 unregistered/misbound operations). TypeSpec-only: [21 API version differences](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [48 spec-authoring issues](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303))."
     },
     "typespecImprovements": {
       "typespec": 35,
@@ -196,7 +196,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Custom Azure resources omitted by TypeSpec resource discovery",
+            "label": "Resolver issue: custom Azure resources omitted by TypeSpec resource discovery",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5919",
@@ -212,26 +212,13 @@
       },
       {
         "key": "platformGap",
-        "swagger": 39,
+        "swagger": 15,
         "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
         "typespec": 21,
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
-            "label": "List GET written as a parent action or provider operation instead of a standard resource list",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#5886",
-                "url": "https://github.com/Azure/typespec-azure/issues/5886"
-              }
-            ],
-            "swagger": 24,
-            "swaggerAnchor": "collection-get-authored-as-parent-action-or-provider-operation",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
+            "label": "API version difference: TypeSpec checks all API versions together, while Swagger checks one selected version",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",
@@ -244,7 +231,7 @@
             "typespecAnchor": "typespec-only-platform-and-policy-gaps"
           },
           {
-            "label": "Non-resource action or provider PUT intentionally outside resource request-body check",
+            "label": "Policy difference: Non-resource action or provider PUT intentionally outside resource request-body check",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5861",
@@ -257,7 +244,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Duplicate secondary warning skipped when the primary response mismatch is already reported",
+            "label": "Policy difference: Duplicate secondary warning skipped when the primary response mismatch is already reported",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5861",
@@ -270,7 +257,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Issue already caught under response mismatch or valid discriminated subtype allowed",
+            "label": "Policy difference: Issue already caught under response mismatch or valid discriminated subtype allowed",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5861",
@@ -286,13 +273,26 @@
       },
       {
         "key": "specAuthoring",
-        "swagger": 12,
+        "swagger": 36,
         "swaggerAnchor": "swagger-only-spec-authoring",
         "typespec": 48,
         "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
-            "label": "Non-resource or child sub-routes attached to a parent resource model",
+            "label": "Spec authoring: list GET written as a parent action or custom-routed operation instead of a standard resource list",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5886",
+                "url": "https://github.com/Azure/typespec-azure/issues/5886"
+              }
+            ],
+            "swagger": 24,
+            "swaggerAnchor": "collection-get-authored-as-parent-action-or-provider-operation",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Spec authoring: non-resource or child sub-routes attached to a parent resource model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6379",
@@ -305,7 +305,7 @@
             "typespecAnchor": "non-lifecycle-sub-routes-bound-to-parent-resource-models"
           },
           {
-            "label": "Legacy Azure resource models not registered as standard ARM resources",
+            "label": "Spec authoring: real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6381",
@@ -318,7 +318,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Resource PUT authored outside standard resource operations",
+            "label": "Spec authoring: resource PUT, PATCH, or DELETE defined outside standard resource operations",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6304",
@@ -331,7 +331,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Local wrapper resource model overriding request or response with a different model",
+            "label": "Spec authoring: local wrapper resource model overriding request or response with a different model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6300",
@@ -344,7 +344,7 @@
             "typespecAnchor": "local-wrapper-resource-model-overriding-response-or-request-with-commontypes-or-sibling-model"
           },
           {
-            "label": "RecoveryServices `vaults/certificates` bound to parent `Vault` instead of its own child resource",
+            "label": "Spec authoring: child resource operation bound to a parent resource model instead of its own child model",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6301",
@@ -357,7 +357,7 @@
             "typespecAnchor": "recoveryservices-vaultscertificates-bound-to-parent-vault"
           },
           {
-            "label": "Search `createQueryKey` POST written as a resource create operation",
+            "label": "Spec authoring: POST action (`createQueryKey`) written as a resource create operation",
             "issues": [
               {
                 "label": "Azure/typespec-azure#6303",
