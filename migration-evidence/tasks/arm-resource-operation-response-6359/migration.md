@@ -13,7 +13,7 @@
 
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [247](#notes) | [250](#notes) | [78.5%](#notes) | [60](#notes) | [5,034](#notes) |
+| [247](#notes) | [250](#notes) | [101.2%](#notes) | [60](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
@@ -77,7 +77,7 @@ Grouping warnings by `(project, category, normalizedPath)` produces **96 Swagger
 
 - **Count basis:** Distinct `(project, category, normalizedPath)` keys combining duplicate warnings at the same path and check category into one effective violation. Grouped Swagger = 194 shared + 96 Swagger-only = 290; subtracting 43 confirmed Swagger false positives gives **247 Swagger valid grouped findings**. Grouped TypeSpec = 194 shared + 104 TypeSpec-only = 298; subtracting 48 confirmed TypeSpec spec-authoring false positives gives **250 TypeSpec valid grouped findings** (194 shared + 35 TypeSpec improvements + 21 preview/older-version findings outside the selected Swagger snapshot).
 - **TypeSpec impact and files:** **60 impacted projects** out of **497 assessed projects** (emitting unsuppressed warnings from **187 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects. Bypassing **28 target-rule `#suppress` directives** in memory exposed 9 additional raw warnings across 5 operations (8 spec-authoring sub-route bindings and 1 preview-only polling GET).
-- **Percentage:** [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `194 / 247 × 100 = 78.5%` (194 equivalent grouped cases caught by both linters out of 247 valid Swagger grouped findings). The remaining 53 valid Swagger-only cases include 24 list GETs written as actions or provider operations ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)), 14 intentional TypeSpec differences (non-resource action PUTs, duplicate warning suppression, and subtype allowances), 12 spec-authoring gaps, 2 custom-resource discovery misses ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), and 1 version-snapshot difference.
+- **Percentage:** 101.2% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `250 / 247`). Uses 250 valid TypeSpec grouped findings (298 grouped − 48 TypeSpec false positives excluded) divided by 247 valid Swagger grouped findings (290 grouped − 43 Swagger false positives excluded). 194 of 247 valid Swagger grouped findings are shared equivalent cases reported by both linters.
 - **Difference:** Swagger minus TypeSpec on valid grouped findings: `247 - 250 = -3` (TypeSpec reports 3 more valid grouped findings overall, driven by 35 extra TypeSpec improvements and 21 preview/version findings offsetting the 53 Swagger-only valid findings).
 - **Raw difference:** Swagger minus TypeSpec: 530 - 305 = +225 emitted warnings. This is not a difference between valid grouped findings.
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library projects excluded).

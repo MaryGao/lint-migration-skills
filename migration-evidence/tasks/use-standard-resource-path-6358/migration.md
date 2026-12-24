@@ -13,7 +13,7 @@
 
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [113](#notes) | [97](#notes) | [82.3%](#notes) | [30](#notes) | [5,034](#notes) |
+| [113](#notes) | [97](#notes) | [85.8%](#notes) | [30](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
@@ -74,7 +74,7 @@ Grouping warnings by `(project, normalizedPath, category)` produces **496 Swagge
 
 - **Count basis:** Distinct `(project, normalizedPath, category)` keys combining duplicate warnings at the same root path and check category into 1 grouped case. Excluding 476 confirmed Swagger false positives from 589 grouped Swagger cases leaves **113 valid Swagger findings** (93 shared + 9 parameterized-path misses + 5 version-difference cases + 6 per-path namespace-casing repeats). Excluding 5 confirmed TypeSpec false positives (4 placeholder-name bugs plus 1 misbound async status endpoint) from 102 grouped TypeSpec cases leaves **97 valid TypeSpec findings** (93 shared + 4 TypeSpec-only valid findings). Individual operation- and version-level matching across the 93 shared keys is summarized at the grouped-key level.
 - **TypeSpec impact and files:** **30 impacted projects** out of **497 assessed projects** (emitting warnings from **48 distinct TypeSpec source files**, with 0 inline suppressions in source); **5,034 unique assessed TypeSpec input files** across the 497 projects.
-- **Percentage:** 82.3% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`93 / 113` equivalent grouped findings out of valid grouped Swagger findings; the remaining 20 valid Swagger-only cases are 9 parameterized-path misses under [Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388), 5 version-difference cases under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875), and 6 per-path namespace-casing warnings deduplicated to 2 namespace-level warnings in TypeSpec).
+- **Percentage:** 85.8% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `97 / 113`). Uses 97 valid TypeSpec grouped findings (102 grouped − 5 TypeSpec false positives excluded) divided by 113 valid Swagger grouped findings (589 grouped − 476 Swagger false positives excluded). 93 of 113 valid Swagger grouped findings are shared equivalent cases reported by both linters.
 - **Difference:** Swagger minus TypeSpec: `113 - 97 = +16` valid grouped findings.
 - **Raw difference:** Swagger minus TypeSpec: 903 - 180 = +723 emitted warnings. This is not a difference between valid grouped findings (most raw Swagger difference comes from 476 false positives and multi-file repetition).
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; non-ARM, data-plane, and shared library entrypoints excluded).

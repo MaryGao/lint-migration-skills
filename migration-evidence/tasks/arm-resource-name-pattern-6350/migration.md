@@ -13,7 +13,7 @@
 
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [618](#notes) | [91](#notes) | [13.6%](#notes) | [16](#notes) | [5,034](#notes) |
+| [618](#notes) | [91](#notes) | [14.7%](#notes) | [16](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
@@ -73,7 +73,7 @@ Grouping warnings by `(project, parameterName)` produces **563 Swagger-only** an
 
 - **Count basis:** Distinct `(project, parameterName)` keys combining duplicate warnings for the same parameter into 1 grouped case. Excluding 29 confirmed Swagger false positives from 647 grouped Swagger cases leaves **618 valid Swagger findings** (84 shared + 496 TypeSpec rule misses + 20 version differences + 18 spec-authoring misses). Excluding 21 confirmed TypeSpec false positives from 112 grouped TypeSpec cases leaves **91 valid TypeSpec findings** (84 shared + 7 TypeSpec-only valid findings).
 - **TypeSpec impact and files:** **16 impacted projects** out of **497 assessed projects** (emitting warnings from **118 distinct TypeSpec source files** with all **135 inline source suppressions** bypassed in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.
-- **Percentage:** 13.6% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`84 / 618` equivalent grouped findings out of valid grouped Swagger findings; most missed cases come from empty `""` patterns under [Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393) and inline/library parameters under [Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)).
+- **Percentage:** 14.7% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `91 / 618`). Uses 91 valid TypeSpec grouped findings (112 grouped − 21 TypeSpec false positives excluded) divided by 618 valid Swagger grouped findings (647 grouped − 29 Swagger false positives excluded). 84 of 618 valid Swagger grouped findings are shared equivalent cases reported by both linters.
 - **Difference:** Swagger minus TypeSpec: `618 - 91 = +527` valid grouped findings.
 - **Raw difference:** Swagger minus TypeSpec: 8,242 - 128 = +8,114 emitted warnings. This is not a difference between valid grouped findings (most raw Swagger difference comes from per-path repetition and 426 empty-pattern misses).
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (296 unmapped Swagger roots and 120 README-only selection exceptions remain outside the paired set).

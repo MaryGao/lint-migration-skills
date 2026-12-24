@@ -53,19 +53,43 @@
     "groupingKey": "`(service, model)`"
   },
   "coverage": {
-    "swaggerValid": { "value": 47, "link": "#notes" },
-    "typespecValid": { "value": 147, "link": "#notes" },
-    "percentage": { "value": "91.5%", "link": "#notes" },
-    "impactedProjects": { "value": 73, "link": "#notes" },
-    "specFiles": { "value": 5034, "link": "#notes" }
+    "swaggerValid": {
+      "value": 47,
+      "link": "#notes"
+    },
+    "typespecValid": {
+      "value": 147,
+      "link": "#notes"
+    },
+    "percentage": {
+      "value": "312.8%",
+      "link": "#notes"
+    },
+    "impactedProjects": {
+      "value": 73,
+      "link": "#notes"
+    },
+    "specFiles": {
+      "value": 5034,
+      "link": "#notes"
+    }
   },
   "counts": {
     "rawSwagger": 82,
     "rawTypespec": 256,
     "rawBreakdown": {
-      "Nested (R4015)": [64, null],
-      "Top-level RG (R4016)": [4, null],
-      "Top-level Sub (R4017)": [14, null]
+      "Nested (R4015)": [
+        64,
+        null
+      ],
+      "Top-level RG (R4016)": [
+        4,
+        null
+      ],
+      "Top-level Sub (R4017)": [
+        14,
+        null
+      ]
     },
     "sharedKeys": 43,
     "swaggerOnly": 29,
@@ -151,7 +175,10 @@
           {
             "label": "List GET written as a parent action or custom-routed operation instead of a standard resource list",
             "issues": [
-              { "label": "Azure/typespec-azure#5886", "url": "https://github.com/Azure/typespec-azure/issues/5886" }
+              {
+                "label": "Azure/typespec-azure#5886",
+                "url": "https://github.com/Azure/typespec-azure/issues/5886"
+              }
             ],
             "swagger": 0,
             "swaggerAnchor": null,
@@ -161,7 +188,10 @@
           {
             "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
             "issues": [
-              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
             ],
             "swagger": 0,
             "swaggerAnchor": null,
@@ -180,7 +210,10 @@
           {
             "label": "Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
             "issues": [
-              { "label": "Azure/typespec-azure#6372", "url": "https://github.com/Azure/typespec-azure/issues/6372" }
+              {
+                "label": "Azure/typespec-azure#6372",
+                "url": "https://github.com/Azure/typespec-azure/issues/6372"
+              }
             ],
             "swagger": 3,
             "swaggerAnchor": "swagger-only-spec-authoring-unregistered-bicep-resources-6372",
@@ -190,9 +223,18 @@
           {
             "label": "Non-resource or child sub-route attached to a parent resource model",
             "issues": [
-              { "label": "Azure/typespec-azure#6301", "url": "https://github.com/Azure/typespec-azure/issues/6301" },
-              { "label": "Azure/typespec-azure#6303", "url": "https://github.com/Azure/typespec-azure/issues/6303" },
-              { "label": "Azure/typespec-azure#6379", "url": "https://github.com/Azure/typespec-azure/issues/6379" }
+              {
+                "label": "Azure/typespec-azure#6301",
+                "url": "https://github.com/Azure/typespec-azure/issues/6301"
+              },
+              {
+                "label": "Azure/typespec-azure#6303",
+                "url": "https://github.com/Azure/typespec-azure/issues/6303"
+              },
+              {
+                "label": "Azure/typespec-azure#6379",
+                "url": "https://github.com/Azure/typespec-azure/issues/6379"
+              }
             ],
             "swagger": 1,
             "swaggerAnchor": "swagger-only-spec-authoring-cross-model-split-6301",
@@ -285,7 +327,7 @@
     "countBasis": "Distinct `(service, model)` keys combining duplicate warnings for the same model into one effective violation. Grouped Swagger = 43 shared + 29 Swagger-only = 72; subtracting 25 confirmed Swagger false positives gives **47 Swagger valid grouped findings**. Grouped TypeSpec = 43 shared + 147 TypeSpec-only = 190; subtracting 43 confirmed TypeSpec parent-action false positives ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) gives **147 TypeSpec valid grouped findings** (43 shared + 73 TypeSpec improvements + 7 newer-version findings + 24 spec-authoring binding cases, of which 5 also report a real missing resource list path while 19 report only non-resource status, detector, or action sub-routes).",
     "impactAndFiles": "**73 impacted source-owning projects** out of **497 assessed projects** (emitting warnings from **189 distinct TypeSpec source files** across the 190 observed TypeSpec groups, including false positives); **5,034 unique assessed TypeSpec input files** across the 497 projects; **0 target-rule `#suppress` directives** in source.",
     "extraBullets": [],
-    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `43 / 47 × 100 = 91.5%` (43 equivalent grouped cases caught by both linters out of 47 valid Swagger grouped findings). The remaining 4 valid Swagger-only cases are [3 unregistered Bicep resources](cases.md#swagger-only-spec-authoring-unregistered-bicep-resources-6372) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)) and [1 cross-model RecoveryServices certificate case](cases.md#swagger-only-spec-authoring-cross-model-split-6301) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), whose missing list is already reported by TypeSpec under parent `Vault`).",
+    "percentage": "312.8% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `147 / 47`). Uses 147 valid TypeSpec grouped findings (190 grouped − 43 TypeSpec false positives excluded) divided by 47 valid Swagger grouped findings (72 grouped − 25 Swagger false positives excluded). 43 of 47 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
     "difference": "Swagger minus TypeSpec on valid grouped findings: `47 - 147 = -100` (TypeSpec reports 100 more valid grouped findings, driven by 73 broader scope/path checks, 7 newer-version cases, and 24 spec-authoring bindings offsetting the 4 Swagger-only spec-authoring misses).",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).",

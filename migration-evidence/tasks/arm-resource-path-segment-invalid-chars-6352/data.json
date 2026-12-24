@@ -35,17 +35,35 @@
     "groupingKey": "`(project, path)`"
   },
   "coverage": {
-    "swaggerValid": { "value": 74, "link": "#notes" },
-    "typespecValid": { "value": 0, "link": "#notes" },
-    "percentage": { "value": "0%", "link": "#notes" },
-    "impactedProjects": { "value": 0, "link": "#notes" },
-    "specFiles": { "value": 5034, "link": "#notes" }
+    "swaggerValid": {
+      "value": 74,
+      "link": "#notes"
+    },
+    "typespecValid": {
+      "value": 0,
+      "link": "#notes"
+    },
+    "percentage": {
+      "value": "0%",
+      "link": "#notes"
+    },
+    "impactedProjects": {
+      "value": 0,
+      "link": "#notes"
+    },
+    "specFiles": {
+      "value": 5034,
+      "link": "#notes"
+    }
   },
   "counts": {
     "rawSwagger": 244,
     "rawTypespec": 0,
     "rawBreakdown": {
-      "Path segment casing / chars": [244, 0]
+      "Path segment casing / chars": [
+        244,
+        0
+      ]
     },
     "sharedKeys": 0,
     "swaggerOnly": 75,
@@ -109,7 +127,10 @@
           {
             "label": "Warnings silently dropped when the segment comes from a shared resource-name parameter helper",
             "issues": [
-              { "label": "Azure/typespec-azure#6396", "url": "https://github.com/Azure/typespec-azure/issues/6396" }
+              {
+                "label": "Azure/typespec-azure#6396",
+                "url": "https://github.com/Azure/typespec-azure/issues/6396"
+              }
             ],
             "swagger": 24,
             "swaggerAnchor": "typespec-rule-issue-resourcenameparameter-spread-dropped",
@@ -119,8 +140,14 @@
           {
             "label": "Older resource check skips custom and generic resource models",
             "issues": [
-              { "label": "Azure/typespec-azure#6396", "url": "https://github.com/Azure/typespec-azure/issues/6396" },
-              { "label": "Azure/typespec-azure#5919", "url": "https://github.com/Azure/typespec-azure/issues/5919" }
+              {
+                "label": "Azure/typespec-azure#6396",
+                "url": "https://github.com/Azure/typespec-azure/issues/6396"
+              },
+              {
+                "label": "Azure/typespec-azure#5919",
+                "url": "https://github.com/Azure/typespec-azure/issues/5919"
+              }
             ],
             "swagger": 25,
             "swaggerAnchor": "typespec-rule-issue-custom-and-generic-resource-models-skipped",
@@ -130,7 +157,10 @@
           {
             "label": "Model-only check misses static segments defined on operations, actions, legacy routes, and singletons",
             "issues": [
-              { "label": "Azure/typespec-azure#6396", "url": "https://github.com/Azure/typespec-azure/issues/6396" }
+              {
+                "label": "Azure/typespec-azure#6396",
+                "url": "https://github.com/Azure/typespec-azure/issues/6396"
+              }
             ],
             "swagger": 25,
             "swaggerAnchor": "typespec-rule-issue-operation-level-and-singleton-segments-unchecked",
@@ -206,7 +236,7 @@
     "countBasis": "Distinct `(project, path)` keys with a confirmed invalid or non-camelCase resource path segment. All 75 Swagger-only paths exist in TypeSpec with 0 suppressions: 1 is a confirmed Swagger false positive and 74 are confirmed valid violations missed by TypeSpec.",
     "impactAndFiles": "**0 impacted projects** out of **497 assessed projects** (emitting warnings from **0 distinct TypeSpec source files**, even with all 10 inline source suppressions bypassed in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects (`10,451` HTTP paths inventoried).",
     "extraBullets": [],
-    "percentage": "0% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`0 / 74` valid Swagger baseline violations caught by TypeSpec; all 74 live violations were missed because of the rule bugs tracked in [Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396) and [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)).",
+    "percentage": "0% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `0 / 74`). Uses 0 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 74 valid Swagger grouped findings (75 grouped − 1 Swagger false positives excluded). 0 of 74 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
     "difference": "Swagger minus TypeSpec: `74 - 0 = +74` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded).",

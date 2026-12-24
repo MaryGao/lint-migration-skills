@@ -24,7 +24,12 @@ export function formatPercent(numerator, denominator) {
   if (!denominator || denominator <= 0) return null;
   const pct = (numerator / denominator) * 100;
   const rounded = Math.round(pct * 10) / 10;
-  return Number.isInteger(rounded) ? `${rounded}%` : `${rounded.toFixed(1)}%`;
+  if (Number.isInteger(rounded)) {
+    return `${rounded >= 1000 ? rounded.toLocaleString("en-US") : rounded}%`;
+  }
+  const [intPart, decPart] = rounded.toFixed(1).split(".");
+  const intNum = Number(intPart);
+  return `${intNum >= 1000 ? intNum.toLocaleString("en-US") : intPart}.${decPart}%`;
 }
 
 function formatSignedDiff(diff) {
@@ -188,12 +193,13 @@ export function validateReportData(data) {
         `coverage.impactedProjects.value (${data.coverage?.impactedProjects?.value}) must be > 0 when Grouped TypeSpec (${groupedTs}) > 0.`,
       );
     }
-    if (typeof swFp === "number") {
+    if (typeof swFp === "number" && typeof tsFp === "number") {
       const swValid = groupedSw - swFp;
-      const expectedPct = formatPercent(data.counts.sharedKeys, swValid);
+      const tsValid = groupedTs - tsFp;
+      const expectedPct = formatPercent(tsValid, swValid);
       if (swValid > 0 && data.coverage?.percentage?.value !== expectedPct) {
         errors.push(
-          `coverage.percentage.value (${data.coverage?.percentage?.value}) must equal Equivalent/SwaggerValid = ${expectedPct}.`,
+          `coverage.percentage.value (${data.coverage?.percentage?.value}) must equal TypeSpecValid/SwaggerValid (${tsValid}/${swValid}) = ${expectedPct}.`,
         );
       }
       if (swValid === 0 && data.coverage?.percentage?.value !== null) {

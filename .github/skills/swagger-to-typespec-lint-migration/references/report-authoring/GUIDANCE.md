@@ -25,10 +25,10 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 2. **Group every diagnostic by root violation:** Every metric in `Coverage`, `Why diagnostic counts differ` (except `Raw diagnostics`), and `One-sided cases` uses the **grouped concept** — multiple raw diagnostics pointing to the same root place or effective violation (such as multi-file Swagger repeats or multiple paths on the same resource target) count as **1 grouped case**, showing how many effective violations exist in reality.
 3. **Match shared cases (`Equivalent cases`):** Count grouped cases reported by **both** TypeSpec and Swagger as `Equivalent cases`. Keep pinned TypeSpec and Swagger source links in `cases.md`.
 4. **Classify every one-sided case:** Audit Swagger-only and TypeSpec-only grouped cases to separate confirmed false positives (`Swagger False positives`, `TypeSpec False Positives`), observed gaps (`Functional issues`: rule/resolver issues, platform/versioning gaps, spec-authoring issues), and extra valid TypeSpec coverage (`TypeSpec Improvements`).
-5. **Compute Coverage from grouped totals:**
-   - `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives`
-   - `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives`
-   - `Percentage` = `Equivalent cases / Swagger valid grouped findings × 100` (Swagger baseline recall; use `N/A` **only** when `Swagger valid grouped findings = 0`)
+5. **Compute Coverage from grouped totals (strictly excluding false positives):**
+   - `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives` (**never** includes Swagger false positives)
+   - `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives` (**never** includes TypeSpec false positives)
+   - `Percentage` = `TypeSpec valid grouped findings / Swagger valid grouped findings × 100` (`# of TypeSpec valid / # of Swagger valid × 100`; use `N/A` **only** when `Swagger valid grouped findings = 0`)
    - `TypeSpec impacted projects` = distinct TypeSpec projects with at least 1 unsuppressed finding for the rule (never `0` when TypeSpec has findings)
    - `TypeSpec spec files` = unique assessed TypeSpec (`.tsp`) input files across all assessed projects (distinguish impacted diagnostic-source `.tsp` files in `Notes`)
 
@@ -63,11 +63,11 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 
 ## Proposed percentage method
 
-Swagger baseline recall is `Equivalent cases / Swagger valid grouped findings × 100`, where:
-- `Equivalent cases` is the number of grouped cases reported by both TypeSpec and Swagger.
-- `Swagger valid grouped findings` is `Grouped Swagger - Swagger False positives` (all effective real Swagger violations in the assessed population).
+Coverage percentage is `TypeSpec valid grouped findings / Swagger valid grouped findings × 100`, where:
+- `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives` (excludes all TypeSpec false positives).
+- `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives` (excludes all Swagger false positives).
 
-State the exact fraction in `Notes`. Additional valid TypeSpec findings (`TypeSpec Improvements`) do not inflate recall. Report `N/A` **only** when `Swagger valid grouped findings = 0`.
+State the exact fraction in `Notes` (alongside the `Equivalent cases` shared count so readers can see both overall valid coverage ratio and direct overlap). Values above `100%` mean TypeSpec reports more valid grouped findings than Swagger (for example, broader Azure scopes or additional checks). Report `N/A` **only** when `Swagger valid grouped findings = 0`.
 
 ## Validation and publication
 
@@ -99,7 +99,7 @@ Define each report's exact grouping key and population in `Notes`. These shared 
 | Functional issues | Observed gaps caused by rule bugs, platform/versioning limits, or how a spec was authored. Because cause and validity are separate, a functional-issue group can contain either false positives or real missed findings. |
 | TypeSpec Improvements | Valid findings or approved broader checks reported by TypeSpec that go beyond the original Swagger rule (for example, checking additional Azure scopes or exact paths). |
 | Grouped cases difference | Complete valid Swagger grouped findings minus complete valid TypeSpec grouped findings. Positive means Swagger has more valid findings; `N/A` if either total is not established. |
-| Percentage | A named coverage metric (proposed default: Swagger baseline recall) with its fraction and scope explained in `Notes`. Never a simple ratio of raw totals. |
+| Percentage | `TypeSpec valid grouped findings / Swagger valid grouped findings × 100` (strictly excluding false positives on both sides), with the exact fraction explained in `Notes`. |
 | Swagger baseline recall | Share of valid Swagger findings also caught by TypeSpec: `M / (M + S) × 100` (`M` = matched valid findings, `S` = unmatched valid Swagger findings). |
 | Behavior coverage | Plain-English mapping of each requirement in the original Swagger rule(s) to what TypeSpec checks and any known limits. |
 | Many-to-one migration | Multiple original Swagger rules combined into one TypeSpec rule; overlapping findings are deduplicated when counting unique cases. |

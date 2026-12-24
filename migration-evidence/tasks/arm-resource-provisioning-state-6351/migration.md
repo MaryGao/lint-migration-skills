@@ -13,7 +13,7 @@
 
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [77](#notes) | [1,156](#notes) | [79.2%](#notes) | [201](#notes) | [5,034](#notes) |
+| [77](#notes) | [1,156](#notes) | [1,501.3%](#notes) | [201](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
@@ -69,7 +69,7 @@ Grouping warnings by `(service, target, check)` produces **414 Swagger-only** an
 
 - **Count basis:** Distinct `(service, target, check)` keys with a confirmed provisioning-state violation. Swagger valid = 475 grouped - 398 false positives = **77** (61 shared, 13 older-Swagger version differences, 3 unregistered child models). TypeSpec valid = 1,156 grouped - 0 false positives = **1,156** (61 shared, 4 preview/removed version findings, 1,091 extra TypeSpec checks for missing, non-enum, custom-named, or required `provisioningState`).
 - **TypeSpec impact and files:** **201 impacted projects** out of **497 assessed projects** (emitting warnings from **318 distinct TypeSpec source files** after bypassing **1,766 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.
-- **Percentage:** [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `61 / 77 = 79.2%` (Equivalent cases divided by Swagger valid grouped findings). Excluding the 13 version-snapshot differences where the selected older Swagger version differs from TypeSpec, recall on paired models is `61 / 64 = 95.3%`.
+- **Percentage:** 1,501.3% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `1,156 / 77`). Uses 1,156 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 77 valid Swagger grouped findings (475 grouped − 398 Swagger false positives excluded). 61 of 77 valid Swagger grouped findings are shared equivalent cases reported by both linters.
 - **Difference:** Swagger minus TypeSpec on complete valid grouped findings: `77 - 1,156 = -1,079`.
 - **Raw difference:** Swagger minus TypeSpec: 1,791 - 1,206 = +585 emitted warnings. This is not a difference between valid grouped findings.
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).

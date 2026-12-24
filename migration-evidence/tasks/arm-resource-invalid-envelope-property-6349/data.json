@@ -47,19 +47,43 @@
     "groupingKey": "`(project, rule, model, property)` / `(project, rule, path)` (Swagger) and `(project, model, property)` (TypeSpec)"
   },
   "coverage": {
-    "swaggerValid": { "value": 42, "link": "#notes" },
-    "typespecValid": { "value": 1457, "link": "#notes" },
-    "percentage": { "value": "69%", "link": "#notes" },
-    "impactedProjects": { "value": 150, "link": "#notes" },
-    "specFiles": { "value": 5034, "link": "#notes" }
+    "swaggerValid": {
+      "value": 42,
+      "link": "#notes"
+    },
+    "typespecValid": {
+      "value": 1457,
+      "link": "#notes"
+    },
+    "percentage": {
+      "value": "3,469%",
+      "link": "#notes"
+    },
+    "impactedProjects": {
+      "value": 150,
+      "link": "#notes"
+    },
+    "specFiles": {
+      "value": 5034,
+      "link": "#notes"
+    }
   },
   "counts": {
     "rawSwagger": 819,
     "rawTypespec": 1823,
     "rawBreakdown": {
-      "BodyTopLevelProperties / standard envelope": [773, 1529],
-      "SystemDataDefinitionsCommonTypes": [9, 33],
-      "TrackedExtensionResourcesAreNotAllowed / location": [37, 261]
+      "BodyTopLevelProperties / standard envelope": [
+        773,
+        1529
+      ],
+      "SystemDataDefinitionsCommonTypes": [
+        9,
+        33
+      ],
+      "TrackedExtensionResourcesAreNotAllowed / location": [
+        37,
+        261
+      ]
     },
     "sharedKeys": 29,
     "swaggerOnly": 586,
@@ -150,7 +174,10 @@
           {
             "label": "Valid `systemData` findings on older unpaired Swagger API versions already fixed in newer TypeSpec versions",
             "issues": [
-              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
             ],
             "swagger": 8,
             "swaggerAnchor": "swagger-only-platform-policy-gaps",
@@ -169,7 +196,10 @@
           {
             "label": "Extension resource uses a custom local base model with `location` instead of the standard ARM resource type",
             "issues": [
-              { "label": "Azure/typespec-azure#6381", "url": "https://github.com/Azure/typespec-azure/issues/6381" }
+              {
+                "label": "Azure/typespec-azure#6381",
+                "url": "https://github.com/Azure/typespec-azure/issues/6381"
+              }
             ],
             "swagger": 4,
             "swaggerAnchor": "swagger-only-spec-authoring",
@@ -268,7 +298,7 @@
     "countBasis": "Distinct `(project, rule, model, property)` or `(project, rule, path)` keys on the Swagger side and `(project, model, property)` keys on the TypeSpec side (combining 366 inherited base-model duplicates into 32 root declarations). Excluding 573 confirmed Swagger false positives from 615 grouped Swagger cases leaves **42 valid Swagger findings** (29 shared + 1 duplicate extension path on `ConfigurationAssignment` + 8 older unpaired Swagger versions + 4 unregistered custom base models). With 0 TypeSpec false positives, all **1,457 grouped TypeSpec cases** are valid findings (29 shared + 1,428 TypeSpec-only valid findings).",
     "impactAndFiles": "**150 impacted projects** out of **497 assessed projects** (emitting warnings from **772 distinct TypeSpec source files** with all **1,357 inline source suppressions** bypassed in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
-    "percentage": "69% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`29 / 42` equivalent grouped findings out of valid grouped Swagger findings; excluding the 8 older unpaired Swagger versions already fixed in TypeSpec and 1 duplicate extension path on `ConfigurationAssignment`, TypeSpec catches 29 of 33 live models, missing only the 4 `guestconfiguration` paths using an unregistered custom base model under [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)).",
+    "percentage": "3,469% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `1,457 / 42`). Uses 1,457 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 42 valid Swagger grouped findings (615 grouped − 573 Swagger false positives excluded). 29 of 42 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
     "difference": "Swagger minus TypeSpec: `42 - 1,457 = -1,415` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings (TypeSpec enforces standard ARM envelope mixins across all API versions while Swagger allows custom local definitions of standard property names).",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; non-ARM, shared library, and client-only configs excluded).",

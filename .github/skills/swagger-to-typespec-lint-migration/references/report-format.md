@@ -73,9 +73,9 @@ Include one **5-column, 1-data-row** summary table (every cell linked to `#notes
 
 - Run **both** Swagger (README suppressions off) and TypeSpec (target-rule `#suppress` bypassed in memory without editing the specs checkout) so every rule reports real unsuppressed findings, real impacted projects, and real recall — never `0` impacted projects or `N/A` caused by inline suppressions.
 - **Grouped concept everywhere except `Raw diagnostics`:** combine duplicate raw diagnostics pointing to the same root place/violation into **1 grouped case**.
-- `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives`.
-- `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives`.
-- `Percentage` = `Equivalent cases / Swagger valid grouped findings × 100` (Swagger baseline recall; `N/A` only when `Swagger valid grouped findings = 0`).
+- `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives` (strictly excludes Swagger false positives).
+- `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives` (strictly excludes TypeSpec false positives).
+- `Percentage` = `TypeSpec valid grouped findings / Swagger valid grouped findings × 100` (`N/A` only when `Swagger valid grouped findings = 0`).
 - `TypeSpec impacted projects`: distinct projects emitting at least one unsuppressed TypeSpec finding for this rule (must be `> 0` whenever TypeSpec has findings).
 - `TypeSpec spec files`: unique assessed TypeSpec (`.tsp`) input files across all assessed projects (distinguish impacted diagnostic-source `.tsp` files and bypassed `#suppress` counts in `Notes`).
 

@@ -128,9 +128,9 @@ function parseCountCell(cell) {
     if (numPrefix) {
       return { kind: "number", value: parseNumericToken(numPrefix[1]), linked: true, href };
     }
-    const pctMatch = label.match(/^(\d+(?:\.\d+)?)%$/);
+    const pctMatch = label.match(/^([\d,]+(?:\.\d+)?)%$/);
     if (pctMatch) {
-      return { kind: "percent", value: Number(pctMatch[1]), linked: true, href };
+      return { kind: "percent", value: Number(pctMatch[1].replace(/,/g, "")), linked: true, href };
     }
     return { kind: "text", value: null, linked: true, href };
   }
@@ -139,9 +139,9 @@ function parseCountCell(cell) {
   if (numOnly) {
     return { kind: "number", value: parseNumericToken(numOnly[1]), linked: false };
   }
-  const pctOnly = plain.match(/^(\d+(?:\.\d+)?)%$/);
+  const pctOnly = plain.match(/^([\d,]+(?:\.\d+)?)%$/);
   if (pctOnly) {
-    return { kind: "percent", value: Number(pctOnly[1]), linked: false };
+    return { kind: "percent", value: Number(pctOnly[1].replace(/,/g, "")), linked: false };
   }
   return null;
 }
@@ -430,11 +430,13 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           covPct !== null &&
           covSwValid !== null &&
           covSwValid > 0 &&
-          eqSwParsed?.kind === "number"
+          covTsValid !== null
         ) {
-          const expectedPct = Math.round((eqSwParsed.value / covSwValid) * 1000) / 10;
+          const expectedPct = Math.round((covTsValid / covSwValid) * 1000) / 10;
           if (Math.abs(covPct - expectedPct) > 0.11) {
-            errors.push(`Coverage Percentage (${covPct}%) != Equivalent (${eqSwParsed.value}) / Swagger valid (${covSwValid}) = ${expectedPct}%.`);
+            errors.push(
+              `Coverage Percentage (${covPct}%) != TypeSpec valid (${covTsValid}) / Swagger valid (${covSwValid}) = ${expectedPct}%.`,
+            );
           }
         }
       }

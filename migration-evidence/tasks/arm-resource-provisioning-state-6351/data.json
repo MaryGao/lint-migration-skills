@@ -41,20 +41,47 @@
     "groupingKey": "`(service, target, check)`"
   },
   "coverage": {
-    "swaggerValid": { "value": 77, "link": "#notes" },
-    "typespecValid": { "value": 1156, "link": "#notes" },
-    "percentage": { "value": "79.2%", "link": "#notes" },
-    "impactedProjects": { "value": 201, "link": "#notes" },
-    "specFiles": { "value": 5034, "link": "#notes" }
+    "swaggerValid": {
+      "value": 77,
+      "link": "#notes"
+    },
+    "typespecValid": {
+      "value": 1156,
+      "link": "#notes"
+    },
+    "percentage": {
+      "value": "1,501.3%",
+      "link": "#notes"
+    },
+    "impactedProjects": {
+      "value": 201,
+      "link": "#notes"
+    },
+    "specFiles": {
+      "value": 5034,
+      "link": "#notes"
+    }
   },
   "counts": {
     "rawSwagger": 1791,
     "rawTypespec": 1206,
     "rawBreakdown": {
-      "Read-only (ProvisioningStateMustBeReadOnly)": [1721, 48],
-      "Terminal states (ProvisioningStateValidation)": [70, 91],
-      "Missing or non-enum provisioningState (TypeSpec extra)": [0, 1064],
-      "Optionality (TypeSpec extra)": [0, 3]
+      "Read-only (ProvisioningStateMustBeReadOnly)": [
+        1721,
+        48
+      ],
+      "Terminal states (ProvisioningStateValidation)": [
+        70,
+        91
+      ],
+      "Missing or non-enum provisioningState (TypeSpec extra)": [
+        0,
+        1064
+      ],
+      "Optionality (TypeSpec extra)": [
+        0,
+        3
+      ]
     },
     "sharedKeys": 61,
     "swaggerOnly": 414,
@@ -139,7 +166,10 @@
           {
             "label": "TypeSpec checks all API versions together, while Swagger checks an older selected version",
             "issues": [
-              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
             ],
             "swagger": 13,
             "swaggerAnchor": "swagger-only-platform-policy-gaps",
@@ -158,7 +188,10 @@
           {
             "label": "Child resources attached to a parent model instead of registered as their own ARM resources",
             "issues": [
-              { "label": "Azure/typespec-azure#6379", "url": "https://github.com/Azure/typespec-azure/issues/6379" }
+              {
+                "label": "Azure/typespec-azure#6379",
+                "url": "https://github.com/Azure/typespec-azure/issues/6379"
+              }
             ],
             "swagger": 3,
             "swaggerAnchor": "swagger-only-spec-authoring",
@@ -251,7 +284,7 @@
     "countBasis": "Distinct `(service, target, check)` keys with a confirmed provisioning-state violation. Swagger valid = 475 grouped - 398 false positives = **77** (61 shared, 13 older-Swagger version differences, 3 unregistered child models). TypeSpec valid = 1,156 grouped - 0 false positives = **1,156** (61 shared, 4 preview/removed version findings, 1,091 extra TypeSpec checks for missing, non-enum, custom-named, or required `provisioningState`).",
     "impactAndFiles": "**201 impacted projects** out of **497 assessed projects** (emitting warnings from **318 distinct TypeSpec source files** after bypassing **1,766 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
-    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `61 / 77 = 79.2%` (Equivalent cases divided by Swagger valid grouped findings). Excluding the 13 version-snapshot differences where the selected older Swagger version differs from TypeSpec, recall on paired models is `61 / 64 = 95.3%`.",
+    "percentage": "1,501.3% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `1,156 / 77`). Uses 1,156 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 77 valid Swagger grouped findings (475 grouped − 398 Swagger false positives excluded). 61 of 77 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
     "difference": "Swagger minus TypeSpec on complete valid grouped findings: `77 - 1,156 = -1,079`.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).",
