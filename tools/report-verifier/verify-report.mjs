@@ -56,6 +56,18 @@ const FORBIDDEN_JARGON = [
   /\bx-ms-long-running-operation-options\b/,
 ];
 
+const FORBIDDEN_HISTORY_PHRASES = [
+  /\bcounted (?:in|under)\b/i,
+  /\brather than (?:the|a bug in the) rule\b/i,
+  /\ball \d+ prior\b/i,
+  /\ball \d+ previous\b/i,
+  /\bwere eliminated by\b/i,
+  /\bresolved by \[[^\]]+\]\([^)]+\/pull\/\d+\)/i,
+  /\bfixed by \[[^\]]+\]\([^)]+\/pull\/\d+\)/i,
+  /\bwere fixed in\b/i,
+  /\bprevious (?:run|report|classification)/i,
+];
+
 function slugifyHeading(text) {
   return text
     .trim()
@@ -606,10 +618,17 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
     }
   }
 
-  // 9. Check no internal implementation jargon in migration.md
+  // 9. Check no internal implementation jargon and no prior-run / defensive commentary in migration.md
   for (const re of FORBIDDEN_JARGON) {
     if (re.test(migrationMarkdown)) {
       errors.push(`migration.md contains internal implementation jargon matching ${re}; use plain English.`);
+    }
+  }
+  for (const re of FORBIDDEN_HISTORY_PHRASES) {
+    if (re.test(migrationMarkdown)) {
+      errors.push(
+        `migration.md contains prior-run or defensive cross-row wording matching ${re}; keep every report an idempotent snapshot of the current run only.`,
+      );
     }
   }
 

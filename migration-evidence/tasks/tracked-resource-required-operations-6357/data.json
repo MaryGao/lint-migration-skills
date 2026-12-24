@@ -100,7 +100,7 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No rule-introduced TypeSpec false positives remain (all 5 previous location-parameter rule bugs under [Azure/typespec-azure#6380](https://github.com/Azure/typespec-azure/issues/6380) were fixed in [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386)). The [32 spec-authoring cases](cases.md#typespec-only-spec-authoring) are caused by spec definitions rather than the rule and are counted under `Functional issues` below."
+      "explanation": "No TypeSpec false positives."
     },
     "functionalIssues": {
       "swagger": 23,
@@ -290,7 +290,7 @@
       }
     ],
     "overlapNote": null,
-    "comparisonLimitNote": "22 one-sided cases involve unpaired API versions or legacy Swagger surfaces (15 legacy `Logic` Swagger resources, 2 preview-PUT differences, and 5 TypeSpec-only preview/removed cases). All 5 location-parameter false positives ([Azure/typespec-azure#6380](https://github.com/Azure/typespec-azure/issues/6380)) were eliminated by bugfix [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386)."
+    "comparisonLimitNote": "22 one-sided cases involve unpaired API versions or legacy Swagger surfaces (15 older legacy `Logic` API version resources, 2 preview-PUT differences, and 5 TypeSpec-only preview/removed cases)."
   },
   "functionCoverage": [
     {
@@ -320,7 +320,7 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, model, verb)` keys combining duplicate warnings for the same model and HTTP verb into one effective violation. Grouped Swagger = 166 shared + 49 Swagger-only = 215; subtracting 26 confirmed Swagger false positives gives **189 Swagger valid grouped findings**. Grouped TypeSpec = 166 shared + 54 TypeSpec-only = 220; with **0 rule-introduced TypeSpec false positives** after [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386), all **220 TypeSpec grouped cases** count as valid grouped findings (the 32 spec-authoring cases are caused by spec definitions and tracked under `Functional issues`).",
+    "countBasis": "Distinct `(project, model, verb)` keys combining duplicate warnings for the same model and HTTP verb into one effective violation. Grouped Swagger = 166 shared + 49 Swagger-only = 215; subtracting 26 confirmed Swagger false positives gives **189 Swagger valid grouped findings**. Grouped TypeSpec = 166 shared + 54 TypeSpec-only = 220 (0 TypeSpec false positives) = **220 TypeSpec valid grouped findings**.",
     "impactAndFiles": "**48 impacted projects** out of **497 assessed projects** (emitting warnings from **161 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects; **0 target-rule `#suppress` directives** in source.",
     "extraBullets": [],
     "percentage": "116.4% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `220 / 189`). Uses 220 valid TypeSpec grouped findings (0 rule-introduced TypeSpec false positives) divided by 189 valid Swagger grouped findings (215 grouped − 26 Swagger false positives excluded). 166 of 189 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
@@ -336,7 +336,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Includes bugfix [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386) on base `d0ec0f05`; enabled in public specs via [Azure/azure-rest-api-specs#49042](https://github.com/Azure/azure-rest-api-specs/pull/49042). TypeSpec checked all API versions together with 0 target-rule `#suppress` directives in source; Swagger checked the latest selected API version with README suppressions off."
+      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49042](https://github.com/Azure/azure-rest-api-specs/pull/49042). TypeSpec checked all API versions together with 0 target-rule `#suppress` directives in source; Swagger checked the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

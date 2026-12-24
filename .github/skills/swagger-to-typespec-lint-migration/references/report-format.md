@@ -28,6 +28,7 @@ Follow the canonical [report template](report-authoring/migration.md) and [autho
 ## Audience, wording, and linking rules
 
 - **Simple, direct, plain English:** Write `migration.md` for readers who do not know TypeSpec or Swagger linter internals. Avoid internal compiler/resolver/plugin API names, template/decorator names, and raw build details (put technical specifics in linked GitHub issues, `cases.md`, or `data.json` metadata).
+- **Idempotent (stateless) snapshot:** Describe **only the current run**. Never mention previous runs, prior bugfixes/resolved issues, or defensive cross-row notes ("counted under X below", "rather than the rule"). For `0` rows, write a short direct statement (for example, `No TypeSpec false positives.`).
 - **Link every rule and number:**
   - Link every Swagger rule and TypeSpec rule to its **human-readable rule documentation** (pinned to a commit when available).
   - Link every value in `Coverage` (`N/A` or numeric) to `#notes` or the `cases.md` section that explains it.

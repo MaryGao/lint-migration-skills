@@ -131,13 +131,13 @@
     "typespecFalsePositives": {
       "typespec": 4,
       "link": "cases.md#typespec-only-rule-issues",
-      "explanation": "[4 rule-introduced TypeSpec false positives](cases.md#typespec-only-rule-issues) where the rule flags an un-substituted `Microsoft.ThisWillBeReplaced` placeholder ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)). The 1 spec-authoring binding case ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) is caused by the spec and counted under `Functional issues` below."
+      "explanation": "[4 TypeSpec rule false positives](cases.md#typespec-only-rule-issues) flagging an un-substituted `Microsoft.ThisWillBeReplaced` placeholder ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389))."
     },
     "functionalIssues": {
       "swagger": 20,
       "swaggerLink": "#one-sided-cases",
       "typespec": 1,
-      "explanation": "Swagger-only: [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [11 platform/policy differences](cases.md#swagger-only-platform-policy-gaps) (5 API version differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [6 per-path namespace-casing repeats](cases.md#swagger-only-valid-findings) reported once at the service namespace under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)). TypeSpec-only: [1 spec-authoring binding case](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)); the 4 rule-introduced placeholder false positives ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) are counted in `TypeSpec False Positives` above.",
+      "explanation": "Swagger-only: [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [11 platform/policy differences](cases.md#swagger-only-platform-policy-gaps) (5 API version differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [6 per-path namespace-casing repeats](cases.md#swagger-only-valid-findings) reported once at the service namespace under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)). TypeSpec-only: [1 spec-authoring binding case](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)).",
       "typespecLink": "cases.md#typespec-only-spec-authoring"
     },
     "typespecImprovements": {

@@ -97,7 +97,7 @@
       "swagger": 534,
       "swaggerLink": "#one-sided-cases",
       "typespec": 0,
-      "explanation": "Swagger-only: [496 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393), [Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)), [20 version-snapshot differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [18 spec-authoring misses](cases.md#swagger-only-spec-authoring). TypeSpec-only: 0 non-FP gaps (all 21 TypeSpec rule false positives are counted in `TypeSpec False Positives` above)."
+      "explanation": "Swagger-only: [496 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393), [Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)), [20 API version differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [18 spec-authoring misses](cases.md#swagger-only-spec-authoring)."
     },
     "typespecImprovements": {
       "typespec": 7,

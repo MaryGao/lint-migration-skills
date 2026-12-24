@@ -13,6 +13,8 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 
 **Audience and tone:** Write `migration.md` for readers who do **not** have TypeSpec or Swagger implementation context (product managers, service owners, engineering leads). Use **simple, direct, plain-English wording**. Do **not** include internal compiler, resolver, plugin, or template implementation details (such as internal helper function names, decorator/template class names, or validator plugin hooks) in `migration.md`; keep technical specifics in linked GitHub issues, `cases.md`, or `data.json` metadata.
 
+**Idempotent (stateless) reports:** Every `migration.md` must describe **only the current run** as a clean standalone snapshot. Do **not** mention previous runs, earlier classifications, or prior bugs that have already been fixed/eliminated (for example, do not write "previously ...", "prior ... resolved by ...", "eliminated by bugfix ...", or "counted under Functional issues below"). When a row count is `0`, write a short direct statement such as `No TypeSpec false positives.` — readers do not need to care about previous runs.
+
 **Link every rule and number:** Whenever `migration.md` mentions a rule, issue, PR, or non-zero/non-applicable metric, link it directly to the relevant documentation, case list, issue, or note that explains it:
 - Link every Swagger rule and TypeSpec rule to its human-readable rule documentation (pinned to a commit when available).
 - Link every `Coverage` value to the `#notes` bullet or `cases.md` section that explains how it was counted (or why it is `N/A`).

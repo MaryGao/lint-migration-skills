@@ -90,7 +90,7 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No rule-introduced TypeSpec false positives were observed. The [2 shared-helper legacy-lookup cases](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) and [3 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) are introduced by a shared helper or spec authoring rather than the rule and are counted under `Functional issues` below."
+      "explanation": "No TypeSpec false positives."
     },
     "functionalIssues": {
       "swagger": 44,

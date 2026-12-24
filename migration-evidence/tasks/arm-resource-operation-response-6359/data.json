@@ -120,7 +120,7 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No rule-introduced TypeSpec false positives were observed. The [48 spec-authoring cases](cases.md#typespec-only-spec-authoring) are caused by spec definitions rather than the rule and are counted under `Functional issues` below."
+      "explanation": "No TypeSpec false positives."
     },
     "functionalIssues": {
       "swagger": 53,
@@ -439,7 +439,7 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, category, normalizedPath)` keys combining duplicate warnings at the same path and check category into one effective violation. Grouped Swagger = 194 shared + 96 Swagger-only = 290; subtracting 43 confirmed Swagger false positives gives **247 Swagger valid grouped findings**. Grouped TypeSpec = 194 shared + 104 TypeSpec-only = 298; with **0 rule-introduced TypeSpec false positives**, all **298 TypeSpec grouped cases** count as valid grouped findings (the 48 spec-authoring cases are caused by spec definitions rather than rule bugs and are tracked under `Functional issues`).",
+    "countBasis": "Distinct `(project, category, normalizedPath)` keys combining duplicate warnings at the same path and check category into one effective violation. Grouped Swagger = 194 shared + 96 Swagger-only = 290; subtracting 43 confirmed Swagger false positives gives **247 Swagger valid grouped findings**. Grouped TypeSpec = 194 shared + 104 TypeSpec-only = 298 (0 TypeSpec false positives) = **298 TypeSpec valid grouped findings**.",
     "impactAndFiles": "**60 impacted projects** out of **497 assessed projects** (emitting unsuppressed warnings from **187 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects. Bypassing **28 target-rule `#suppress` directives** in memory exposed 9 additional raw warnings across 5 operations (8 spec-authoring sub-route bindings and 1 preview-only polling GET).",
     "extraBullets": [],
     "percentage": "120.6% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `298 / 247`). Uses 298 valid TypeSpec grouped findings (0 rule-introduced TypeSpec false positives) divided by 247 valid Swagger grouped findings (290 grouped − 43 Swagger false positives excluded). 194 of 247 valid Swagger grouped findings are shared equivalent cases reported by both linters.",

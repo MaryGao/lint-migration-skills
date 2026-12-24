@@ -6,7 +6,7 @@
 
 - **Swagger rules:** [`TrackedResourceBeyondsThirdLevel`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-resource-beyond-thrid-level.md).
 - **TypeSpec rule:** [`beyond-nesting-levels`](https://github.com/MaryGao/typespec-azure-paging/blob/3f844ca9f/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.md).
-- **Implementation PR:** [Azure/typespec-azure#6507 (bugfix for #6391; initial rule in 8b8d7c05)](https://github.com/Azure/typespec-azure/pull/6507)
+- **Implementation PR:** [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)
 - **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage
@@ -21,10 +21,10 @@ Supporting observations below use grouped cases (keyed by `(project, model)`) fo
 
 | Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
-| Equivalent cases | [10](cases.md#shared-cases) | [10](cases.md#shared-cases) | [10 deep tracked resources](cases.md#shared-cases) reported by both unsuppressed TypeSpec and Swagger (including all 4 cases fixed by [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)). |
+| Equivalent cases | [10](cases.md#shared-cases) | [10](cases.md#shared-cases) | [10 deep tracked resources](cases.md#shared-cases) reported by both TypeSpec and Swagger. |
 | Swagger False positives | [12](cases.md#swagger-only-false-positives) | - | [12 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 10 proxy resources misclassified as tracked because they have `location` without `tags`, plus 2 shallow resources flagged on deep read-only sub-routes. |
-| TypeSpec False Positives | - | 0 | All 12 unsuppressed TypeSpec warnings flag genuine 4- to 6-level tracked resources. |
-| Functional issues | [2](#one-sided-cases) | 0 | [2 API version differences](cases.md#unpaired-legacy-logic-swagger-resources) (older legacy `Logic` `2019-05-01` Swagger version absent from TypeSpec, [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). All 4 prior TypeSpec rule misses ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) are resolved by [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507). |
+| TypeSpec False Positives | - | 0 | No TypeSpec false positives. |
+| Functional issues | [2](#one-sided-cases) | 0 | [2 API version differences](cases.md#unpaired-legacy-logic-swagger-resources) (older legacy `Logic` `2019-05-01` Swagger version absent from TypeSpec, [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). |
 | TypeSpec Improvements | - | [2](cases.md#typespec-only-valid-findings) | [2 valid 5-level tracked resources](cases.md#typespec-only-valid-findings) caught by TypeSpec and missed by Swagger (`RecoveryPointResource` and `RequestHistory`). |
 | Grouped cases (all observations) | [24](cases.md) | [12](cases.md) | Unique `(project, model)` keys: Swagger 10 shared + 14 Swagger-only = 24; TypeSpec 10 shared + 2 TypeSpec-only = 12. |
 | Raw diagnostics | [38](#notes) | [12](#notes) | Swagger reports once per Swagger file (38 raw across 24 unique models, including 14 cross-file repeats of `PublicIPAddress` in Network). Unsuppressed TypeSpec reports once per model (12 raw across 12 unique models, bypassing 8 inline source suppressions). |
@@ -57,7 +57,7 @@ Grouping warnings by `(project, model)` produces **14 Swagger-only** and **2 Typ
 | Swagger behavior | TypeSpec outcome and limit |
 | --- | --- |
 | Identify tracked Azure resources ([TrackedResourceBeyondsThirdLevel](#scope)) | **Different** — Checks tracked resources (requiring both `location` and `tags`), avoiding 10 Swagger false positives on proxy resources that only have `location`. |
-| Flag tracked resources nested more than 3 levels deep ([TrackedResourceBeyondsThirdLevel](#scope)) | **Complete** — Catches all 10 shared deep tracked resources (including all 4 custom- and legacy-route cases fixed by [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)) plus 2 additional 5-level tracked resources missed by Swagger, while avoiding 2 shallow-resource false positives. |
+| Flag tracked resources nested more than 3 levels deep ([TrackedResourceBeyondsThirdLevel](#scope)) | **Complete** — Catches all 10 shared deep tracked resources (including custom and legacy routes) plus 2 additional 5-level tracked resources missed by Swagger, while avoiding 2 shallow-resource false positives. |
 | Check provider namespaces beyond `Microsoft.*` ([TrackedResourceBeyondsThirdLevel](#scope)) | **Different** — TypeSpec checks any ARM provider namespace via resolved resource paths rather than relying on a `Microsoft.*` URL pattern. |
 
 ## Notes
@@ -68,5 +68,5 @@ Grouping warnings by `(project, model)` produces **14 Swagger-only** and **2 Typ
 - **Difference:** Swagger minus TypeSpec on complete valid grouped findings: `12 - 12 = 0`.
 - **Raw difference:** Swagger minus TypeSpec: 38 - 12 = +26 emitted warnings. This is not a difference between valid grouped findings.
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).
-- **Revisions and run policy:** Candidate [3f844ca9f](https://github.com/MaryGao/typespec-azure-paging/commit/3f844ca9f); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6353](https://github.com/Azure/typespec-azure/issues/6353). Pre-existing rule enabled by default in the public ARM TypeSpec ruleset, updated in Azure/typespec-azure#6507 to check resolved ARM resource paths. TypeSpec checked all 497 eligible ARM projects with target-rule inline source suppressions bypassed in memory (8 suppressions bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
+- **Revisions and run policy:** Candidate [3f844ca9f](https://github.com/MaryGao/typespec-azure-paging/commit/3f844ca9f); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6353](https://github.com/Azure/typespec-azure/issues/6353). Enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all 497 eligible ARM projects with target-rule inline source suppressions bypassed in memory (8 suppressions bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
 - **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.
