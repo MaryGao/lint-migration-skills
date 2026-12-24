@@ -18,12 +18,12 @@
     ],
     "typespecRule": {
       "name": "beyond-nesting-levels",
-      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.md",
-      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.ts"
+      "docUrl": "https://github.com/MaryGao/typespec-azure-paging/blob/3f844ca9f/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.md",
+      "sourceUrl": "https://github.com/MaryGao/typespec-azure-paging/blob/3f844ca9f/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.ts"
     },
     "implementationPr": {
-      "label": "Azure/typespec-azure@8b8d7c05 (initial pre-split import)",
-      "url": "https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652"
+      "label": "Azure/typespec-azure#6507 (bugfix for #6391; initial rule in 8b8d7c05)",
+      "url": "https://github.com/Azure/typespec-azure/pull/6507"
     },
     "enablementPr": {
       "label": "Azure/azure-rest-api-specs#29193",
@@ -33,9 +33,9 @@
   "population": {
     "scopeType": "full-public-arm",
     "assessedProjects": 497,
-    "impactedProjects": 4,
+    "impactedProjects": 6,
     "assessedSpecFiles": 5034,
-    "diagnosticSourceFiles": 8,
+    "diagnosticSourceFiles": 12,
     "assessedSwaggerDocs": 735,
     "suppressionsInSource": 8,
     "groupingKey": "`(project, model)`"
@@ -46,42 +46,42 @@
       "link": "#notes"
     },
     "typespecValid": {
-      "value": 8,
+      "value": 12,
       "link": "#notes"
     },
     "percentage": {
-      "value": "66.7%",
+      "value": "100%",
       "link": "#notes"
     },
     "impactedProjects": {
-      "value": 4,
+      "value": 6,
       "link": "#notes"
     },
     "specFiles": {
-      "value": 8,
+      "value": 12,
       "link": "#notes"
     }
   },
   "counts": {
     "rawSwagger": 38,
-    "rawTypespec": 8,
+    "rawTypespec": 12,
     "rawBreakdown": {
       "Nesting diagnostics": [
         38,
-        8
+        12
       ]
     },
-    "sharedKeys": 6,
-    "swaggerOnly": 18,
+    "sharedKeys": 10,
+    "swaggerOnly": 14,
     "typespecOnly": 2
   },
   "comparison": {
     "equivalent": {
-      "swagger": 6,
-      "typespec": 6,
+      "swagger": 10,
+      "typespec": 10,
       "swaggerLink": "cases.md#shared-cases",
       "typespecLink": "cases.md#shared-cases",
-      "explanation": "[6 deep tracked resources](cases.md#shared-cases) reported by both unsuppressed TypeSpec and Swagger."
+      "explanation": "[10 deep tracked resources](cases.md#shared-cases) reported by both unsuppressed TypeSpec and Swagger (including all 4 cases fixed by [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507))."
     },
     "swaggerFalsePositives": {
       "swagger": 12,
@@ -90,21 +90,21 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "All 8 unsuppressed TypeSpec warnings flag genuine 4- or 5-level tracked resources."
+      "explanation": "All 12 unsuppressed TypeSpec warnings flag genuine 4- to 6-level tracked resources."
     },
     "functionalIssues": {
-      "swagger": 6,
+      "swagger": 2,
       "swaggerLink": "#one-sided-cases",
       "typespec": 0,
-      "explanation": "[4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) on deep custom/legacy routes plus [2 API version differences](cases.md#unpaired-legacy-logic-swagger-resources) (older legacy `Logic` `2019-05-01` Swagger version absent from TypeSpec, [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
+      "explanation": "[2 API version differences](cases.md#unpaired-legacy-logic-swagger-resources) (older legacy `Logic` `2019-05-01` Swagger version absent from TypeSpec, [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). All 4 prior TypeSpec rule misses ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) are resolved by [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)."
     },
     "typespecImprovements": {
       "typespec": 2,
       "link": "cases.md#typespec-only-valid-findings",
       "explanation": "[2 valid 5-level tracked resources](cases.md#typespec-only-valid-findings) caught by TypeSpec and missed by Swagger (`RecoveryPointResource` and `RequestHistory`)."
     },
-    "groupedExplanation": "Unique `(project, model)` keys: Swagger 6 shared + 18 Swagger-only = 24; TypeSpec 6 shared + 2 TypeSpec-only = 8.",
-    "rawExplanation": "Swagger reports once per Swagger file (38 raw across 24 unique models, including 14 cross-file repeats of `PublicIPAddress` in Network). Unsuppressed TypeSpec reports once per model (8 raw across 8 unique models, bypassing 8 inline source suppressions)."
+    "groupedExplanation": "Unique `(project, model)` keys: Swagger 10 shared + 14 Swagger-only = 24; TypeSpec 10 shared + 2 TypeSpec-only = 12.",
+    "rawExplanation": "Swagger reports once per Swagger file (38 raw across 24 unique models, including 14 cross-file repeats of `PublicIPAddress` in Network). Unsuppressed TypeSpec reports once per model (12 raw across 12 unique models, bypassing 8 inline source suppressions)."
   },
   "oneSided": {
     "categories": [
@@ -143,25 +143,11 @@
       },
       {
         "key": "ruleIssue",
-        "swagger": 4,
-        "swaggerAnchor": "swagger-only-rule-issues",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 0,
         "typespecAnchor": null,
-        "subrows": [
-          {
-            "label": "Rule checks only declared parent-resource links, missing deep custom or legacy routes",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6391",
-                "url": "https://github.com/Azure/typespec-azure/issues/6391"
-              }
-            ],
-            "swagger": 4,
-            "swaggerAnchor": "swagger-only-rule-issues",
-            "typespec": 0,
-            "typespecAnchor": null
-          }
-        ]
+        "subrows": []
       },
       {
         "key": "platformGap",
@@ -230,33 +216,33 @@
     },
     {
       "behavior": "Flag tracked resources nested more than 3 levels deep ([TrackedResourceBeyondsThirdLevel](#scope))",
-      "status": "Partial",
-      "outcome": "Catches all 6 shared deep tracked resources plus 2 additional 5-level tracked resources missed by Swagger while avoiding 2 shallow-resource false positives, but misses 4 tracked resources whose 4th+ level is defined via manual or legacy routes ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391))."
+      "status": "Complete",
+      "outcome": "Catches all 10 shared deep tracked resources (including all 4 custom- and legacy-route cases fixed by [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)) plus 2 additional 5-level tracked resources missed by Swagger, while avoiding 2 shallow-resource false positives."
     },
     {
       "behavior": "Check provider namespaces beyond `Microsoft.*` ([TrackedResourceBeyondsThirdLevel](#scope))",
       "status": "Different",
-      "outcome": "TypeSpec checks any ARM provider namespace via parent chains rather than relying on a `Microsoft.*` URL pattern."
+      "outcome": "TypeSpec checks any ARM provider namespace via resolved resource paths rather than relying on a `Microsoft.*` URL pattern."
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, model)` keys with a confirmed tracked resource nested beyond 3 levels. Swagger valid = 24 grouped - 12 false positives = **12** (6 shared, 4 missed by TypeSpec, 2 legacy Swagger-only `Logic` resources). TypeSpec valid = 8 grouped - 0 false positives = **8** (6 shared, 2 valid 5-level tracked resources missed by Swagger).",
-    "impactAndFiles": "**4 impacted projects** out of **497 assessed projects** (emitting warnings from **8 distinct TypeSpec source files** after bypassing **8 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "countBasis": "Distinct `(project, model)` keys with a confirmed tracked resource nested beyond 3 levels. Swagger valid = 24 grouped - 12 false positives = **12** (10 shared, 2 legacy Swagger-only `Logic` resources). TypeSpec valid = 12 grouped - 0 false positives = **12** (10 shared, 2 valid 5-level tracked resources missed by Swagger).",
+    "impactAndFiles": "**6 impacted projects** out of **497 assessed projects** (emitting warnings from **12 distinct TypeSpec source files** after bypassing **8 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
-    "percentage": "66.7% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `8 / 12`). Uses 8 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 12 valid Swagger grouped findings (24 grouped − 12 Swagger false positives excluded). 6 of 12 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
-    "difference": "Swagger minus TypeSpec on complete valid grouped findings: `12 - 8 = +4`.",
+    "percentage": "100% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `12 / 12`). Uses 12 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 12 valid Swagger grouped findings (24 grouped − 12 Swagger false positives excluded). 10 of 12 valid Swagger grouped findings are shared equivalent cases reported by both linters (`10 / 10 = 100%` on paired models).",
+    "difference": "Swagger minus TypeSpec on complete valid grouped findings: `12 - 12 = 0`.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
     "revisions": {
       "candidate": {
-        "label": "d0ec0f05",
-        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+        "label": "3f844ca9f",
+        "url": "https://github.com/MaryGao/typespec-azure-paging/commit/3f844ca9f"
       },
       "specs": {
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with target-rule inline source suppressions bypassed in memory (8 suppressions bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset, updated in Azure/typespec-azure#6507 to check resolved ARM resource paths. TypeSpec checked all 497 eligible ARM projects with target-rule inline source suppressions bypassed in memory (8 suppressions bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }
