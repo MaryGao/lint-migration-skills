@@ -52,11 +52,11 @@
       "link": "#notes"
     },
     "typespecValid": {
-      "value": 188,
+      "value": 220,
       "link": "#notes"
     },
     "percentage": {
-      "value": "99.5%",
+      "value": "116.4%",
       "link": "#notes"
     },
     "impactedProjects": {
@@ -99,16 +99,15 @@
       "explanation": "[26 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 7 checked on an unrelated first path, 6 overlooking an existing PUT or flagging a PATCH payload, and 13 non-resource response models."
     },
     "typespecFalsePositives": {
-      "typespec": 32,
-      "link": "cases.md#typespec-only-spec-authoring",
-      "explanation": "[32 confirmed TypeSpec false positives](cases.md#typespec-only-spec-authoring) caused by spec-authoring bindings where the API already complies: 4 unassociated PUT/PATCH operations where the verb exists ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) plus 28 non-lifecycle GET sub-routes bound to tracked resources that already define PUT and PATCH on their real instance paths ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)). All 5 previous location-parameter false positives ([Azure/typespec-azure#6380](https://github.com/Azure/typespec-azure/issues/6380)) were fixed in [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386)."
+      "typespec": 0,
+      "explanation": "No rule-introduced TypeSpec false positives remain (all 5 previous location-parameter rule bugs under [Azure/typespec-azure#6380](https://github.com/Azure/typespec-azure/issues/6380) were fixed in [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386)). The [32 spec-authoring cases](cases.md#typespec-only-spec-authoring) are caused by spec definitions rather than the rule and are counted under `Functional issues` below."
     },
     "functionalIssues": {
       "swagger": 23,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 5,
+      "typespec": 37,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Swagger-only: [17 API version differences](cases.md#swagger-only-platform-policy-gaps) (2 preview/version differences + [15 older legacy `Logic` API version resources](cases.md#swagger-only-valid-findings), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [6 unregistered legacy resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [5 version-difference cases](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); the 32 TypeSpec false-positive binding cases are counted in `TypeSpec False Positives` above."
+      "explanation": "Swagger-only: [17 API version differences](cases.md#swagger-only-platform-policy-gaps) (2 preview/version differences + [15 older legacy `Logic` API version resources](cases.md#swagger-only-valid-findings), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [6 unregistered legacy resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [5 API version differences](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [32 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301))."
     },
     "typespecImprovements": {
       "typespec": 17,
@@ -157,40 +156,9 @@
         "key": "typespecFalsePositive",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 32,
-        "typespecAnchor": "unassociated-put-and-patch",
-        "subrows": [
-          {
-            "label": "PUT or PATCH defined outside standard resource operations",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6304",
-                "url": "https://github.com/Azure/typespec-azure/issues/6304"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 4,
-            "typespecAnchor": "unassociated-put-and-patch"
-          },
-          {
-            "label": "Non-resource GET sub-routes attached to a parent resource model",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6379",
-                "url": "https://github.com/Azure/typespec-azure/issues/6379"
-              },
-              {
-                "label": "Azure/typespec-azure#6301",
-                "url": "https://github.com/Azure/typespec-azure/issues/6301"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 28,
-            "typespecAnchor": "non-lifecycle-get-paths"
-          }
-        ]
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "ruleIssue",
@@ -239,8 +207,8 @@
         "key": "specAuthoring",
         "swagger": 6,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 32,
+        "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
             "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy base models or custom actions",
@@ -254,6 +222,36 @@
             "swaggerAnchor": "swagger-only-spec-authoring",
             "typespec": 0,
             "typespecAnchor": null
+          },
+          {
+            "label": "PUT or PATCH defined outside standard resource operations",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6304",
+                "url": "https://github.com/Azure/typespec-azure/issues/6304"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 4,
+            "typespecAnchor": "unassociated-put-and-patch"
+          },
+          {
+            "label": "Non-resource GET sub-routes attached to a parent resource model",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6379",
+                "url": "https://github.com/Azure/typespec-azure/issues/6379"
+              },
+              {
+                "label": "Azure/typespec-azure#6301",
+                "url": "https://github.com/Azure/typespec-azure/issues/6301"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 28,
+            "typespecAnchor": "non-lifecycle-get-paths"
           }
         ]
       },
@@ -322,11 +320,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, model, verb)` keys combining duplicate warnings for the same model and HTTP verb into one effective violation. Grouped Swagger = 166 shared + 49 Swagger-only = 215; subtracting 26 confirmed Swagger false positives gives **189 Swagger valid grouped findings**. Grouped TypeSpec = 166 shared + 54 TypeSpec-only = 220; subtracting 32 confirmed TypeSpec spec-authoring false positives gives **188 TypeSpec valid grouped findings** (166 shared + 17 TypeSpec improvements + 5 preview-only findings absent from the selected stable Swagger snapshots).",
+    "countBasis": "Distinct `(project, model, verb)` keys combining duplicate warnings for the same model and HTTP verb into one effective violation. Grouped Swagger = 166 shared + 49 Swagger-only = 215; subtracting 26 confirmed Swagger false positives gives **189 Swagger valid grouped findings**. Grouped TypeSpec = 166 shared + 54 TypeSpec-only = 220; with **0 rule-introduced TypeSpec false positives** after [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386), all **220 TypeSpec grouped cases** count as valid grouped findings (the 32 spec-authoring cases are caused by spec definitions and tracked under `Functional issues`).",
     "impactAndFiles": "**48 impacted projects** out of **497 assessed projects** (emitting warnings from **161 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects; **0 target-rule `#suppress` directives** in source.",
     "extraBullets": [],
-    "percentage": "99.5% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `188 / 189`). Uses 188 valid TypeSpec grouped findings (220 grouped − 32 TypeSpec false positives excluded) divided by 189 valid Swagger grouped findings (215 grouped − 26 Swagger false positives excluded). 166 of 189 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
-    "difference": "Swagger minus TypeSpec on valid grouped findings: `189 - 188 = +1` (Swagger has 1 more valid grouped finding overall: 23 valid Swagger-only cases including 15 legacy `Logic` resources vs. 17 TypeSpec improvements and 5 preview-only cases).",
+    "percentage": "116.4% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `220 / 189`). Uses 220 valid TypeSpec grouped findings (0 rule-introduced TypeSpec false positives) divided by 189 valid Swagger grouped findings (215 grouped − 26 Swagger false positives excluded). 166 of 189 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
+    "difference": "Swagger minus TypeSpec: `189 - 220 = -31` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
     "revisions": {

@@ -362,6 +362,15 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
         if (isSub && /issues\/5875\b/.test(label) && !/\bversion/i.test(label)) {
           errors.push(`## One-sided cases version-caused sub-row '${label}' (#5875) must explicitly mention 'version'.`);
         }
+        if (
+          isSub &&
+          currentParent === "TypeSpec false positive" &&
+          /issues\/(?:6300|6301|6303|6304|6372|6379|6381|6390|5886|5875|6392)\b/.test(label)
+        ) {
+          errors.push(
+            `## One-sided cases 'TypeSpec false positive' sub-row '${label}' cites a spec-authoring, versioning, or shared-helper issue; TypeSpec FPs must only contain rule-introduced bugs.`,
+          );
+        }
       }
       for (const [parentName, sums] of subSums.entries()) {
         const expected = oneSidedByParent.get(parentName);

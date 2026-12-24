@@ -108,7 +108,7 @@ Include the 4-column comparison table with **these exact 7 rows in this exact or
 - **Before the table:** one short line stating **N Swagger-only**, **M TypeSpec-only**, and **[S](cases.md#shared-cases)** shared keys, noting dispositions are observed causes rather than validity totals.
 - **Table:** exact column headers (`Disposition | Swagger-only | TypeSpec-only`) and these **7 canonical top-level disposition categories in exact order** (aligned 1-to-1 with `Why diagnostic counts differ` and `Coverage`):
   1. `**Swagger false positive**` (`Swagger-only` = `Swagger False positives`; `TypeSpec-only` = `0`)
-  2. `**TypeSpec false positive**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec False Positives`)
+  2. `**TypeSpec false positive**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec False Positives` — **strictly false positives introduced by the TypeSpec rule itself**, never spec authoring or other shared helpers)
   3. `**TypeSpec rule / resolver issue**`
   4. `**TypeSpec platform / policy gap**`
   5. `**TypeSpec spec authoring**` (link `[Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)`)

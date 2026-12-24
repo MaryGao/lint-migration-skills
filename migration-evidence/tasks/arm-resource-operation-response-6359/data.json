@@ -64,11 +64,11 @@
       "link": "#notes"
     },
     "typespecValid": {
-      "value": 250,
+      "value": 298,
       "link": "#notes"
     },
     "percentage": {
-      "value": "101.2%",
+      "value": "120.6%",
       "link": "#notes"
     },
     "impactedProjects": {
@@ -119,16 +119,15 @@
       "explanation": "[43 confirmed Swagger false positives](cases.md#swagger-only-false-positives) (35 empty-response comparisons, 3 collection paths with both list GET and PUT, 3 mismatched collection/item GET pairs, and 2 valid collection responses)."
     },
     "typespecFalsePositives": {
-      "typespec": 48,
-      "link": "cases.md#typespec-only-spec-authoring",
-      "explanation": "[48 confirmed TypeSpec false positives](cases.md#typespec-only-spec-authoring) caused by spec-authoring bindings where the emitted HTTP API complies: 38 non-lifecycle sub-routes bound to parent models ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)), 8 local wrapper models emitting matching Swagger schemas ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)), 1 child certificate PUT bound to parent Vault ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)), and 1 POST action written as a create operation ([Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303))."
+      "typespec": 0,
+      "explanation": "No rule-introduced TypeSpec false positives were observed. The [48 spec-authoring cases](cases.md#typespec-only-spec-authoring) are caused by spec definitions rather than the rule and are counted under `Functional issues` below."
     },
     "functionalIssues": {
       "swagger": 53,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 21,
+      "typespec": 69,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Swagger-only: [2 custom-resource misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [39 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) (24 parent-action lists under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 1 version gap under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [14 scope/deduplication policy differences](cases.md#swagger-only-valid-findings-and-intentional-differences) under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)), and [12 spec-authoring misses](cases.md#swagger-only-spec-authoring). TypeSpec-only: [21 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); the 48 TypeSpec spec-authoring false positives are counted in `TypeSpec False Positives` above."
+      "explanation": "Swagger-only: [2 custom-resource misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [39 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) (24 parent-action lists under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 1 version gap under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [14 scope/deduplication policy differences](cases.md#swagger-only-valid-findings-and-intentional-differences) under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)), and [12 spec-authoring misses](cases.md#swagger-only-spec-authoring). TypeSpec-only: [21 API version differences](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [48 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303))."
     },
     "typespecImprovements": {
       "typespec": 35,
@@ -185,62 +184,9 @@
         "key": "typespecFalsePositive",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 48,
-        "typespecAnchor": "non-lifecycle-sub-routes-bound-to-parent-resource-models",
-        "subrows": [
-          {
-            "label": "Non-resource or child sub-routes attached to a parent resource model",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6379",
-                "url": "https://github.com/Azure/typespec-azure/issues/6379"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 38,
-            "typespecAnchor": "non-lifecycle-sub-routes-bound-to-parent-resource-models"
-          },
-          {
-            "label": "Local wrapper resource model overriding request or response with a different model",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6300",
-                "url": "https://github.com/Azure/typespec-azure/issues/6300"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 8,
-            "typespecAnchor": "local-wrapper-resource-model-overriding-response-or-request-with-commontypes-or-sibling-model"
-          },
-          {
-            "label": "RecoveryServices `vaults/certificates` bound to parent `Vault` instead of its own child resource",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6301",
-                "url": "https://github.com/Azure/typespec-azure/issues/6301"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 1,
-            "typespecAnchor": "recoveryservices-vaultscertificates-bound-to-parent-vault"
-          },
-          {
-            "label": "Search `createQueryKey` POST written as a resource create operation",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6303",
-                "url": "https://github.com/Azure/typespec-azure/issues/6303"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 1,
-            "typespecAnchor": "search-createquerykey-post-authored-with-createorupdatesync"
-          }
-        ]
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "ruleIssue",
@@ -342,8 +288,8 @@
         "key": "specAuthoring",
         "swagger": 12,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 48,
+        "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
             "label": "Non-resource or child sub-routes attached to a parent resource model",
@@ -355,8 +301,8 @@
             ],
             "swagger": 1,
             "swaggerAnchor": "sub-route-put-misbound-as-lifecycle-read",
-            "typespec": 0,
-            "typespecAnchor": null
+            "typespec": 38,
+            "typespecAnchor": "non-lifecycle-sub-routes-bound-to-parent-resource-models"
           },
           {
             "label": "Legacy Azure resource models not registered as standard ARM resources",
@@ -383,6 +329,45 @@
             "swaggerAnchor": "resource-put-authored-outside-resource-lifecycle",
             "typespec": 0,
             "typespecAnchor": null
+          },
+          {
+            "label": "Local wrapper resource model overriding request or response with a different model",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6300",
+                "url": "https://github.com/Azure/typespec-azure/issues/6300"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 8,
+            "typespecAnchor": "local-wrapper-resource-model-overriding-response-or-request-with-commontypes-or-sibling-model"
+          },
+          {
+            "label": "RecoveryServices `vaults/certificates` bound to parent `Vault` instead of its own child resource",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6301",
+                "url": "https://github.com/Azure/typespec-azure/issues/6301"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "recoveryservices-vaultscertificates-bound-to-parent-vault"
+          },
+          {
+            "label": "Search `createQueryKey` POST written as a resource create operation",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6303",
+                "url": "https://github.com/Azure/typespec-azure/issues/6303"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "search-createquerykey-post-authored-with-createorupdatesync"
           }
         ]
       },
@@ -454,11 +439,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, category, normalizedPath)` keys combining duplicate warnings at the same path and check category into one effective violation. Grouped Swagger = 194 shared + 96 Swagger-only = 290; subtracting 43 confirmed Swagger false positives gives **247 Swagger valid grouped findings**. Grouped TypeSpec = 194 shared + 104 TypeSpec-only = 298; subtracting 48 confirmed TypeSpec spec-authoring false positives gives **250 TypeSpec valid grouped findings** (194 shared + 35 TypeSpec improvements + 21 preview/older-version findings outside the selected Swagger snapshot).",
+    "countBasis": "Distinct `(project, category, normalizedPath)` keys combining duplicate warnings at the same path and check category into one effective violation. Grouped Swagger = 194 shared + 96 Swagger-only = 290; subtracting 43 confirmed Swagger false positives gives **247 Swagger valid grouped findings**. Grouped TypeSpec = 194 shared + 104 TypeSpec-only = 298; with **0 rule-introduced TypeSpec false positives**, all **298 TypeSpec grouped cases** count as valid grouped findings (the 48 spec-authoring cases are caused by spec definitions rather than rule bugs and are tracked under `Functional issues`).",
     "impactAndFiles": "**60 impacted projects** out of **497 assessed projects** (emitting unsuppressed warnings from **187 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects. Bypassing **28 target-rule `#suppress` directives** in memory exposed 9 additional raw warnings across 5 operations (8 spec-authoring sub-route bindings and 1 preview-only polling GET).",
     "extraBullets": [],
-    "percentage": "101.2% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `250 / 247`). Uses 250 valid TypeSpec grouped findings (298 grouped − 48 TypeSpec false positives excluded) divided by 247 valid Swagger grouped findings (290 grouped − 43 Swagger false positives excluded). 194 of 247 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
-    "difference": "Swagger minus TypeSpec on valid grouped findings: `247 - 250 = -3` (TypeSpec reports 3 more valid grouped findings overall, driven by 35 extra TypeSpec improvements and 21 preview/version findings offsetting the 53 Swagger-only valid findings).",
+    "percentage": "120.6% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `298 / 247`). Uses 298 valid TypeSpec grouped findings (0 rule-introduced TypeSpec false positives) divided by 247 valid Swagger grouped findings (290 grouped − 43 Swagger false positives excluded). 194 of 247 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
+    "difference": "Swagger minus TypeSpec: `247 - 298 = -51` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library projects excluded).",
     "revisions": {

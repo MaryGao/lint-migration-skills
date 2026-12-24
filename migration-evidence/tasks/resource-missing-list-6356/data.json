@@ -58,11 +58,11 @@
       "link": "#notes"
     },
     "typespecValid": {
-      "value": 147,
+      "value": 190,
       "link": "#notes"
     },
     "percentage": {
-      "value": "312.8%",
+      "value": "404.3%",
       "link": "#notes"
     },
     "impactedProjects": {
@@ -109,16 +109,15 @@
       "explanation": "[25 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 18 where a list GET already exists or resource scope was misread, plus 7 non-resource models."
     },
     "typespecFalsePositives": {
-      "typespec": 43,
-      "link": "cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886",
-      "explanation": "[43 confirmed TypeSpec false positives](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) where an HTTP list GET already exists at the exact reported path, authored as a parent action or custom-routed operation ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886))."
+      "typespec": 0,
+      "explanation": "No rule-introduced TypeSpec false positives were observed. The [43 custom-action list cases](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) are introduced by spec authoring/pattern choices rather than a bug in the rule and are counted under `Functional issues` below."
     },
     "functionalIssues": {
       "swagger": 4,
       "swaggerLink": "cases.md#swagger-only-spec-authoring",
-      "typespec": 31,
+      "typespec": 74,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Swagger-only: [4 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)). TypeSpec-only: [7 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps-versioning-5875) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [24 spec-authoring binding cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)); the 43 parent-action false positives ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) are counted in `TypeSpec False Positives` above."
+      "explanation": "Swagger-only: [4 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)). TypeSpec-only: [50 platform/policy cases](cases.md#typespec-only-platform-and-policy-gaps) (43 parent-action list GETs under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 7 API version differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [24 spec-authoring binding cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
     },
     "typespecImprovements": {
       "typespec": 73,
@@ -159,23 +158,9 @@
         "key": "typespecFalsePositive",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 43,
-        "typespecAnchor": "typespec-only-platform-and-policy-gaps-parent-action-gets-5886",
-        "subrows": [
-          {
-            "label": "List GET written as a parent action or custom-routed operation instead of a standard resource list",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#5886",
-                "url": "https://github.com/Azure/typespec-azure/issues/5886"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 43,
-            "typespecAnchor": "typespec-only-platform-and-policy-gaps-parent-action-gets-5886"
-          }
-        ]
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "ruleIssue",
@@ -189,7 +174,7 @@
         "key": "platformGap",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 7,
+        "typespec": 50,
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
@@ -204,6 +189,19 @@
             "swaggerAnchor": null,
             "typespec": 7,
             "typespecAnchor": "typespec-only-platform-and-policy-gaps-versioning-5875"
+          },
+          {
+            "label": "List GET written as a parent action or custom-routed operation instead of a standard resource list",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5886",
+                "url": "https://github.com/Azure/typespec-azure/issues/5886"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 43,
+            "typespecAnchor": "typespec-only-platform-and-policy-gaps-parent-action-gets-5886"
           }
         ]
       },
@@ -331,11 +329,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(service, model)` keys combining duplicate warnings for the same model into one effective violation. Grouped Swagger = 43 shared + 29 Swagger-only = 72; subtracting 25 confirmed Swagger false positives gives **47 Swagger valid grouped findings**. Grouped TypeSpec = 43 shared + 147 TypeSpec-only = 190; subtracting 43 confirmed TypeSpec parent-action false positives ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) gives **147 TypeSpec valid grouped findings** (43 shared + 73 TypeSpec improvements + 7 newer-version findings + 24 spec-authoring binding cases, of which 5 also report a real missing resource list path while 19 report only non-resource status, detector, or action sub-routes).",
+    "countBasis": "Distinct `(service, model)` keys combining duplicate warnings for the same model into one effective violation. Grouped Swagger = 43 shared + 29 Swagger-only = 72; subtracting 25 confirmed Swagger false positives gives **47 Swagger valid grouped findings**. Grouped TypeSpec = 43 shared + 147 TypeSpec-only = 190; with **0 rule-introduced TypeSpec false positives**, all **190 TypeSpec grouped cases** count as valid grouped findings (the 43 [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) parent-action GETs and 24 binding cases are spec/pattern issues tracked under `Functional issues`, not rule bugs).",
     "impactAndFiles": "**73 impacted source-owning projects** out of **497 assessed projects** (emitting warnings from **189 distinct TypeSpec source files** across the 190 observed TypeSpec groups, including false positives); **5,034 unique assessed TypeSpec input files** across the 497 projects; **0 target-rule `#suppress` directives** in source.",
     "extraBullets": [],
-    "percentage": "312.8% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `147 / 47`). Uses 147 valid TypeSpec grouped findings (190 grouped − 43 TypeSpec false positives excluded) divided by 47 valid Swagger grouped findings (72 grouped − 25 Swagger false positives excluded). 43 of 47 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
-    "difference": "Swagger minus TypeSpec on valid grouped findings: `47 - 147 = -100` (TypeSpec reports 100 more valid grouped findings, driven by 73 broader scope/path checks, 7 newer-version cases, and 24 spec-authoring bindings offsetting the 4 Swagger-only spec-authoring misses).",
+    "percentage": "404.3% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `190 / 47`). Uses 190 valid TypeSpec grouped findings (0 rule-introduced TypeSpec false positives) divided by 47 valid Swagger grouped findings (72 grouped − 25 Swagger false positives excluded). 43 of 47 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
+    "difference": "Swagger minus TypeSpec: `47 - 190 = -143` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).",
     "revisions": {

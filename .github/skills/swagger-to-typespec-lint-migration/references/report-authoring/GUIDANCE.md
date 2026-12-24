@@ -43,8 +43,8 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 - **Why diagnostic counts differ:** Preserve a detailed 4-column comparison table (`Comparison | Swagger | TypeSpec | Explanation`) with **exactly these 7 rows in this exact order**:
   1. `Equivalent cases` — grouped cases found by **both** TypeSpec and Swagger
   2. `Swagger False positives` (`-` in TypeSpec column) — grouped Swagger false positives
-  3. `TypeSpec False Positives` (`-` in Swagger column) — grouped TypeSpec false positives (including false positives caused by rule bugs or spec authoring; do not double-count them in `Functional issues`)
-  4. `Functional issues` — remaining non-false-positive one-sided gaps from rule/resolver, platform/versioning/policy, or spec-authoring causes
+  3. `TypeSpec False Positives` (`-` in Swagger column) — **only** grouped false positives introduced by the **TypeSpec rule implementation itself**. Cases caused by **spec authoring** (`#6300` sub-issues, `#5886`) or **other shared helpers** (such as resource-discovery helpers) must **not** be marked as `TypeSpec False Positives`; classify them under `Functional issues`.
+  4. `Functional issues` — remaining one-sided gaps caused by non-FP rule/helper issues, platform/versioning/policy gaps, or spec-authoring issues
   5. `TypeSpec Improvements` (`-` in Swagger column) — grouped extra valid findings or approved broader checks reported only by TypeSpec (`Swagger-only` is always `0` in `One-sided cases`)
   6. `Grouped cases (all observations)` — **exact sum of rows 1–5 on both columns** (`Swagger = Equivalent + Swagger FP + Functional`, `TypeSpec = Equivalent + TypeSpec FP + Functional + Improvements`)
   7. `Raw diagnostics` — raw emitted occurrences before grouping
@@ -52,7 +52,7 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 - **Difference:** `Swagger valid grouped findings` minus `TypeSpec valid grouped findings`, stated in `Notes` alongside `Raw difference` (`rawSwagger - rawTypespec`).
 - **One-sided cases:** Preserve the two-level disposition table (`Disposition | Swagger-only | TypeSpec-only`) with the **7 canonical top-level categories in exact order**, aligned 1-to-1 with `Why diagnostic counts differ` and `Coverage`:
   1. `**Swagger false positive**` (`Swagger-only` = `Swagger False positives` in Table 2; `TypeSpec-only` = `0`)
-  2. `**TypeSpec false positive**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec False Positives` in Table 2)
+  2. `**TypeSpec false positive**` (`Swagger-only` = `0`; `TypeSpec-only` = `TypeSpec False Positives` in Table 2 — **strictly rule-introduced bugs only**; never spec authoring or other shared helpers)
   3. `**TypeSpec rule / resolver issue**` (non-FP rule/resolver gaps)
   4. `**TypeSpec platform / policy gap**` (non-FP platform/versioning/policy gaps)
   5. `**TypeSpec spec authoring**` (non-FP spec-authoring gaps)

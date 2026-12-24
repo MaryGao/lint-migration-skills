@@ -46,11 +46,11 @@
       "link": "#notes"
     },
     "typespecValid": {
-      "value": 128,
+      "value": 133,
       "link": "#notes"
     },
     "percentage": {
-      "value": "203.2%",
+      "value": "211.1%",
       "link": "#notes"
     },
     "impactedProjects": {
@@ -89,15 +89,15 @@
       "explanation": "[16 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 9 where Swagger checked an unrelated first path instead of the resource's real path, plus 7 non-resource status, analytics, or action models."
     },
     "typespecFalsePositives": {
-      "typespec": 5,
-      "link": "cases.md#typespec-only-false-positives",
-      "explanation": "[5 confirmed TypeSpec false positives](cases.md#typespec-only-false-positives) where DELETE already exists on the resource path: 2 missed legacy delete operations ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) and 3 standalone manual delete operations ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304))."
+      "typespec": 0,
+      "explanation": "No rule-introduced TypeSpec false positives were observed. The [2 shared-helper legacy-lookup cases](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) and [3 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) are introduced by a shared helper or spec authoring rather than the rule and are counted under `Functional issues` below."
     },
     "functionalIssues": {
       "swagger": 44,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 0,
-      "explanation": "Swagger-only: [2 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)), [41 platform/policy differences](cases.md#swagger-only-platform-and-policy-gaps) ([36 read-only `GET`-only resources](cases.md#read-only-resources-without-put-intentionally-excluded-by-typespec) intentionally excluded by TypeSpec under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861) + 5 version/legacy `Logic` differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [1 unregistered legacy resource](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: 0 non-FP gaps (the 5 TypeSpec false positives are counted in `TypeSpec False Positives` above)."
+      "typespec": 5,
+      "explanation": "Swagger-only: [2 shared-helper misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)), [41 platform/policy differences](cases.md#swagger-only-platform-and-policy-gaps) ([36 read-only `GET`-only resources](cases.md#read-only-resources-without-put-intentionally-excluded-by-typespec) intentionally excluded by TypeSpec under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861) + 5 API version differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [1 unregistered legacy resource](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [2 shared-helper legacy-lookup cases](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) + [3 spec-authoring standalone-DELETE cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)).",
+      "typespecLink": "#one-sided-cases"
     },
     "typespecImprovements": {
       "typespec": 109,
@@ -138,43 +138,16 @@
         "key": "typespecFalsePositive",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 5,
-        "typespecAnchor": "typespec-only-rule-issues",
-        "subrows": [
-          {
-            "label": "Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6392",
-                "url": "https://github.com/Azure/typespec-azure/issues/6392"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 2,
-            "typespecAnchor": "typespec-only-rule-issues"
-          },
-          {
-            "label": "DELETE operation defined outside standard resource operations (false positive)",
-            "issues": [
-              {
-                "label": "Azure/typespec-azure#6304",
-                "url": "https://github.com/Azure/typespec-azure/issues/6304"
-              }
-            ],
-            "swagger": 0,
-            "swaggerAnchor": null,
-            "typespec": 3,
-            "typespecAnchor": "typespec-only-spec-authoring"
-          }
-        ]
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
       },
       {
         "key": "ruleIssue",
         "swagger": 2,
         "swaggerAnchor": "swagger-only-rule-issues",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 2,
+        "typespecAnchor": "typespec-only-rule-issues",
         "subrows": [
           {
             "label": "Older resource lookup misses PUT or DELETE operations defined with legacy operation patterns",
@@ -186,8 +159,8 @@
             ],
             "swagger": 2,
             "swaggerAnchor": "swagger-only-rule-issues",
-            "typespec": 0,
-            "typespecAnchor": null
+            "typespec": 2,
+            "typespecAnchor": "typespec-only-rule-issues"
           }
         ]
       },
@@ -243,8 +216,8 @@
         "key": "specAuthoring",
         "swagger": 1,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 3,
+        "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
             "label": "Real Azure resource (confirmed in Bicep) left unregistered via a legacy base model",
@@ -258,6 +231,19 @@
             "swaggerAnchor": "swagger-only-spec-authoring",
             "typespec": 0,
             "typespecAnchor": null
+          },
+          {
+            "label": "DELETE operation defined outside standard resource operations",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6304",
+                "url": "https://github.com/Azure/typespec-azure/issues/6304"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 3,
+            "typespecAnchor": "typespec-only-spec-authoring"
           }
         ]
       },
@@ -313,11 +299,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, model)` keys with a confirmed missing DELETE operation. Swagger valid = 79 grouped - 16 false positives = **63** (19 shared, 36 read-only resources intentionally excluded by TypeSpec, 3 legacy Swagger-only `Logic` resources, 2 missed legacy PUTs, 2 version differences, 1 unregistered legacy resource). TypeSpec valid = 133 grouped - 5 false positives = **128** (19 shared, 109 valid proxy/extension/sub-resource findings).",
+    "countBasis": "Distinct `(project, model)` keys with a confirmed missing DELETE operation. Swagger valid = 79 grouped - 16 Swagger false positives = **63** (19 shared, 44 functional/policy differences). TypeSpec valid = 133 grouped - 0 rule-introduced TypeSpec false positives = **133** (19 shared, 5 helper/spec-authoring functional cases, 109 proxy/extension/sub-resource improvements).",
     "impactAndFiles": "**51 impacted projects** out of **497 assessed projects** (emitting warnings from **129 distinct TypeSpec source files** after bypassing **173 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
-    "percentage": "203.2% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `128 / 63`). Uses 128 valid TypeSpec grouped findings (133 grouped − 5 TypeSpec false positives excluded) divided by 63 valid Swagger grouped findings (79 grouped − 16 Swagger false positives excluded). 19 of 63 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
-    "difference": "Swagger minus TypeSpec on complete valid grouped findings: `63 - 128 = -65`.",
+    "percentage": "211.1% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `133 / 63`). Uses 133 valid TypeSpec grouped findings (0 rule-introduced TypeSpec false positives) divided by 63 valid Swagger grouped findings (79 grouped − 16 Swagger false positives excluded). 19 of 63 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
+    "difference": "Swagger minus TypeSpec: `63 - 133 = -70` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
     "revisions": {
