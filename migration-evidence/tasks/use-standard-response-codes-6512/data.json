@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "rule": "use-standard-response-codes",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6512",
+    "url": "https://github.com/Azure/typespec-azure/issues/6512"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "NoErrorCodeResponses",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/no-error-code-responses.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/no-error-code-responses.ts"
+      },
+      {
+        "name": "GetResponseCodes",
+        "code": "RPC-Get-V1-01",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/get-response-codes.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/get-response-codes.ts"
+      },
+      {
+        "name": "DeleteResponseCodes",
+        "code": "RPC-Delete-V1-01 / RPC-Async-V1-09",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/delete-response-codes.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/delete-response-codes.ts"
+      },
+      {
+        "name": "DeleteOperationResponses",
+        "code": "R4011",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/delete-operation-responses.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/DeleteOperationResponses.ts"
+      },
+      {
+        "name": "PutResponseCodes",
+        "code": "RPC-Put-V1-01",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/put-response-codes.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/put-response-codes.ts"
+      },
+      {
+        "name": "PostResponseCodes",
+        "code": "RPC-Post-V1-01 / RPC-Async-V1-11",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/post-response-codes.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/post-response-codes.ts"
+      },
+      {
+        "name": "PatchResponseCodes",
+        "code": "RPC-Patch-V1-01",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/patch-response-codes.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/patch-response-codes.ts"
+      },
+      {
+        "name": "LroPatch202",
+        "code": "RPC-Async-V1-10",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/lro-patch202.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/lro-patch-202.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "use-standard-response-codes",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/27395466913d0f56237aba591d8643b96544538d/packages/typespec-azure-resource-manager/src/rules/use-standard-response-codes.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/27395466913d0f56237aba591d8643b96544538d/packages/typespec-azure-resource-manager/src/rules/use-standard-response-codes.ts"
+    },
+    "implementationPr": {
+      "label": "Azure/typespec-azure#5556",
+      "url": "https://github.com/Azure/typespec-azure/pull/5556"
+    },
+    "followUpFixPrs": [
+      {
+        "label": "Azure/typespec-azure#6092",
+        "url": "https://github.com/Azure/typespec-azure/pull/6092"
+      },
+      {
+        "label": "Azure/typespec-azure#6511",
+        "url": "https://github.com/Azure/typespec-azure/pull/6511"
+      }
+    ],
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#48604",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/48604"
+    }
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 163,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 939,
+    "assessedSwaggerDocs": 766,
+    "suppressionsInSource": 0,
+    "groupingKey": "`(project, HTTP verb, normalized path)`"
+  },
+  "coverage": {
+    "swaggerValid": {
+      "value": 2190,
+      "link": "#notes"
+    },
+    "typespecValid": {
+      "value": 1948,
+      "link": "#notes"
+    },
+    "percentage": {
+      "value": "88.9%",
+      "link": "#notes"
+    },
+    "impactedProjects": {
+      "value": 163,
+      "link": "#notes"
+    },
+    "specFiles": {
+      "value": 939,
+      "link": "#notes"
+    }
+  },
+  "counts": {
+    "rawSwagger": 4260,
+    "rawTypespec": 1963,
+    "rawBreakdown": {
+      "NoErrorCodeResponses": [
+        168,
+        null
+      ],
+      "GetResponseCodes": [
+        96,
+        96
+      ],
+      "DeleteResponseCodes": [
+        1607,
+        626
+      ],
+      "DeleteOperationResponses": [
+        81,
+        null
+      ],
+      "PutResponseCodes": [
+        697,
+        609
+      ],
+      "PostResponseCodes": [
+        1357,
+        437
+      ],
+      "PatchResponseCodes": [
+        190,
+        180
+      ],
+      "LroPatch202": [
+        64,
+        null
+      ],
+      "HEAD error codes": [
+        null,
+        15
+      ]
+    },
+    "sharedKeys": 1809,
+    "swaggerOnly": 381,
+    "typespecOnly": 139
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": 1809,
+      "typespec": 1809,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "[1,809 shared operations](cases.md#shared-cases) reported by both TypeSpec and Swagger across all HTTP verbs: GET (95/95), PUT (585/585), HEAD (15/15), DELETE (600/612), PATCH (162/175), and POST (352/708)."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 0,
+      "explanation": "No Swagger false positives."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No TypeSpec false positives."
+    },
+    "functionalIssues": {
+      "swagger": 381,
+      "swaggerLink": "cases.md#swagger-only-platform-and-policy-gaps",
+      "typespec": 89,
+      "typespecLink": "cases.md#typespec-only-platform-and-policy-gaps",
+      "explanation": "Swagger-only: [363 policy differences](cases.md#swagger-only-platform-and-policy-gaps) ([179 long-running POST `{202, default}` operations](cases.md#swagger-only-policy-lro-post-202-and-default-without-204), [114 sync POST empty `200` responses](cases.md#swagger-only-policy-sync-post-200-without-response-body) owned by `no-empty-post-response`, and [70 missing `default` error responses](cases.md#swagger-only-policy-missing-default-error-response) owned by `missing-error-response`, [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) plus [18 API version differences](cases.md#swagger-only-api-version-differences) on older legacy Swagger versions ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). TypeSpec-only: [89 API version differences](cases.md#typespec-only-platform-and-policy-gaps) on preview or removed API versions ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
+    },
+    "typespecImprovements": {
+      "typespec": 50,
+      "link": "cases.md#typespec-only-valid-findings",
+      "explanation": "[50 long-running POST operations](cases.md#typespec-only-valid-findings) declaring `204` alongside `202` (TypeSpec intentionally requires `202` without a body and optional `200` with a body, forbidding `204` on async POST)."
+    },
+    "groupedExplanation": "Unique `(project, HTTP verb, normalized path)` keys: Swagger 1,809 shared + 381 Swagger-only = 2,190; TypeSpec 1,809 shared + 139 TypeSpec-only = 1,948.",
+    "rawExplanation": "Swagger reports once per Swagger file and rule (4,260 raw across 2,190 unique operations, including multi-file repeats and overlapping rules on the same operation). TypeSpec reports once per violating operation across all API versions (1,963 raw across 1,948 unique operations, including 15 multi-status warnings on the same operation)."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "typespecFalsePositive",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "platformGap",
+        "swagger": 381,
+        "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+        "typespec": 89,
+        "typespecAnchor": "typespec-only-platform-and-policy-gaps",
+        "subrows": [
+          {
+            "label": "Policy difference: long-running POST with `202` and `default` accepted by TypeSpec (Swagger requires `204`)",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 179,
+            "swaggerAnchor": "swagger-only-policy-lro-post-202-and-default-without-204",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Policy difference: synchronous POST `200` without response body (owned by separate rule `no-empty-post-response`)",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 114,
+            "swaggerAnchor": "swagger-only-policy-sync-post-200-without-response-body",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Policy difference: missing `default` error response (owned by separate rule `missing-error-response`)",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 70,
+            "swaggerAnchor": "swagger-only-policy-missing-default-error-response",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "API version difference: older legacy Swagger versions (`RegistryTasks` `2019-04-01`, `Logic` `2019-05-01`) not present in TypeSpec",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
+            ],
+            "swagger": 18,
+            "swaggerAnchor": "swagger-only-api-version-differences",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "API version difference: TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks one selected version",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 89,
+            "typespecAnchor": "typespec-only-platform-and-policy-gaps"
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 50,
+        "typespecAnchor": "typespec-only-valid-findings",
+        "subrows": [
+          {
+            "label": "Long-running POST declaring `204` alongside `202` (TypeSpec allows only `202` without body and optional `200` with body)",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 50,
+            "typespecAnchor": "typespec-only-valid-findings"
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": null
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Allow only standard success codes (`200`, `201`, `202`, `204`) and forbid explicit `4xx`/`5xx` responses ([NoErrorCodeResponses](#scope))",
+      "status": "Covered",
+      "outcome": "Enforced across all HTTP methods (including `HEAD`: 15/15 matched)."
+    },
+    {
+      "behavior": "Require GET operations to return `200` (plus optional `202`) ([GetResponseCodes](#scope))",
+      "status": "Covered",
+      "outcome": "Enforced across all GET operations (95/95 shared cases matched, 0 Swagger-only)."
+    },
+    {
+      "behavior": "Require DELETE operations to return `200`+`204` (sync) or empty-body `202`+`204` (async) ([DeleteResponseCodes](#scope), [DeleteOperationResponses](#scope))",
+      "status": "Covered",
+      "outcome": "Enforced across all HTTP DELETE operations including custom routes and actions (600/612 shared; remaining 12 are missing `default` owned by `missing-error-response` or older legacy version)."
+    },
+    {
+      "behavior": "Require PUT operations to return exact `200` and `201` ([PutResponseCodes](#scope))",
+      "status": "Covered",
+      "outcome": "Enforced across all HTTP PUT operations (585/585 shared cases matched, 0 Swagger-only)."
+    },
+    {
+      "behavior": "Require PATCH operations to return `200` (sync) or `200` + empty-body `202` (async) ([PatchResponseCodes](#scope), [LroPatch202](#scope))",
+      "status": "Covered",
+      "outcome": "Enforced across ARM PATCH operations (162/175 shared; remaining 13 are missing `default` or older legacy versions)."
+    },
+    {
+      "behavior": "Require POST operations to return `200`/`204` (sync) or empty-body `202` with optional `200`-with-body (async) ([PostResponseCodes](#scope))",
+      "status": "Different",
+      "outcome": "TypeSpec accepts `{202, default}` on void async POST and rejects `204` on async POST (179 Swagger-only, 50 TypeSpec-only); empty sync `200` bodies are checked by `no-empty-post-response` (114) and missing `default` by `missing-error-response` (49)."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(project, HTTP verb, normalized path)` keys with a confirmed response-code violation across all 8 mapped Swagger rules. With 0 false positives on either side, **Swagger valid = 2,190** (1,809 shared + 363 intentional policy/delegation differences + 18 legacy API versions) and **TypeSpec valid = 1,948** (1,809 shared + 89 preview/removed API versions + 50 stricter async POST checks). Per-verb shared matches: GET `95/95` (100%), PUT `585/585` (100%), HEAD `15/15` (100%), DELETE `600/612` (98.0%), PATCH `162/175` (92.6%), POST `352/708` (49.7%).",
+    "impactAndFiles": "**163 impacted projects** out of **497 assessed projects** (emitting warnings from **939 distinct TypeSpec source files** with **0 inline source suppressions**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "88.9% ([TypeSpec valid / Swagger valid](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `1,948 / 2,190`). Uses 1,948 valid TypeSpec grouped findings (0 TypeSpec false positives) divided by 2,190 valid Swagger grouped findings (0 Swagger false positives). 1,809 of 2,190 valid Swagger grouped findings are shared equivalent cases reported by both linters.",
+    "difference": "Swagger minus TypeSpec: `2,190 - 1,948 = +242` valid grouped findings.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded).",
+    "revisions": {
+      "candidate": {
+        "label": "27395466",
+        "url": "https://github.com/Azure/typespec-azure/commit/27395466913d0f56237aba591d8643b96544538d"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Consolidated ARM response-code rule evaluated on candidate PR [Azure/typespec-azure#6511](https://github.com/Azure/typespec-azure/pull/6511) (part of [Azure/typespec-azure#6510](https://github.com/Azure/typespec-azure/issues/6510)). TypeSpec checked all 497 projects across all API versions with target-rule inline source suppressions bypassed in memory (0 suppressions present); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}
