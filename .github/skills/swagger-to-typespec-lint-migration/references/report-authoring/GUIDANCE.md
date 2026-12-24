@@ -21,12 +21,16 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 
 ## Write the report in this order
 
-1. **Pin scope and inputs:** Record the original Swagger rule(s), TypeSpec rule, pinned revisions, grouping key, version selection policy, and suppression policy in `data.json`.
-2. **Audit validity separately for each linter:** Inspect source evidence where needed; do not assume every shared key, authoring issue, platform limitation, or intentional difference is a valid finding. An editorial refresh reuses established evidence rather than reopening completed investigations unless requested.
-3. **Count distinct valid groups:** Exclude groups supported only by false-positive or unresolved observations. A group containing several diagnostics counts once if at least one real violation is confirmed. State this case-key unit clearly without calling it a count of individual defects.
-4. **Establish matching separately:** A shared `(service, model)` or `(project, path)` key can hold different violations; different model keys can refer to the same underlying violation. Keep both pinned TypeSpec and Swagger source links in `cases.md`.
-5. **Reconcile grouped validity before calculating totals, difference, or percentage:** Audit raw multiplicities independently; never subtract raw false-positive occurrences from grouped totals.
-6. **Fill Coverage cells last:** If complete validity or matching remains unresolved (or suppression settings differ across linters), use `N/A` and explain the exact reason in `Notes`. Show known valid subtotals in `Notes` or labeled rows rather than inventing complete totals. Count impacted TypeSpec projects separately from assessed projects, and state the exact basis for assessed TypeSpec spec files.
+1. **Pin scope and inputs:** Record the original Swagger rule(s), TypeSpec rule, pinned revisions, grouping key, version selection policy, and suppression policy in `data.json`. Run **both** Swagger and TypeSpec with **suppressions disabled for the target rule** (Swagger with README suppressions off; TypeSpec with target-rule `#suppress` bypassed in an isolated in-memory read wrapper without editing the specs checkout). Record how many `#suppress` directives exist in source separately in `data.json` and `Notes`.
+2. **Group every diagnostic by root violation:** Every metric in `Coverage`, `Why diagnostic counts differ` (except `Raw diagnostics`), and `One-sided cases` uses the **grouped concept** — multiple raw diagnostics pointing to the same root place or effective violation (such as multi-file Swagger repeats or multiple paths on the same resource target) count as **1 grouped case**, showing how many effective violations exist in reality.
+3. **Match shared cases (`Equivalent cases`):** Count grouped cases reported by **both** TypeSpec and Swagger as `Equivalent cases`. Keep pinned TypeSpec and Swagger source links in `cases.md`.
+4. **Classify every one-sided case:** Audit Swagger-only and TypeSpec-only grouped cases to separate confirmed false positives (`Swagger False positives`, `TypeSpec False Positives`), observed gaps (`Functional issues`: rule/resolver issues, platform/versioning gaps, spec-authoring issues), and extra valid TypeSpec coverage (`TypeSpec Improvements`).
+5. **Compute Coverage from grouped totals:**
+   - `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives`
+   - `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives`
+   - `Percentage` = `Equivalent cases / Swagger valid grouped findings × 100` (Swagger baseline recall; use `N/A` **only** when `Swagger valid grouped findings = 0`)
+   - `TypeSpec impacted projects` = distinct TypeSpec projects with at least 1 unsuppressed finding for the rule (never `0` when TypeSpec has findings)
+   - `TypeSpec spec files` = unique assessed TypeSpec (`.tsp`) input files across all assessed projects (distinguish impacted diagnostic-source `.tsp` files in `Notes`)
 
 ## Presentation rules
 
@@ -35,17 +39,17 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
   - `TypeSpec rule:` clickable TypeSpec rule name linking to its rule documentation.
   - `Implementation PR:` link **only** to the implementation PR (never a tracking issue), or leave empty if none exists.
   - `Enablement PR:` link **only** to the specs enablement PR, or leave empty if none exists. Put activation/release details in `Notes`.
-- **Coverage:** One 5-column table, one data row: `Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files`. Link every cell to `#notes` or its `cases.md` anchor. Count distinct projects with observed TypeSpec diagnostics (not all assessed projects), and use unique assessed TypeSpec input files for spec files (distinguishing diagnostic-source files in `Notes`). Use `N/A` when required evidence is unavailable — never substitute service counts for projects or diagnostic counts for files.
+- **Coverage:** One 5-column table, one data row: `Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files`. Link every cell to `#notes` or its `cases.md` anchor. Report complete grouped numbers (never `N/A` for assessed full runs unless `Swagger valid grouped findings = 0`). Count distinct projects with observed unsuppressed TypeSpec diagnostics for `TypeSpec impacted projects` and unique assessed TypeSpec input files for `TypeSpec spec files`.
 - **Why diagnostic counts differ:** Preserve a detailed 4-column comparison table (`Comparison | Swagger | TypeSpec | Explanation`) with **exactly these 7 rows in this exact order**:
-  1. `Equivalent cases`
-  2. `Swagger False positives` (`-` in TypeSpec column)
-  3. `TypeSpec False Positives` (`-` in Swagger column)
-  4. `Functional issues`
-  5. `TypeSpec Improvements` (`-` in Swagger column)
-  6. `Grouped cases (all observations)`
-  7. `Raw diagnostics`
-  Use grouped-case units for the first six rows and emitted occurrences only for `Raw diagnostics`. Use `-` for inapplicable cells and `0` only for measured zeroes. Link every non-zero count and `N/A` cell to its explanation (`cases.md#...`, `#one-sided-cases`, or `#notes`). Label partial counts as `(known subtotal)` and functional cause counts as `(observed)` where they are not complete validity totals. Keep the matching caveat directly below the table.
-- **Difference:** Use the same complete valid totals as `Coverage`, with sign convention `Swagger minus TypeSpec` stated in `Notes`. If either total is `N/A`, the difference is `N/A`.
+  1. `Equivalent cases` — grouped cases found by **both** TypeSpec and Swagger
+  2. `Swagger False positives` (`-` in TypeSpec column) — grouped Swagger false positives
+  3. `TypeSpec False Positives` (`-` in Swagger column) — grouped TypeSpec false positives
+  4. `Functional issues` — grouped one-sided gaps from rule/resolver, platform/versioning, or spec-authoring causes
+  5. `TypeSpec Improvements` (`-` in Swagger column) — grouped extra valid findings or approved broader checks from TypeSpec
+  6. `Grouped cases (all observations)` — `Equivalent + one-sided` grouped cases on each side
+  7. `Raw diagnostics` — raw emitted occurrences before grouping
+  Use grouped-case units for the first six rows and emitted occurrences only for `Raw diagnostics`. Use `-` for inapplicable cells and `0` only for measured zeroes. Link every non-zero count to its explanation (`cases.md#...`, `#one-sided-cases`, or `#notes`). Keep the matching caveat directly below the table.
+- **Difference:** `Swagger valid grouped findings` minus `TypeSpec valid grouped findings`, stated in `Notes` alongside `Raw difference` (`rawSwagger - rawTypespec`).
 - **One-sided cases:** Preserve the two-level disposition table (`Disposition | Swagger-only | TypeSpec-only`) with the **6 canonical top-level categories in exact order**:
   1. `**Swagger false positive**`
   2. `**TypeSpec rule / resolver issue**`
@@ -55,15 +59,15 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
   6. `**Needs investigation**`
   followed by `**Total (unique observed cases)**`. Include indented plain-English cause sub-rows (`&nbsp;&nbsp;↳ ...`) for every non-zero category, with clickable tracking issue links beside tracked causes and clickable `cases.md#<anchor>` links on every non-zero count. Use plain `0` for zero counts and omit zero-only sub-rows. Keep comparison-limit or overlap notes concisely below the table.
 - **Function-level coverage:** One short, plain-English row per mapped Swagger requirement, linking every Swagger rule name/code to its documentation and avoiding internal compiler/validator API jargon.
-- **Notes:** Put count basis, TypeSpec impact and files basis, known valid subtotals (or why complete totals are `N/A`), percentage formula/provenance, valid difference, raw difference, population scope, revisions and run policy, and evidence links (`cases.md` and `data.json`) here in simple, direct bullets.
+- **Notes:** Put count basis, TypeSpec impact and files basis (including impacted `.tsp` source files and any `#suppress` directives bypassed during the comparison), percentage formula and fraction, valid difference, raw difference, population scope, revisions and run policy, and evidence links (`cases.md` and `data.json`) here in simple, direct bullets.
 
 ## Proposed percentage method
 
-Use an approved collection policy if one exists. Otherwise, proposed Swagger baseline recall is `M / (M + S) × 100`, where:
-- `M` is the number of valid Swagger baseline findings equivalently detected by TypeSpec in the comparable assessed scope.
-- `S` is the number of valid Swagger baseline findings not matched by TypeSpec in that same scope.
+Swagger baseline recall is `Equivalent cases / Swagger valid grouped findings × 100`, where:
+- `Equivalent cases` is the number of grouped cases reported by both TypeSpec and Swagger.
+- `Swagger valid grouped findings` is `Grouped Swagger - Swagger False positives` (all effective real Swagger violations in the assessed population).
 
-State the metric name, fraction, scope, validity basis, and matching basis in `Notes`. Additional valid TypeSpec findings (`TypeSpec Improvements`) do not inflate recall. When `M + S = 0`, or when validity, matching, or suppression settings are not comparable across both linters, report `N/A` rather than `100%` or `0%`.
+State the exact fraction in `Notes`. Additional valid TypeSpec findings (`TypeSpec Improvements`) do not inflate recall. Report `N/A` **only** when `Swagger valid grouped findings = 0`.
 
 ## Validation and publication
 
@@ -89,7 +93,7 @@ Define each report's exact grouping key and population in `Notes`. These shared 
 | Valid grouped finding | A distinct case key with at least one confirmed real violation of the rule. Excludes false positives and unresolved cases. |
 | Known valid subtotal | Confirmed valid cases already verified when complete population validity is not yet established. |
 | Shared group | A case key reported by both Swagger and TypeSpec; does not by itself prove both found the exact same violation. |
-| Equivalent valid finding | Source evidence confirms Swagger and TypeSpec flagged the exact same real violation under comparable scope and version assumptions. |
+| Equivalent cases | Grouped cases reported by **both** TypeSpec and Swagger for the same root violation/target. |
 | One-sided finding | A case key reported by only one linter; requires evidence to determine whether it is a false positive, a gap, or an improvement. |
 | False positive | A warning that does not represent a real violation of the rule. Kept in evidence, excluded from valid totals and recall percentage. |
 | Functional issues | Observed gaps caused by rule bugs, platform/versioning limits, or how a spec was authored. Because cause and validity are separate, a functional-issue group can contain either false positives or real missed findings. |

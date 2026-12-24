@@ -20,6 +20,13 @@ export function formatNumber(value) {
   return Math.abs(value) >= 1000 ? value.toLocaleString("en-US") : String(value);
 }
 
+export function formatPercent(numerator, denominator) {
+  if (!denominator || denominator <= 0) return null;
+  const pct = (numerator / denominator) * 100;
+  const rounded = Math.round(pct * 10) / 10;
+  return Number.isInteger(rounded) ? `${rounded}%` : `${rounded.toFixed(1)}%`;
+}
+
 function formatSignedDiff(diff) {
   if (diff > 0) return `+${formatNumber(diff)}`;
   if (diff < 0) return `-${formatNumber(Math.abs(diff))}`;
@@ -143,6 +150,56 @@ export function validateReportData(data) {
   }
   if (!data.notes?.countBasis || !data.notes?.impactAndFiles || !data.notes?.percentage || !data.notes?.difference) {
     errors.push("notes must include countBasis, impactAndFiles, percentage, and difference.");
+  }
+  if (
+    typeof data.counts?.sharedKeys === "number" &&
+    typeof data.counts?.swaggerOnly === "number" &&
+    typeof data.counts?.typespecOnly === "number"
+  ) {
+    const groupedSw = data.counts.sharedKeys + data.counts.swaggerOnly;
+    const groupedTs = data.counts.sharedKeys + data.counts.typespecOnly;
+    const eqSw = data.comparison?.equivalent?.swagger;
+    const eqTs = data.comparison?.equivalent?.typespec;
+    const swFp = data.comparison?.swaggerFalsePositives?.swagger;
+    const tsFp = data.comparison?.typespecFalsePositives?.typespec;
+    if (eqSw !== data.counts.sharedKeys || eqTs !== data.counts.sharedKeys) {
+      errors.push(
+        `comparison.equivalent (${eqSw}, ${eqTs}) must both equal counts.sharedKeys (${data.counts.sharedKeys}).`,
+      );
+    }
+    if (typeof swFp !== "number" || swFp < 0) {
+      errors.push(`comparison.swaggerFalsePositives.swagger must be a non-negative number, found ${JSON.stringify(swFp)}.`);
+    }
+    if (typeof tsFp !== "number" || tsFp < 0) {
+      errors.push(`comparison.typespecFalsePositives.typespec must be a non-negative number, found ${JSON.stringify(tsFp)}.`);
+    }
+    if (typeof swFp === "number" && data.coverage?.swaggerValid?.value !== groupedSw - swFp) {
+      errors.push(
+        `coverage.swaggerValid.value (${data.coverage?.swaggerValid?.value}) must equal Grouped Swagger (${groupedSw}) - Swagger FP (${swFp}) = ${groupedSw - swFp}.`,
+      );
+    }
+    if (typeof tsFp === "number" && data.coverage?.typespecValid?.value !== groupedTs - tsFp) {
+      errors.push(
+        `coverage.typespecValid.value (${data.coverage?.typespecValid?.value}) must equal Grouped TypeSpec (${groupedTs}) - TypeSpec FP (${tsFp}) = ${groupedTs - tsFp}.`,
+      );
+    }
+    if (groupedTs > 0 && !(data.coverage?.impactedProjects?.value > 0)) {
+      errors.push(
+        `coverage.impactedProjects.value (${data.coverage?.impactedProjects?.value}) must be > 0 when Grouped TypeSpec (${groupedTs}) > 0.`,
+      );
+    }
+    if (typeof swFp === "number") {
+      const swValid = groupedSw - swFp;
+      const expectedPct = formatPercent(data.counts.sharedKeys, swValid);
+      if (swValid > 0 && data.coverage?.percentage?.value !== expectedPct) {
+        errors.push(
+          `coverage.percentage.value (${data.coverage?.percentage?.value}) must equal Equivalent/SwaggerValid = ${expectedPct}.`,
+        );
+      }
+      if (swValid === 0 && data.coverage?.percentage?.value !== null) {
+        errors.push(`coverage.percentage.value must be null (N/A) when swaggerValid is 0.`);
+      }
+    }
   }
   return { ok: errors.length === 0, errors };
 }
@@ -301,7 +358,7 @@ export function renderMigrationReport(data) {
     "",
     "## Why diagnostic counts differ",
     "",
-    `Supporting observations below are grouped by ${data.population.groupingKey} before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.`,
+    `Supporting observations below use grouped cases (keyed by ${data.population.groupingKey}) for all rows except Raw diagnostics, combining duplicate warnings at the same root target into one effective violation.`,
     "",
     "| Comparison | Swagger | TypeSpec | Explanation |",
     "| --- | ---: | ---: | --- |",

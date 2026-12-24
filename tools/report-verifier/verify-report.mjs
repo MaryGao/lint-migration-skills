@@ -209,6 +209,10 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
   }
 
   // 4. Check Coverage table (exact 5 columns, 1 data row, every cell linked)
+  let covSwValid = null;
+  let covTsValid = null;
+  let covPct = null;
+  let covImpacted = null;
   if (byHeading["Coverage"]) {
     const table = parseFirstTable(byHeading["Coverage"]);
     if (!table) {
@@ -229,8 +233,10 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
       if (table.rows.length !== 1) {
         errors.push(`## Coverage table must have exactly 1 data row, found ${table.rows.length}.`);
       } else {
+        const parsedCells = [];
         for (let i = 0; i < 5; i++) {
           const parsed = parseCountCell(table.rows[0][i] ?? "");
+          parsedCells.push(parsed);
           if (!parsed) {
             errors.push(`## Coverage column '${expectedHeaders[i]}' has unparseable value '${table.rows[0][i]}'.`);
           } else if (!parsed.linked) {
@@ -239,6 +245,16 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
             );
           }
         }
+        if (parsedCells[0]?.kind === "number") covSwValid = parsedCells[0].value;
+        else errors.push("## Coverage 'Swagger valid grouped findings' must be a number (not N/A).");
+        if (parsedCells[1]?.kind === "number") covTsValid = parsedCells[1].value;
+        else errors.push("## Coverage 'TypeSpec valid grouped findings' must be a number (not N/A).");
+        if (parsedCells[2]?.kind === "percent") covPct = parsedCells[2].value;
+        else if (covSwValid !== null && covSwValid > 0) {
+          errors.push("## Coverage 'Percentage' must be a percentage (not N/A) when Swagger valid grouped findings > 0.");
+        }
+        if (parsedCells[3]?.kind === "number") covImpacted = parsedCells[3].value;
+        else errors.push("## Coverage 'TypeSpec impacted projects' must be a number (not N/A).");
       }
     }
   }
@@ -372,10 +388,20 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           }
         }
 
+        const eqSwParsed = parseCountCell(rowByName["Equivalent cases"][1]);
+        const eqTsParsed = parseCountCell(rowByName["Equivalent cases"][2]);
+        const swFpVal = parseCountCell(rowByName["Swagger False positives"][1])?.value ?? null;
+        const tsFpVal = parseCountCell(rowByName["TypeSpec False Positives"][2])?.value ?? null;
         const grpSw = parseCountCell(rowByName["Grouped cases (all observations)"][1])?.value ?? null;
         const grpTs = parseCountCell(rowByName["Grouped cases (all observations)"][2])?.value ?? null;
         rawSw = parseCountCell(rowByName["Raw diagnostics"][1])?.value ?? null;
         rawTs = parseCountCell(rowByName["Raw diagnostics"][2])?.value ?? null;
+
+        if (eqSwParsed?.kind !== "number" || eqTsParsed?.kind !== "number") {
+          errors.push("## Why diagnostic counts differ 'Equivalent cases' must be numeric (not N/A).");
+        } else if (eqSwParsed.value !== eqTsParsed.value) {
+          errors.push(`Equivalent cases must match across columns (${eqSwParsed.value} vs ${eqTsParsed.value}).`);
+        }
 
         if (introShared !== null && dispSwTotal !== null && grpSw !== null && grpSw !== introShared + dispSwTotal) {
           errors.push(
@@ -386,6 +412,30 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           errors.push(
             `Grouped TypeSpec cases (${grpTs}) != shared (${introShared}) + TypeSpec-only (${dispTsTotal}).`,
           );
+        }
+        if (covSwValid !== null && grpSw !== null && swFpVal !== null && covSwValid !== grpSw - swFpVal) {
+          errors.push(
+            `Coverage Swagger valid (${covSwValid}) != Grouped Swagger (${grpSw}) - Swagger FP (${swFpVal}).`,
+          );
+        }
+        if (covTsValid !== null && grpTs !== null && tsFpVal !== null && covTsValid !== grpTs - tsFpVal) {
+          errors.push(
+            `Coverage TypeSpec valid (${covTsValid}) != Grouped TypeSpec (${grpTs}) - TypeSpec FP (${tsFpVal}).`,
+          );
+        }
+        if (covImpacted !== null && grpTs !== null && grpTs > 0 && covImpacted <= 0) {
+          errors.push(`Coverage TypeSpec impacted projects (${covImpacted}) must be > 0 when Grouped TypeSpec (${grpTs}) > 0.`);
+        }
+        if (
+          covPct !== null &&
+          covSwValid !== null &&
+          covSwValid > 0 &&
+          eqSwParsed?.kind === "number"
+        ) {
+          const expectedPct = Math.round((eqSwParsed.value / covSwValid) * 1000) / 10;
+          if (Math.abs(covPct - expectedPct) > 0.11) {
+            errors.push(`Coverage Percentage (${covPct}%) != Equivalent (${eqSwParsed.value}) / Swagger valid (${covSwValid}) = ${expectedPct}%.`);
+          }
         }
       }
     }

@@ -68,27 +68,30 @@ Include one **5-column, 1-data-row** summary table (every cell linked to `#notes
 ```markdown
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [N or N/A](#notes) | [N or N/A](#notes) | [P% or N/A](#notes) | [N](#notes) | [N](#notes) |
+| [N](#notes) | [N](#notes) | [P%](#notes) | [N](#notes) | [N](#notes) |
 ```
 
-- `Swagger valid grouped findings` / `TypeSpec valid grouped findings`: confirmed complete valid grouped totals, or `N/A` if shared-key validity, matching, or suppression comparability is incomplete.
-- `Percentage`: proposed Swagger baseline recall (`M / (M + S) × 100`), or `N/A` if unresolved or denominator is `0`.
-- `TypeSpec impacted projects`: distinct projects emitting at least one observed TypeSpec diagnostic (including false positives; `0` if none).
-- `TypeSpec spec files`: unique assessed TypeSpec (`.tsp`) input files across the assessed population.
+- Run **both** Swagger (README suppressions off) and TypeSpec (target-rule `#suppress` bypassed in memory without editing the specs checkout) so every rule reports real unsuppressed findings, real impacted projects, and real recall — never `0` impacted projects or `N/A` caused by inline suppressions.
+- **Grouped concept everywhere except `Raw diagnostics`:** combine duplicate raw diagnostics pointing to the same root place/violation into **1 grouped case**.
+- `Swagger valid grouped findings` = `Grouped Swagger - Swagger False positives`.
+- `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives`.
+- `Percentage` = `Equivalent cases / Swagger valid grouped findings × 100` (Swagger baseline recall; `N/A` only when `Swagger valid grouped findings = 0`).
+- `TypeSpec impacted projects`: distinct projects emitting at least one unsuppressed TypeSpec finding for this rule (must be `> 0` whenever TypeSpec has findings).
+- `TypeSpec spec files`: unique assessed TypeSpec (`.tsp`) input files across all assessed projects (distinguish impacted diagnostic-source `.tsp` files and bypassed `#suppress` counts in `Notes`).
 
 ### 4. `## Why diagnostic counts differ`
 
-Include the 4-column comparison table with **these exact 7 rows in this exact order**:
+Include the 4-column comparison table with **these exact 7 rows in this exact order** (first 6 rows use grouped cases; only `Raw diagnostics` uses raw occurrences):
 
 ```markdown
 | Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
-| Equivalent cases | [N or N/A](#notes) | [N or N/A](#notes) | Plain-English explanation of verified equivalence or why it is N/A. |
-| Swagger False positives | [N](cases.md#swagger-only-false-positives) | - | Linked confirmed Swagger false positives (label `(known subtotal)` if partial). |
-| TypeSpec False Positives | - | [N](cases.md#...) | Linked confirmed TypeSpec false positives (label `(known subtotal)` if partial). |
-| Functional issues | [N (observed)](#one-sided-cases) | [N (observed)](#one-sided-cases) | Linked rule, platform/versioning, and spec-authoring observations (not validity totals). |
-| TypeSpec Improvements | - | [N](cases.md#typespec-only-valid-findings) | Linked confirmed valid extra coverage or intentional broader checks. |
-| Grouped cases (all observations) | [S + SO](cases.md) | [S + TO](cases.md) | Grouping key and `shared + one-sided` breakdown on each side. |
+| Equivalent cases | [S](cases.md#shared-cases) | [S](cases.md#shared-cases) | Grouped cases reported by both TypeSpec and Swagger. |
+| Swagger False positives | [SW_FP](cases.md#swagger-only-false-positives) | - | Linked confirmed Swagger false positives (grouped). |
+| TypeSpec False Positives | - | [TS_FP](cases.md#...) | Linked confirmed TypeSpec false positives (grouped). |
+| Functional issues | [SW_FUNC](#one-sided-cases) | [TS_FUNC](#one-sided-cases) | Linked rule, platform/versioning, and spec-authoring observations (grouped). |
+| TypeSpec Improvements | - | [TS_IMP](cases.md#typespec-only-valid-findings) | Linked confirmed valid extra coverage or intentional broader checks (grouped). |
+| Grouped cases (all observations) | [S + SO](cases.md) | [S + TO](cases.md) | Grouping key and `Equivalent + one-sided` breakdown on each side. |
 | Raw diagnostics | [R_s](#notes) | [R_t](#notes) | Plain-English explanation of why raw warning counts differ from grouped cases. |
 ```
 
