@@ -67,7 +67,7 @@ Fixes #<issue>
 | ... | ... | ... | ... |
 ```
 
-2. **Full post-fix validation rerun (required):** Do not stop at a targeted replay of only the affected services. Rerun the **full TypeSpec population** on the fixed build (reusing hash-verified Swagger receipts when Swagger inputs did not change), diff all projects against the pre-fix baseline to verify **zero regressions** and confirm the rule issue cases are eliminated, update `data.json` and `cases.md`, re-render `migration.md` with `render-report.mjs`, verify with `verify-report.mjs`, publish the post-fix report, and link that verified immutable URL in both the fix PR description and the coverage tracking issue.
+2. **Full post-fix validation rerun (required):** Do not stop at a targeted replay of only the affected services. Rerun the **full TypeSpec population** on the fixed build (reusing hash-verified Swagger receipts when Swagger inputs did not change), diff all projects against the pre-fix baseline to verify **zero regressions** and confirm the rule issue cases are eliminated, record the follow-up fix PR in `scope.followUpFixPrs` in `data.json` (rendered as `- **Follow-up Fix PR:**` in `## Scope`) while keeping the report an idempotent snapshot of the current run, update `cases.md`, re-render `migration.md` with `render-report.mjs`, verify with `verify-report.mjs`, publish the post-fix report, and link that verified immutable URL in both the fix PR description and the coverage tracking issue.
 
 ## Own the checks
 

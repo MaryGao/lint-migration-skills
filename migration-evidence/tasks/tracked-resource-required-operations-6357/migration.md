@@ -7,6 +7,7 @@
 - **Swagger rules:** [`TrackedResourcesMustHavePut`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-resources-must-have-put.md), [`TrackedResourcePatchOperation`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-resource-patch-operation.md).
 - **TypeSpec rule:** [`tracked-resource-required-operations`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/tracked-resource-required-operations.md).
 - **Implementation PR:** [Azure/typespec-azure#6188](https://github.com/Azure/typespec-azure/pull/6188)
+- **Follow-up Fix PR:** [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386)
 - **Enablement PR:** [Azure/azure-rest-api-specs#49042](https://github.com/Azure/azure-rest-api-specs/pull/49042)
 
 ## Coverage

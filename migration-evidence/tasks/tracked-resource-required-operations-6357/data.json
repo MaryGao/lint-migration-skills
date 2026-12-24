@@ -31,6 +31,12 @@
       "label": "Azure/typespec-azure#6188",
       "url": "https://github.com/Azure/typespec-azure/pull/6188"
     },
+    "followUpFixPrs": [
+      {
+        "label": "Azure/typespec-azure#6386",
+        "url": "https://github.com/Azure/typespec-azure/pull/6386"
+      }
+    ],
     "enablementPr": {
       "label": "Azure/azure-rest-api-specs#49042",
       "url": "https://github.com/Azure/azure-rest-api-specs/pull/49042"

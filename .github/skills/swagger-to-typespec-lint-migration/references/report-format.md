@@ -53,11 +53,12 @@ Use the unqualified TypeSpec rule name in backticks (for example, `# Migration r
 
 ### 2. `## Scope`
 
-Start with the italic shared-glossary sentence linking to `report-authoring/GUIDANCE.md#terminology`, followed by **4 concise bullets**:
+Start with the italic shared-glossary sentence linking to `report-authoring/GUIDANCE.md#terminology`, followed by concise bullets:
 
 - `**Swagger rules:**` clickable rule name/code links to pinned human-readable rule documentation.
 - `**TypeSpec rule:**` clickable TypeSpec rule name link to pinned human-readable rule documentation.
-- `**Implementation PR:**` link **only** to the implementation PR (never a coverage tracking issue); leave empty when none exists.
+- `**Implementation PR:**` link **only** to the implementation PR (or initial pre-split import commit, never a coverage tracking issue); leave empty when none exists.
+- `**Follow-up Fix PR:**` *(optional — include only when the rule has follow-up fix PRs)* link **only** to follow-up fix PR(s) (`scope.followUpFixPrs`).
 - `**Enablement PR:**` link **only** to the specs enablement PR; leave empty when none exists.
 
 Put activation state, coverage tracking issue, and population/release qualifications in `## Notes`.
@@ -155,6 +156,7 @@ Each report folder stores one `data.json` file alongside `cases.md` and `migrati
     ],
     "typespecRule": { "name": "rule-name", "docUrl": "https://...", "sourceUrl": "https://..." },
     "implementationPr": { "label": "Azure/typespec-azure#6258", "url": "https://..." },
+    "followUpFixPrs": [],
     "enablementPr": { "label": "Azure/azure-rest-api-specs#49041", "url": "https://..." }
   },
   "population": {

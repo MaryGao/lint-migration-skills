@@ -36,10 +36,11 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 
 ## Presentation rules
 
-- **Scope:** Start with the italic sentence: `*If any terminology in this report is unfamiliar, refer to the [shared glossary](...) for definitions.*` pointing to the [Terminology section](#terminology) below. Include exactly four bullets:
+- **Scope:** Start with the italic sentence: `*If any terminology in this report is unfamiliar, refer to the [shared glossary](...) for definitions.*` pointing to the [Terminology section](#terminology) below. Include these bullets:
   - `Swagger rules:` clickable rule names/codes linking to their rule documentation.
   - `TypeSpec rule:` clickable TypeSpec rule name linking to its rule documentation.
-  - `Implementation PR:` link **only** to the implementation PR (never a tracking issue), or leave empty if none exists.
+  - `Implementation PR:` link **only** to the implementation PR (or initial pre-split import commit), never a tracking issue.
+  - `Follow-up Fix PR:` *(include only when the rule has follow-up fix PRs)* link **only** to the follow-up fix PR(s), never a tracking issue.
   - `Enablement PR:` link **only** to the specs enablement PR, or leave empty if none exists. Put activation/release details in `Notes`.
 - **Coverage:** One 5-column table, one data row: `Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files`. Link every cell to `#notes` or its `cases.md` anchor. Report complete grouped numbers (never `N/A` for assessed full runs unless `Swagger valid grouped findings = 0`). Count distinct projects with observed unsuppressed TypeSpec diagnostics for `TypeSpec impacted projects` and distinct **impacted** TypeSpec (`.tsp`) files containing those diagnostics for `TypeSpec spec files` (put total assessed projects/files as denominators in `Notes`).
 - **Why diagnostic counts differ:** Preserve a detailed 4-column comparison table (`Comparison | Swagger | TypeSpec | Explanation`) with **exactly these 7 rows in this exact order**:
@@ -86,7 +87,8 @@ Define each report's exact grouping key and population in `Notes`. These shared 
 
 | Term | Meaning |
 | --- | --- |
-| Implementation PR | The pull request that implements the TypeSpec rule in `Azure/typespec-azure`. |
+| Implementation PR | The pull request that implements the TypeSpec rule in `Azure/typespec-azure` (or its initial pre-split import commit). |
+| Follow-up Fix PR | Optional pull request(s) fixing rule bugs after initial implementation (shown in `Scope` only when present). |
 | Enablement PR | The pull request that turns the rule on in `Azure/azure-rest-api-specs` (blank if not yet opened or already enabled by default). |
 | Population | The pinned set of Azure service specs checked by both linters, with excluded or unassessed inputs noted separately. |
 | TypeSpec impacted projects | Distinct TypeSpec service projects that emitted at least one observed diagnostic for this rule (including any false positives). |

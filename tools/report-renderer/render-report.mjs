@@ -109,6 +109,17 @@ export function validateReportData(data) {
       `scope.implementationPr must link to a PR (/pull/N) or initial import commit (/commit/SHA), found: ${data.scope.implementationPr.url}`,
     );
   }
+  if (data.scope?.followUpFixPrs !== undefined) {
+    if (!Array.isArray(data.scope.followUpFixPrs)) {
+      errors.push("scope.followUpFixPrs must be an array when provided.");
+    } else {
+      for (const pr of data.scope.followUpFixPrs) {
+        if (!pr?.label || !pr?.url || !/\/pull\/\d+/.test(pr.url)) {
+          errors.push(`scope.followUpFixPrs entry must have 'label' and a PR 'url' (/pull/N): ${JSON.stringify(pr)}`);
+        }
+      }
+    }
+  }
   if (data.scope?.enablementPr?.url && !/\/pull\/\d+/.test(data.scope.enablementPr.url)) {
     errors.push(`scope.enablementPr must link to a PR (/pull/N), found: ${data.scope.enablementPr.url}`);
   }
@@ -309,6 +320,8 @@ export function renderMigrationReport(data) {
   const implPrText = data.scope.implementationPr
     ? `[${data.scope.implementationPr.label}](${data.scope.implementationPr.url})`
     : "";
+  const followUpFixPrs = data.scope.followUpFixPrs ?? [];
+  const followUpPrText = followUpFixPrs.map((pr) => `[${pr.label}](${pr.url})`).join(", ");
   const enablePrText = data.scope.enablementPr
     ? `[${data.scope.enablementPr.label}](${data.scope.enablementPr.url})`
     : "";
@@ -433,6 +446,7 @@ export function renderMigrationReport(data) {
     `- **Swagger rules:** ${swaggerRulesText}.`,
     `- **TypeSpec rule:** ${typespecRuleText}.`,
     implPrText ? `- **Implementation PR:** ${implPrText}` : "- **Implementation PR:**",
+    ...(followUpPrText ? [`- **Follow-up Fix PR:** ${followUpPrText}`] : []),
     enablePrText ? `- **Enablement PR:** ${enablePrText}` : "- **Enablement PR:**",
     "",
     "## Coverage",
@@ -496,6 +510,10 @@ export function renderEvidenceIndex(entries) {
     const impl = data.scope.implementationPr
       ? `[${data.scope.implementationPr.label}](${data.scope.implementationPr.url})`
       : "-";
+    const followUps = (data.scope.followUpFixPrs ?? [])
+      .map((pr) => `[${pr.label}](${pr.url})`)
+      .join(", ");
+    const implCol = followUps ? `${impl}; fix: ${followUps}` : impl;
     const enable = data.scope.enablementPr
       ? `[${data.scope.enablementPr.label}](${data.scope.enablementPr.url})`
       : "-";
@@ -514,7 +532,7 @@ export function renderEvidenceIndex(entries) {
     const impacted = formatNumber(data.coverage.impactedProjects?.value ?? 0);
     const specFiles = formatNumber(data.coverage.specFiles?.value ?? 0);
     const files = `[cases](tasks/${dir}/cases.md) · [data](tasks/${dir}/data.json)`;
-    return `| ${ruleLink} | ${tracking} | ${impl} | ${enable} | ${swValid} | ${tsValid} | ${pct} | ${impacted} | ${specFiles} | ${files} |`;
+    return `| ${ruleLink} | ${tracking} | ${implCol} | ${enable} | ${swValid} | ${tsValid} | ${pct} | ${impacted} | ${specFiles} | ${files} |`;
   });
 
   return [

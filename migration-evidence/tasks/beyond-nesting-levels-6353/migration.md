@@ -6,7 +6,8 @@
 
 - **Swagger rules:** [`TrackedResourceBeyondsThirdLevel`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-resource-beyond-thrid-level.md).
 - **TypeSpec rule:** [`beyond-nesting-levels`](https://github.com/MaryGao/typespec-azure-paging/blob/3f844ca9f/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.md).
-- **Implementation PR:** [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)
+- **Implementation PR:** [Azure/typespec-azure@8b8d7c05 (initial pre-split import)](https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652)
+- **Follow-up Fix PR:** [Azure/typespec-azure#6507](https://github.com/Azure/typespec-azure/pull/6507)
 - **Enablement PR:** [Azure/azure-rest-api-specs#29193](https://github.com/Azure/azure-rest-api-specs/pull/29193)
 
 ## Coverage

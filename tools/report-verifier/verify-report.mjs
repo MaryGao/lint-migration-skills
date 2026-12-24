@@ -202,6 +202,7 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
     const swBullet = findBullet("Swagger rules");
     const tsBullet = findBullet("TypeSpec rule");
     const implBullet = findBullet("Implementation PR");
+    const followUpBullet = findBullet("Follow-up Fix PR");
     const enBullet = findBullet("Enablement PR");
     if (!swBullet) errors.push("## Scope is missing '- **Swagger rules:**' bullet.");
     else if (!/\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(swBullet)) {
@@ -214,6 +215,11 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
     if (!implBullet) errors.push("## Scope is missing '- **Implementation PR:**' bullet.");
     else if (/\/issues\/\d+/.test(implBullet)) {
       errors.push("## Scope 'Implementation PR' must contain only an implementation PR link, never a tracking issue.");
+    }
+    if (followUpBullet) {
+      if (/\/issues\/\d+/.test(followUpBullet) || !/\/pull\/\d+/.test(followUpBullet)) {
+        errors.push("## Scope 'Follow-up Fix PR' must contain only PR link(s) (/pull/N), never a tracking issue.");
+      }
     }
     if (!enBullet) errors.push("## Scope is missing '- **Enablement PR:**' bullet.");
     else if (/\/issues\/\d+/.test(enBullet)) {

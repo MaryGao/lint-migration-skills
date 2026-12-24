@@ -22,9 +22,15 @@
       "sourceUrl": "https://github.com/MaryGao/typespec-azure-paging/blob/3f844ca9f/packages/typespec-azure-resource-manager/src/rules/beyond-nesting-levels.ts"
     },
     "implementationPr": {
-      "label": "Azure/typespec-azure#6507",
-      "url": "https://github.com/Azure/typespec-azure/pull/6507"
+      "label": "Azure/typespec-azure@8b8d7c05 (initial pre-split import)",
+      "url": "https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652"
     },
+    "followUpFixPrs": [
+      {
+        "label": "Azure/typespec-azure#6507",
+        "url": "https://github.com/Azure/typespec-azure/pull/6507"
+      }
+    ],
     "enablementPr": {
       "label": "Azure/azure-rest-api-specs#29193",
       "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"

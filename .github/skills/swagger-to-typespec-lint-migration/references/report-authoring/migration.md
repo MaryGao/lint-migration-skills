@@ -7,6 +7,7 @@
 - **Swagger rules:** [{{ORIGINAL_RULE_NAMES_AND_CODES}}]({{PINNED_SWAGGER_DOC_URL}}).
 - **TypeSpec rule:** [{{TYPESPEC_RULE}}]({{PINNED_TYPESPEC_DOC_URL}}).
 - **Implementation PR:** [{{IMPLEMENTATION_OWNER_REPO_NUMBER}}]({{IMPLEMENTATION_PR_URL}})
+- **Follow-up Fix PR:** [{{FOLLOW_UP_FIX_OWNER_REPO_NUMBER}}]({{FOLLOW_UP_FIX_PR_URL}}) *(include only if the rule has follow-up fix PRs)*
 - **Enablement PR:** {{ENABLEMENT_PR_LINK_OR_EMPTY}}
 
 ## Coverage
