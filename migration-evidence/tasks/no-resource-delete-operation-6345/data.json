@@ -225,7 +225,7 @@
             "typespecAnchor": null
           },
           {
-            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "label": "API version difference: older legacy `Logic` (`2019-05-01`) Swagger version not present in TypeSpec",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",

@@ -108,7 +108,7 @@
       "swaggerLink": "#one-sided-cases",
       "typespec": 5,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Swagger-only: [17 version/legacy-surface gaps](cases.md#swagger-only-platform-policy-gaps) (2 preview/version differences + [15 legacy `Logic` resources](cases.md#swagger-only-valid-findings), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [6 unregistered legacy resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [5 version-difference cases](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); the 32 TypeSpec false-positive binding cases are counted in `TypeSpec False Positives` above."
+      "explanation": "Swagger-only: [17 API version differences](cases.md#swagger-only-platform-policy-gaps) (2 preview/version differences + [15 older legacy `Logic` API version resources](cases.md#swagger-only-valid-findings), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [6 unregistered legacy resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [5 version-difference cases](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); the 32 TypeSpec false-positive binding cases are counted in `TypeSpec False Positives` above."
     },
     "typespecImprovements": {
       "typespec": 17,
@@ -221,7 +221,7 @@
             "typespecAnchor": "typespec-only-platform-policy-gaps"
           },
           {
-            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "label": "API version difference: older legacy `Logic` (`2019-05-01`) Swagger version not present in TypeSpec",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",

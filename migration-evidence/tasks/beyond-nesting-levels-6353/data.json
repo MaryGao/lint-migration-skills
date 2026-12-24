@@ -96,7 +96,7 @@
       "swagger": 6,
       "swaggerLink": "#one-sided-cases",
       "typespec": 0,
-      "explanation": "[4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) on deep custom/legacy routes plus [2 older legacy `Logic` Swagger resources](cases.md#unpaired-legacy-logic-swagger-resources) absent from TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
+      "explanation": "[4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) on deep custom/legacy routes plus [2 API version differences](cases.md#unpaired-legacy-logic-swagger-resources) (older legacy `Logic` `2019-05-01` Swagger version absent from TypeSpec, [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
     },
     "typespecImprovements": {
       "typespec": 2,
@@ -171,7 +171,7 @@
         "typespecAnchor": null,
         "subrows": [
           {
-            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "label": "API version difference: older legacy `Logic` (`2019-05-01`) Swagger version not present in TypeSpec",
             "issues": [
               {
                 "label": "Azure/typespec-azure#5875",

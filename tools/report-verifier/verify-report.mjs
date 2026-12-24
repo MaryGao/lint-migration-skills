@@ -359,6 +359,9 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
         ) {
           errors.push(`## One-sided cases tracked sub-row '${label}' under '${currentParent}' must include a clickable GitHub issue link.`);
         }
+        if (isSub && /issues\/5875\b/.test(label) && !/\bversion/i.test(label)) {
+          errors.push(`## One-sided cases version-caused sub-row '${label}' (#5875) must explicitly mention 'version'.`);
+        }
       }
       for (const [parentName, sums] of subSums.entries()) {
         const expected = oneSidedByParent.get(parentName);
@@ -404,8 +407,11 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           errors.push("TypeSpec Improvements Swagger column must be '-'.");
         }
 
-        // Check every non-zero or N/A cell is linked
+        // Check every non-zero or N/A cell is linked; version-caused rows (#5875) must mention "version"
         for (const row of table.rows) {
+          if (/issues\/5875\b/.test(row[3] ?? "") && !/\bversion/i.test(row[3] ?? "")) {
+            errors.push(`## Why diagnostic counts differ row '${row[0]}' cites #5875 without explicitly mentioning 'version'.`);
+          }
           for (const colIdx of [1, 2]) {
             const parsed = parseCountCell(row[colIdx] ?? "");
             if (!parsed) {

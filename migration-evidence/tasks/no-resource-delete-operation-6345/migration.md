@@ -48,7 +48,7 @@ Grouping warnings by `(project, model)` produces **60 Swagger-only** and **114 T
 | **TypeSpec platform / policy gap** | **[41](cases.md#swagger-only-platform-and-policy-gaps)** | 0 |
 | &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks one selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#swagger-only-platform-and-policy-gaps) | 0 |
 | &nbsp;&nbsp;↳ Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately) ([Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) | [36](cases.md#read-only-resources-without-put-intentionally-excluded-by-typespec) | 0 |
-| &nbsp;&nbsp;↳ Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [3](cases.md#unpaired-legacy-logic-swagger-resources) | 0 |
+| &nbsp;&nbsp;↳ API version difference: older legacy `Logic` (`2019-05-01`) Swagger version not present in TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [3](cases.md#unpaired-legacy-logic-swagger-resources) | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[1](cases.md#swagger-only-spec-authoring)** | 0 |
 | &nbsp;&nbsp;↳ Real Azure resource (confirmed in Bicep) left unregistered via a legacy base model ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [1](cases.md#swagger-only-spec-authoring) | 0 |
 | **TypeSpec Improvements** | 0 | **[109](cases.md#typespec-only-valid-findings)** |
