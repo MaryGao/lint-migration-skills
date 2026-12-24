@@ -25,6 +25,12 @@
       "label": "Azure/typespec-azure@8b8d7c05 (initial pre-split import)",
       "url": "https://github.com/Azure/typespec-azure/commit/8b8d7c05f168d9305a09691c4fedcb88f4a57652"
     },
+    "followUpFixPrs": [
+      {
+        "label": "Azure/typespec-azure#6514",
+        "url": "https://github.com/Azure/typespec-azure/pull/6514"
+      }
+    ],
     "enablementPr": {
       "label": "Azure/azure-rest-api-specs#29193",
       "url": "https://github.com/Azure/azure-rest-api-specs/pull/29193"
@@ -94,7 +100,7 @@
       "swagger": 74,
       "swaggerLink": "cases.md#swagger-only-rule-issues",
       "typespec": 0,
-      "explanation": "[74 confirmed TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)): 24 dropped when using standard name-parameter helpers, 25 skipped on custom or generic resource models, and 25 skipped on operation-level or singleton routes."
+      "explanation": "[73 confirmed TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919), fix in [Azure/typespec-azure#6514](https://github.com/Azure/typespec-azure/pull/6514)): 24 dropped when using standard name-parameter helpers, 25 skipped on custom or generic resource models, and 24 skipped on operation-level or singleton routes; plus [1 intentional regex scope difference](cases.md#swagger-only-intentional-regex-scope-difference) (`privatedns` `aLL` matches `/^[a-z][a-zA-Z0-9-]+$/`)."
     },
     "typespecImprovements": {
       "typespec": 0,
@@ -132,7 +138,7 @@
       },
       {
         "key": "ruleIssue",
-        "swagger": 74,
+        "swagger": 73,
         "swaggerAnchor": "swagger-only-rule-issues",
         "typespec": 0,
         "typespecAnchor": null,
@@ -175,7 +181,7 @@
                 "url": "https://github.com/Azure/typespec-azure/issues/6396"
               }
             ],
-            "swagger": 25,
+            "swagger": 24,
             "swaggerAnchor": "typespec-rule-issue-operation-level-and-singleton-segments-unchecked",
             "typespec": 0,
             "typespecAnchor": null
@@ -184,11 +190,25 @@
       },
       {
         "key": "platformGap",
-        "swagger": 0,
-        "swaggerAnchor": null,
+        "swagger": 1,
+        "swaggerAnchor": "swagger-only-intentional-regex-scope-difference",
         "typespec": 0,
         "typespecAnchor": null,
-        "subrows": []
+        "subrows": [
+          {
+            "label": "Intentional regex scope difference: `@action(\"ALL\")` emits `aLL`, which matches `/^[a-z][a-zA-Z0-9-]+$/` (rejecting consecutive uppercase would false-positive on valid ARM acronyms like `publicIPAddresses`)",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#6352",
+                "url": "https://github.com/Azure/typespec-azure/issues/6352"
+              }
+            ],
+            "swagger": 1,
+            "swaggerAnchor": "swagger-only-intentional-regex-scope-difference",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
       },
       {
         "key": "specAuthoring",
