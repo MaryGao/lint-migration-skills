@@ -77,7 +77,7 @@ Include one **5-column, 1-data-row** summary table (every cell linked to `#notes
 - `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives` (strictly excludes TypeSpec false positives).
 - `Percentage` = `TypeSpec valid grouped findings / Swagger valid grouped findings × 100` (`N/A` only when `Swagger valid grouped findings = 0`).
 - `TypeSpec impacted projects`: distinct projects emitting at least one unsuppressed TypeSpec finding for this rule (must be `> 0` whenever TypeSpec has findings).
-- `TypeSpec spec files`: unique assessed TypeSpec (`.tsp`) input files across all assessed projects (distinguish impacted diagnostic-source `.tsp` files and bypassed `#suppress` counts in `Notes`).
+- `TypeSpec spec files`: distinct **impacted** TypeSpec (`.tsp`) files containing at least one unsuppressed finding for this rule (not all referenced/assessed `.tsp` files; report the full assessed file count and bypassed `#suppress` counts in `Notes`).
 
 ### 4. `## Why diagnostic counts differ`
 
@@ -165,7 +165,7 @@ Each report folder stores one `data.json` file alongside `cases.md` and `migrati
     "typespecValid": { "value": null, "link": "#notes" },
     "percentage": { "value": null, "link": "#notes" },
     "impactedProjects": { "value": 73, "link": "#notes" },
-    "specFiles": { "value": 5034, "link": "#notes" }
+    "specFiles": { "value": 189, "link": "#notes" }
   },
   "counts": {
     "rawSwagger": 82,

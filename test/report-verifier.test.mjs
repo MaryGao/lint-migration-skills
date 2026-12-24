@@ -50,7 +50,7 @@ const sampleData = {
     typespecValid: { value: 2, link: "#notes" },
     percentage: { value: "100%", link: "#notes" },
     impactedProjects: { value: 2, link: "#notes" },
-    specFiles: { value: 5034, link: "#notes" },
+    specFiles: { value: 2, link: "#notes" },
   },
   counts: {
     rawSwagger: 3,

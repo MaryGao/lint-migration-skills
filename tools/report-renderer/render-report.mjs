@@ -193,6 +193,14 @@ export function validateReportData(data) {
         `coverage.impactedProjects.value (${data.coverage?.impactedProjects?.value}) must be > 0 when Grouped TypeSpec (${groupedTs}) > 0.`,
       );
     }
+    if (
+      typeof data.population?.diagnosticSourceFiles === "number" &&
+      data.coverage?.specFiles?.value !== data.population.diagnosticSourceFiles
+    ) {
+      errors.push(
+        `coverage.specFiles.value (${data.coverage?.specFiles?.value}) must equal impacted TypeSpec files population.diagnosticSourceFiles (${data.population.diagnosticSourceFiles}), not total assessed/referenced files.`,
+      );
+    }
     if (typeof swFp === "number" && typeof tsFp === "number") {
       const swValid = groupedSw - swFp;
       const tsValid = groupedTs - tsFp;

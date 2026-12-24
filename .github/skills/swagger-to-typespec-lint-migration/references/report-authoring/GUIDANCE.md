@@ -30,7 +30,7 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
    - `TypeSpec valid grouped findings` = `Grouped TypeSpec - TypeSpec False Positives` (**never** includes TypeSpec false positives)
    - `Percentage` = `TypeSpec valid grouped findings / Swagger valid grouped findings × 100` (`# of TypeSpec valid / # of Swagger valid × 100`; use `N/A` **only** when `Swagger valid grouped findings = 0`)
    - `TypeSpec impacted projects` = distinct TypeSpec projects with at least 1 unsuppressed finding for the rule (never `0` when TypeSpec has findings)
-   - `TypeSpec spec files` = unique assessed TypeSpec (`.tsp`) input files across all assessed projects (distinguish impacted diagnostic-source `.tsp` files in `Notes`)
+   - `TypeSpec spec files` = distinct **impacted** TypeSpec (`.tsp`) files that contain at least 1 unsuppressed finding for the rule (not all referenced/assessed `.tsp` files in the repo; state the full assessed file count as the denominator in `Notes`)
 
 ## Presentation rules
 
@@ -39,7 +39,7 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
   - `TypeSpec rule:` clickable TypeSpec rule name linking to its rule documentation.
   - `Implementation PR:` link **only** to the implementation PR (never a tracking issue), or leave empty if none exists.
   - `Enablement PR:` link **only** to the specs enablement PR, or leave empty if none exists. Put activation/release details in `Notes`.
-- **Coverage:** One 5-column table, one data row: `Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files`. Link every cell to `#notes` or its `cases.md` anchor. Report complete grouped numbers (never `N/A` for assessed full runs unless `Swagger valid grouped findings = 0`). Count distinct projects with observed unsuppressed TypeSpec diagnostics for `TypeSpec impacted projects` and unique assessed TypeSpec input files for `TypeSpec spec files`.
+- **Coverage:** One 5-column table, one data row: `Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files`. Link every cell to `#notes` or its `cases.md` anchor. Report complete grouped numbers (never `N/A` for assessed full runs unless `Swagger valid grouped findings = 0`). Count distinct projects with observed unsuppressed TypeSpec diagnostics for `TypeSpec impacted projects` and distinct **impacted** TypeSpec (`.tsp`) files containing those diagnostics for `TypeSpec spec files` (put total assessed projects/files as denominators in `Notes`).
 - **Why diagnostic counts differ:** Preserve a detailed 4-column comparison table (`Comparison | Swagger | TypeSpec | Explanation`) with **exactly these 7 rows in this exact order**:
   1. `Equivalent cases` — grouped cases found by **both** TypeSpec and Swagger
   2. `Swagger False positives` (`-` in TypeSpec column) — grouped Swagger false positives
@@ -86,7 +86,7 @@ Define each report's exact grouping key and population in `Notes`. These shared 
 | Enablement PR | The pull request that turns the rule on in `Azure/azure-rest-api-specs` (blank if not yet opened or already enabled by default). |
 | Population | The pinned set of Azure service specs checked by both linters, with excluded or unassessed inputs noted separately. |
 | TypeSpec impacted projects | Distinct TypeSpec service projects that emitted at least one observed diagnostic for this rule (including any false positives). |
-| TypeSpec spec files | Unique TypeSpec (`.tsp`) input files checked across all assessed projects. Files that actually produced diagnostics are noted separately in `Notes`. |
+| TypeSpec spec files | Distinct **impacted** TypeSpec (`.tsp`) files that contain at least one observed diagnostic for this rule (not all referenced/assessed files in the repo; total assessed `.tsp` files are noted in `Notes`). |
 | Raw diagnostic | One individual warning/error emitted before grouping. One issue can emit multiple raw diagnostics across files or paths. |
 | Group / case key | The unit used to combine duplicate warnings into one case (for example, one resource model or one HTTP path per project). |
 | Observed grouped cases | All distinct case keys reported before filtering out false positives or unresolved cases. |

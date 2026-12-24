@@ -213,6 +213,7 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
   let covTsValid = null;
   let covPct = null;
   let covImpacted = null;
+  let covSpecFiles = null;
   if (byHeading["Coverage"]) {
     const table = parseFirstTable(byHeading["Coverage"]);
     if (!table) {
@@ -255,6 +256,8 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
         }
         if (parsedCells[3]?.kind === "number") covImpacted = parsedCells[3].value;
         else errors.push("## Coverage 'TypeSpec impacted projects' must be a number (not N/A).");
+        if (parsedCells[4]?.kind === "number") covSpecFiles = parsedCells[4].value;
+        else errors.push("## Coverage 'TypeSpec spec files' must be a number (not N/A).");
       }
     }
   }
@@ -425,6 +428,14 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
         }
         if (covImpacted !== null && grpTs !== null && grpTs > 0 && covImpacted <= 0) {
           errors.push(`Coverage TypeSpec impacted projects (${covImpacted}) must be > 0 when Grouped TypeSpec (${grpTs}) > 0.`);
+        }
+        if (covSpecFiles !== null && grpTs !== null) {
+          if (grpTs > 0 && covSpecFiles <= 0) {
+            errors.push(`Coverage TypeSpec spec files (${covSpecFiles}) must be > 0 when Grouped TypeSpec (${grpTs}) > 0.`);
+          }
+          if (grpTs === 0 && covSpecFiles !== 0) {
+            errors.push(`Coverage TypeSpec spec files (${covSpecFiles}) must be 0 when Grouped TypeSpec is 0 (count impacted files, not all referenced files).`);
+          }
         }
         if (
           covPct !== null &&

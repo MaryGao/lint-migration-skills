@@ -13,7 +13,7 @@
 
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [{{SWAGGER_VALID_TOTAL_OR_NA}}](#notes) | [{{TYPESPEC_VALID_TOTAL_OR_NA}}](#notes) | [{{PERCENTAGE_OR_NA}}](#notes) | [{{IMPACTED_TYPESPEC_PROJECTS_OR_NA}}](#notes) | [{{ASSESSED_TYPESPEC_INPUT_FILES_OR_NA}}](#notes) |
+| [{{SWAGGER_VALID_TOTAL_OR_NA}}](#notes) | [{{TYPESPEC_VALID_TOTAL_OR_NA}}](#notes) | [{{PERCENTAGE_OR_NA}}](#notes) | [{{IMPACTED_TYPESPEC_PROJECTS_OR_NA}}](#notes) | [{{IMPACTED_TYPESPEC_FILES_OR_NA}}](#notes) |
 
 ## Why diagnostic counts differ
 

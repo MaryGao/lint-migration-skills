@@ -13,7 +13,7 @@
 
 | Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| [189](#notes) | [188](#notes) | [99.5%](#notes) | [48](#notes) | [5,034](#notes) |
+| [189](#notes) | [188](#notes) | [99.5%](#notes) | [48](#notes) | [161](#notes) |
 
 ## Why diagnostic counts differ
 
