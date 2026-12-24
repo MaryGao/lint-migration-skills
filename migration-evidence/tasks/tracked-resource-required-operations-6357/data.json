@@ -104,13 +104,11 @@
       "explanation": "[32 confirmed TypeSpec false positives](cases.md#typespec-only-spec-authoring) caused by spec-authoring bindings where the API already complies: 4 unassociated PUT/PATCH operations where the verb exists ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)) plus 28 non-lifecycle GET sub-routes bound to tracked resources that already define PUT and PATCH on their real instance paths ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)). All 5 previous location-parameter false positives ([Azure/typespec-azure#6380](https://github.com/Azure/typespec-azure/issues/6380)) were fixed in [Azure/typespec-azure#6386](https://github.com/Azure/typespec-azure/pull/6386)."
     },
     "functionalIssues": {
-      "swagger": 8,
-      "swaggerQualifier": "observed",
+      "swagger": 23,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 37,
-      "typespecQualifier": "observed",
+      "typespec": 5,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [2 version-difference cases](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [6 unregistered legacy resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)); TypeSpec-only includes [5 version-difference cases](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [32 spec-authoring cases](cases.md#typespec-only-spec-authoring) (counted as TypeSpec false positives above)."
+      "explanation": "Swagger-only: [17 version/legacy-surface gaps](cases.md#swagger-only-platform-policy-gaps) (2 preview/version differences + [15 legacy `Logic` resources](cases.md#swagger-only-valid-findings), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [6 unregistered legacy resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [5 version-difference cases](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); the 32 TypeSpec false-positive binding cases are counted in `TypeSpec False Positives` above."
     },
     "typespecImprovements": {
       "typespec": 17,
@@ -165,7 +163,7 @@
       },
       {
         "key": "platformGap",
-        "swagger": 2,
+        "swagger": 17,
         "swaggerAnchor": "swagger-only-platform-policy-gaps",
         "typespec": 5,
         "typespecAnchor": "typespec-only-platform-policy-gaps",
@@ -182,6 +180,19 @@
             "swaggerAnchor": "swagger-only-platform-policy-gaps",
             "typespec": 5,
             "typespecAnchor": "typespec-only-platform-policy-gaps"
+          },
+          {
+            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
+            ],
+            "swagger": 15,
+            "swaggerAnchor": "swagger-only-valid-findings",
+            "typespec": 0,
+            "typespecAnchor": null
           }
         ]
       },
@@ -239,19 +250,11 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 15,
-        "swaggerAnchor": "swagger-only-valid-findings",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 17,
         "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
-          {
-            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
-            "issues": [],
-            "swagger": 15,
-            "swaggerAnchor": "swagger-only-valid-findings",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
           {
             "label": "Per-path and per-scope checks on secondary read-only views (approved in [Azure/typespec-azure#6305](https://github.com/Azure/typespec-azure/issues/6305))",
             "issues": [],

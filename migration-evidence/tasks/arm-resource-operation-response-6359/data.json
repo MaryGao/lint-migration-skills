@@ -121,13 +121,11 @@
       "explanation": "[48 confirmed TypeSpec false positives](cases.md#typespec-only-spec-authoring) caused by spec-authoring bindings where the emitted HTTP API complies: 38 non-lifecycle sub-routes bound to parent models ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)), 8 local wrapper models emitting matching Swagger schemas ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)), 1 child certificate PUT bound to parent Vault ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)), and 1 POST action written as a create operation ([Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303))."
     },
     "functionalIssues": {
-      "swagger": 39,
-      "swaggerQualifier": "observed",
+      "swagger": 53,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 69,
-      "typespecQualifier": "observed",
+      "typespec": 21,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [2 resource-discovery misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [25 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [12 spec-authoring gaps](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)); TypeSpec-only includes [21 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [48 spec-authoring cases](cases.md#typespec-only-spec-authoring) (counted as TypeSpec false positives above)."
+      "explanation": "Swagger-only: [2 custom-resource misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [39 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) (24 parent-action lists under [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) + 1 version gap under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [14 scope/deduplication policy differences](cases.md#swagger-only-valid-findings-and-intentional-differences) under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)), and [12 spec-authoring misses](cases.md#swagger-only-spec-authoring). TypeSpec-only: [21 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); the 48 TypeSpec spec-authoring false positives are counted in `TypeSpec False Positives` above."
     },
     "typespecImprovements": {
       "typespec": 35,
@@ -204,7 +202,7 @@
       },
       {
         "key": "platformGap",
-        "swagger": 25,
+        "swagger": 39,
         "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
         "typespec": 21,
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
@@ -234,6 +232,45 @@
             "swaggerAnchor": "declaration-view-vs-version-snapshot-drift",
             "typespec": 21,
             "typespecAnchor": "typespec-only-platform-and-policy-gaps"
+          },
+          {
+            "label": "Non-resource action or provider PUT intentionally outside resource request-body check",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 7,
+            "swaggerAnchor": "non-resource-action-or-provider-put-outside-lifecycle-request-check",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Duplicate secondary warning skipped when the primary response mismatch is already reported",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 4,
+            "swaggerAnchor": "duplicate-nonresourceresponse-suppressed-after-default-failure",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Issue already caught under response mismatch or valid discriminated subtype allowed",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 3,
+            "swaggerAnchor": "violation-reported-under-response-mismatch-or-discriminated-subtype-allowed",
+            "typespec": 0,
+            "typespecAnchor": null
           }
         ]
       },
@@ -326,8 +363,8 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 14,
-        "swaggerAnchor": "swagger-only-valid-findings-and-intentional-differences",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 35,
         "typespecAnchor": "typespec-only-valid-findings-and-intentional-differences",
         "subrows": [
@@ -346,30 +383,6 @@
             "swaggerAnchor": null,
             "typespec": 13,
             "typespecAnchor": "canonical-resource-model-and-all-2xx-response-checks"
-          },
-          {
-            "label": "Non-resource action or provider PUT intentionally outside resource request-body check",
-            "issues": [],
-            "swagger": 7,
-            "swaggerAnchor": "non-resource-action-or-provider-put-outside-lifecycle-request-check",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "Duplicate secondary warning skipped when the primary response mismatch is already reported",
-            "issues": [],
-            "swagger": 4,
-            "swaggerAnchor": "duplicate-nonresourceresponse-suppressed-after-default-failure",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "Issue already caught under response mismatch or valid discriminated subtype allowed",
-            "issues": [],
-            "swagger": 3,
-            "swaggerAnchor": "violation-reported-under-response-mismatch-or-discriminated-subtype-allowed",
-            "typespec": 0,
-            "typespecAnchor": null
           },
           {
             "label": "Long-running `202`-only PUT with a mismatched request body",

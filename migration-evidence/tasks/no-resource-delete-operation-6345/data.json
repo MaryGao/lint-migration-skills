@@ -88,13 +88,10 @@
       "explanation": "[5 confirmed TypeSpec false positives](cases.md#typespec-only-false-positives) where DELETE already exists on the resource path: 2 missed legacy delete operations ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) and 3 standalone manual delete operations ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304))."
     },
     "functionalIssues": {
-      "swagger": 5,
-      "swaggerQualifier": "observed",
+      "swagger": 44,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 5,
-      "typespecQualifier": "observed",
-      "typespecLink": "cases.md#typespec-only-false-positives",
-      "explanation": "Swagger-only: [2 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)), [2 version-snapshot differences](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [1 unregistered legacy resource](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [2 missed legacy delete operations](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) and [3 standalone manual delete operations](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304))."
+      "typespec": 0,
+      "explanation": "Swagger-only: [2 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)), [41 platform/policy differences](cases.md#swagger-only-platform-and-policy-gaps) ([36 read-only `GET`-only resources](cases.md#read-only-resources-without-put-intentionally-excluded-by-typespec) intentionally excluded by TypeSpec under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861) + 5 version/legacy `Logic` differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [1 unregistered legacy resource](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: 0 non-FP gaps (the 5 TypeSpec false positives are counted in `TypeSpec False Positives` above)."
     },
     "typespecImprovements": {
       "typespec": 109,
@@ -155,7 +152,7 @@
       },
       {
         "key": "platformGap",
-        "swagger": 2,
+        "swagger": 41,
         "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
         "typespec": 0,
         "typespecAnchor": null,
@@ -170,6 +167,32 @@
             ],
             "swagger": 2,
             "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately)",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 36,
+            "swaggerAnchor": "read-only-resources-without-put-intentionally-excluded-by-typespec",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
+            ],
+            "swagger": 3,
+            "swaggerAnchor": "unpaired-legacy-logic-swagger-resources",
             "typespec": 0,
             "typespecAnchor": null
           }
@@ -212,27 +235,11 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 39,
-        "swaggerAnchor": "swagger-only-valid-findings",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 109,
         "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
-          {
-            "label": "Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately)",
-            "issues": [],
-            "swagger": 36,
-            "swaggerAnchor": "read-only-resources-without-put-intentionally-excluded-by-typespec",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
-            "issues": [],
-            "swagger": 3,
-            "swaggerAnchor": "unpaired-legacy-logic-swagger-resources",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
           {
             "label": "Proxy, extension, and non-tracked sub-resources with PUT and no DELETE (Swagger checks only tracked resources)",
             "issues": [],

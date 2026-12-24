@@ -87,11 +87,10 @@
       "explanation": "All 8 unsuppressed TypeSpec warnings flag genuine 4- or 5-level tracked resources."
     },
     "functionalIssues": {
-      "swagger": 4,
-      "swaggerQualifier": "observed",
-      "swaggerLink": "cases.md#swagger-only-rule-issues",
+      "swagger": 6,
+      "swaggerLink": "#one-sided-cases",
       "typespec": 0,
-      "explanation": "[4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) where 4th-level nesting comes from custom or legacy routes instead of parent-resource links."
+      "explanation": "[4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) on deep custom/legacy routes plus [2 older legacy `Logic` Swagger resources](cases.md#unpaired-legacy-logic-swagger-resources) absent from TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
     },
     "typespecImprovements": {
       "typespec": 2,
@@ -152,11 +151,25 @@
       },
       {
         "key": "platformGap",
-        "swagger": 0,
-        "swaggerAnchor": null,
+        "swagger": 2,
+        "swaggerAnchor": "swagger-only-valid-findings",
         "typespec": 0,
         "typespecAnchor": null,
-        "subrows": []
+        "subrows": [
+          {
+            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5875",
+                "url": "https://github.com/Azure/typespec-azure/issues/5875"
+              }
+            ],
+            "swagger": 2,
+            "swaggerAnchor": "unpaired-legacy-logic-swagger-resources",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
       },
       {
         "key": "specAuthoring",
@@ -168,19 +181,11 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 2,
-        "swaggerAnchor": "swagger-only-valid-findings",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 2,
         "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
-          {
-            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
-            "issues": [],
-            "swagger": 2,
-            "swaggerAnchor": "unpaired-legacy-logic-swagger-resources",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
           {
             "label": "Genuine 5-level tracked resources caught via parent links and missed by Swagger",
             "issues": [],

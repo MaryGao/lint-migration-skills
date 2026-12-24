@@ -43,12 +43,12 @@ Keep detailed evidence intact when revising an existing report; the [resource-mi
 - **Why diagnostic counts differ:** Preserve a detailed 4-column comparison table (`Comparison | Swagger | TypeSpec | Explanation`) with **exactly these 7 rows in this exact order**:
   1. `Equivalent cases` — grouped cases found by **both** TypeSpec and Swagger
   2. `Swagger False positives` (`-` in TypeSpec column) — grouped Swagger false positives
-  3. `TypeSpec False Positives` (`-` in Swagger column) — grouped TypeSpec false positives
-  4. `Functional issues` — grouped one-sided gaps from rule/resolver, platform/versioning, or spec-authoring causes
-  5. `TypeSpec Improvements` (`-` in Swagger column) — grouped extra valid findings or approved broader checks from TypeSpec
-  6. `Grouped cases (all observations)` — `Equivalent + one-sided` grouped cases on each side
+  3. `TypeSpec False Positives` (`-` in Swagger column) — grouped TypeSpec false positives (including false positives caused by rule bugs or spec authoring; do not double-count them in `Functional issues`)
+  4. `Functional issues` — remaining non-false-positive one-sided gaps from rule/resolver, platform/versioning/policy, or spec-authoring causes
+  5. `TypeSpec Improvements` (`-` in Swagger column) — grouped extra valid findings or approved broader checks reported only by TypeSpec (`Swagger-only` is always `0` in `One-sided cases`)
+  6. `Grouped cases (all observations)` — **exact sum of rows 1–5 on both columns** (`Swagger = Equivalent + Swagger FP + Functional`, `TypeSpec = Equivalent + TypeSpec FP + Functional + Improvements`)
   7. `Raw diagnostics` — raw emitted occurrences before grouping
-  Use grouped-case units for the first six rows and emitted occurrences only for `Raw diagnostics`. Use `-` for inapplicable cells and `0` only for measured zeroes. Link every non-zero count to its explanation (`cases.md#...`, `#one-sided-cases`, or `#notes`). Keep the matching caveat directly below the table.
+  Rows 1–5 form a clean, non-overlapping partition of `Grouped cases (all observations)` so every column adds up directly and `Swagger valid grouped findings = Grouped Swagger − Swagger FP = Equivalent + Functional (Swagger)`. Use `-` for inapplicable cells and `0` only for measured zeroes. Link every non-zero count to its explanation (`cases.md#...`, `#one-sided-cases`, or `#notes`). Keep the matching caveat directly below the table.
 - **Difference:** `Swagger valid grouped findings` minus `TypeSpec valid grouped findings`, stated in `Notes` alongside `Raw difference` (`rawSwagger - rawTypespec`).
 - **One-sided cases:** Preserve the two-level disposition table (`Disposition | Swagger-only | TypeSpec-only`) with the **6 canonical top-level categories in exact order**:
   1. `**Swagger false positive**`

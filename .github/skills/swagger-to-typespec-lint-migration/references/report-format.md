@@ -96,6 +96,10 @@ Include the 4-column comparison table with **these exact 7 rows in this exact or
 ```
 
 - Use `-` (not `0`) in inapplicable cells (`Swagger False positives` TypeSpec column, `TypeSpec False Positives` Swagger column, `TypeSpec Improvements` Swagger column).
+- **Exact additive column sums:** Rows 1–5 must partition `Grouped cases (all observations)` with zero missing cases and zero double-counting:
+  - `Swagger`: `Equivalent + Swagger False positives + Functional issues === Grouped Swagger` (so `Swagger valid = Equivalent + Functional issues = Grouped Swagger − Swagger False positives`).
+  - `TypeSpec`: `Equivalent + TypeSpec False Positives + Functional issues + TypeSpec Improvements === Grouped TypeSpec` (so `TypeSpec valid = Equivalent + Functional issues + TypeSpec Improvements = Grouped TypeSpec − TypeSpec False Positives`).
+  - `TypeSpec Improvements` in `One-sided cases` always has `0` in `Swagger-only` (Swagger-only scope/version/deduplication differences belong in `TypeSpec platform / policy gap`).
 - Use `0` only for measured zeroes.
 - End the section with the caveat that matching grouped totals do not imply individual diagnostics pair and shared keys do not prove operation-, path-, or version-level parity.
 

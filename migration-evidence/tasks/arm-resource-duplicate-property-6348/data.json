@@ -92,10 +92,8 @@
     },
     "functionalIssues": {
       "swagger": 49,
-      "swaggerQualifier": "observed",
       "swaggerLink": "#one-sided-cases",
       "typespec": 9,
-      "typespecQualifier": "observed",
       "typespecLink": "#one-sided-cases",
       "explanation": "Swagger-only: [40 TypeSpec rule or discovery gaps](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6398](https://github.com/Azure/typespec-azure/issues/6398), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [7 legacy Swagger-only versions](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [2 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [8 preview or removed API-version findings](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [1 client-only alternate model in main spec](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300))."
     },

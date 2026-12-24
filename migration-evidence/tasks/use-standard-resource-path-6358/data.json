@@ -134,13 +134,10 @@
       "explanation": "5 confirmed TypeSpec false positives: [4 placeholder-name rule bugs](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) plus [1 async status polling endpoint misbound to a tracked resource](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
     },
     "functionalIssues": {
-      "swagger": 14,
-      "swaggerQualifier": "observed",
+      "swagger": 20,
       "swaggerLink": "#one-sided-cases",
-      "typespec": 5,
-      "typespecQualifier": "observed",
-      "typespecLink": "#one-sided-cases",
-      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [5 version-difference cases](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); TypeSpec-only includes the 5 false positives above: [4 placeholder-name rule bugs](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) and [1 spec-authoring binding case](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
+      "typespec": 0,
+      "explanation": "Swagger-only: [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [11 platform/policy differences](cases.md#swagger-only-platform-policy-gaps) (5 version-snapshot differences under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [6 per-path namespace-casing repeats](cases.md#swagger-only-valid-findings) reported once at the service namespace under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)). TypeSpec-only: 0 non-FP gaps (the 5 TypeSpec false positives are counted in `TypeSpec False Positives` above)."
     },
     "typespecImprovements": {
       "typespec": 4,
@@ -270,7 +267,7 @@
       },
       {
         "key": "platformGap",
-        "swagger": 5,
+        "swagger": 11,
         "swaggerAnchor": "swagger-only-platform-policy-gaps",
         "typespec": 0,
         "typespecAnchor": null,
@@ -285,6 +282,19 @@
             ],
             "swagger": 5,
             "swaggerAnchor": "swagger-only-platform-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Invalid provider namespace casing reported once at the service namespace instead of repeating per path",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 6,
+            "swaggerAnchor": "swagger-only-valid-findings",
             "typespec": 0,
             "typespecAnchor": null
           }
@@ -314,16 +324,16 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 6,
-        "swaggerAnchor": "swagger-only-valid-findings",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 4,
         "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
           {
             "label": "Invalid provider namespace casing reported once at the service namespace instead of repeating per path",
             "issues": [],
-            "swagger": 6,
-            "swaggerAnchor": "swagger-only-valid-findings",
+            "swagger": 0,
+            "swaggerAnchor": null,
             "typespec": 2,
             "typespecAnchor": "typespec-only-valid-findings"
           },

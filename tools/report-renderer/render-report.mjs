@@ -125,6 +125,11 @@ export function validateReportData(data) {
   for (const cat of data.oneSided?.categories ?? []) {
     sumSw += cat.swagger ?? 0;
     sumTs += cat.typespec ?? 0;
+    if (cat.key === "typespecImprovements" && (cat.swagger ?? 0) !== 0) {
+      errors.push(
+        `oneSided category 'typespecImprovements' must have swagger=0 (found ${cat.swagger}); place Swagger-only version/policy differences under 'platformGap' so comparison columns sum cleanly.`,
+      );
+    }
     if (cat.swagger > 0 && !cat.swaggerAnchor) {
       errors.push(`oneSided category '${cat.key}' has swagger=${cat.swagger} without swaggerAnchor.`);
     }
@@ -167,6 +172,9 @@ export function validateReportData(data) {
     const eqTs = data.comparison?.equivalent?.typespec;
     const swFp = data.comparison?.swaggerFalsePositives?.swagger;
     const tsFp = data.comparison?.typespecFalsePositives?.typespec;
+    const swFunc = data.comparison?.functionalIssues?.swagger;
+    const tsFunc = data.comparison?.functionalIssues?.typespec;
+    const tsImp = data.comparison?.typespecImprovements?.typespec;
     if (eqSw !== data.counts.sharedKeys || eqTs !== data.counts.sharedKeys) {
       errors.push(
         `comparison.equivalent (${eqSw}, ${eqTs}) must both equal counts.sharedKeys (${data.counts.sharedKeys}).`,
@@ -177,6 +185,21 @@ export function validateReportData(data) {
     }
     if (typeof tsFp !== "number" || tsFp < 0) {
       errors.push(`comparison.typespecFalsePositives.typespec must be a non-negative number, found ${JSON.stringify(tsFp)}.`);
+    }
+    if (typeof swFunc === "number" && typeof swFp === "number" && eqSw + swFp + swFunc !== groupedSw) {
+      errors.push(
+        `Comparison Swagger column must sum to Grouped Swagger (${groupedSw}): Equivalent (${eqSw}) + Swagger FP (${swFp}) + Functional (${swFunc}) = ${eqSw + swFp + swFunc}.`,
+      );
+    }
+    if (
+      typeof tsFunc === "number" &&
+      typeof tsFp === "number" &&
+      typeof tsImp === "number" &&
+      eqTs + tsFp + tsFunc + tsImp !== groupedTs
+    ) {
+      errors.push(
+        `Comparison TypeSpec column must sum to Grouped TypeSpec (${groupedTs}): Equivalent (${eqTs}) + TypeSpec FP (${tsFp}) + Functional (${tsFunc}) + Improvements (${tsImp}) = ${eqTs + tsFp + tsFunc + tsImp}.`,
+      );
     }
     if (typeof swFp === "number" && data.coverage?.swaggerValid?.value !== groupedSw - swFp) {
       errors.push(

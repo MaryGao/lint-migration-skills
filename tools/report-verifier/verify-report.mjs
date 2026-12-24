@@ -328,6 +328,9 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
             errors.push(`## One-sided cases row '${label}' has non-zero ${colName} count ${parsed.value} without a cases.md link.`);
           }
         }
+        if (!isSub && currentParent === "TypeSpec Improvements" && swParsed?.value !== 0) {
+          errors.push(`## One-sided cases 'TypeSpec Improvements' Swagger-only count must be 0, found ${swParsed?.value}.`);
+        }
         if (isSub && swParsed?.value === 0 && tsParsed?.value === 0) {
           errors.push(`## One-sided cases contains zero-only sub-row '${label}'; omit zero-only sub-rows.`);
         }
@@ -395,6 +398,9 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
         const eqTsParsed = parseCountCell(rowByName["Equivalent cases"][2]);
         const swFpVal = parseCountCell(rowByName["Swagger False positives"][1])?.value ?? null;
         const tsFpVal = parseCountCell(rowByName["TypeSpec False Positives"][2])?.value ?? null;
+        const swFuncVal = parseCountCell(rowByName["Functional issues"][1])?.value ?? null;
+        const tsFuncVal = parseCountCell(rowByName["Functional issues"][2])?.value ?? null;
+        const tsImpVal = parseCountCell(rowByName["TypeSpec Improvements"][2])?.value ?? null;
         const grpSw = parseCountCell(rowByName["Grouped cases (all observations)"][1])?.value ?? null;
         const grpTs = parseCountCell(rowByName["Grouped cases (all observations)"][2])?.value ?? null;
         rawSw = parseCountCell(rowByName["Raw diagnostics"][1])?.value ?? null;
@@ -404,6 +410,30 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown, options 
           errors.push("## Why diagnostic counts differ 'Equivalent cases' must be numeric (not N/A).");
         } else if (eqSwParsed.value !== eqTsParsed.value) {
           errors.push(`Equivalent cases must match across columns (${eqSwParsed.value} vs ${eqTsParsed.value}).`);
+        }
+
+        if (
+          eqSwParsed?.kind === "number" &&
+          swFpVal !== null &&
+          swFuncVal !== null &&
+          grpSw !== null &&
+          eqSwParsed.value + swFpVal + swFuncVal !== grpSw
+        ) {
+          errors.push(
+            `Swagger comparison rows must sum to Grouped Swagger (${grpSw}): Equivalent (${eqSwParsed.value}) + Swagger FP (${swFpVal}) + Functional (${swFuncVal}) = ${eqSwParsed.value + swFpVal + swFuncVal}.`,
+          );
+        }
+        if (
+          eqTsParsed?.kind === "number" &&
+          tsFpVal !== null &&
+          tsFuncVal !== null &&
+          tsImpVal !== null &&
+          grpTs !== null &&
+          eqTsParsed.value + tsFpVal + tsFuncVal + tsImpVal !== grpTs
+        ) {
+          errors.push(
+            `TypeSpec comparison rows must sum to Grouped TypeSpec (${grpTs}): Equivalent (${eqTsParsed.value}) + TypeSpec FP (${tsFpVal}) + Functional (${tsFuncVal}) + Improvements (${tsImpVal}) = ${eqTsParsed.value + tsFpVal + tsFuncVal + tsImpVal}.`,
+          );
         }
 
         if (introShared !== null && dispSwTotal !== null && grpSw !== null && grpSw !== introShared + dispSwTotal) {

@@ -115,12 +115,10 @@
     },
     "functionalIssues": {
       "swagger": 4,
-      "swaggerQualifier": "observed",
       "swaggerLink": "cases.md#swagger-only-spec-authoring",
-      "typespec": 74,
-      "typespecQualifier": "observed",
+      "typespec": 31,
       "typespecLink": "#one-sided-cases",
-      "explanation": "Observed cause groups (not validity totals): [4 Swagger-only spec-authoring cases](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)); [50 TypeSpec-only platform/policy cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [24 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)). Includes the 43 TypeSpec false positives above."
+      "explanation": "Swagger-only: [4 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)). TypeSpec-only: [7 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps-versioning-5875) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [24 spec-authoring binding cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)); the 43 parent-action false positives ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) are counted in `TypeSpec False Positives` above."
     },
     "typespecImprovements": {
       "typespec": 73,

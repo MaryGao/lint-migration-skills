@@ -86,7 +86,6 @@
     },
     "functionalIssues": {
       "swagger": 74,
-      "swaggerQualifier": "observed",
       "swaggerLink": "cases.md#swagger-only-rule-issues",
       "typespec": 0,
       "explanation": "[74 confirmed TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)): 24 dropped when using standard name-parameter helpers, 25 skipped on custom or generic resource models, and 25 skipped on operation-level or singleton routes."

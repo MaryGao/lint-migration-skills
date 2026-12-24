@@ -104,7 +104,6 @@
     },
     "functionalIssues": {
       "swagger": 27,
-      "swaggerQualifier": "observed",
       "swaggerLink": "cases.md#swagger-only-spec-authoring",
       "typespec": 0,
       "explanation": "[27 Bicep-confirmed Azure resources](cases.md#swagger-only-spec-authoring) that opt out of standard ARM resource registration in TypeSpec ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390))."

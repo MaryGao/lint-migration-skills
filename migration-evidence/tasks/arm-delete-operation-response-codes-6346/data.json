@@ -100,10 +100,8 @@
     },
     "functionalIssues": {
       "swagger": 150,
-      "swaggerQualifier": "observed",
       "swaggerLink": "#one-sided-cases",
       "typespec": 19,
-      "typespecQualifier": "observed",
       "typespecLink": "cases.md#typespec-only-platform-and-policy-gaps",
       "explanation": "Swagger-only: [149 TypeSpec rule or resource-discovery misses](cases.md#swagger-only-rule-and-resolver-issues) ([Azure/typespec-azure#6395](https://github.com/Azure/typespec-azure/issues/6395), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919), [Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) plus [1 version-snapshot difference](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). TypeSpec-only: [19 valid violations on preview or removed API versions](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
     },

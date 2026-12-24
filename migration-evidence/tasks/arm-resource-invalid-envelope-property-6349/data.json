@@ -107,11 +107,10 @@
       "explanation": "No TypeSpec false positives were observed; every unsuppressed TypeSpec finding enforces standard ARM resource envelope definitions."
     },
     "functionalIssues": {
-      "swagger": 12,
-      "swaggerQualifier": "observed",
+      "swagger": 13,
       "swaggerLink": "#one-sided-cases",
       "typespec": 0,
-      "explanation": "[8 older unpaired Swagger API versions](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) already fixed in newer TypeSpec versions, plus [4 spec-authoring cases](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) where extension resources use a custom local base model instead of the standard ARM resource type."
+      "explanation": "Swagger-only: [9 platform/policy differences](cases.md#swagger-only-platform-policy-gaps) (8 older Swagger versions fixed in TypeSpec under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875) + [1 duplicate extension path deduplicated at the model level](cases.md#swagger-only-valid-findings) under [Azure/typespec-azure#5861](https://github.com/Azure/typespec-azure/issues/5861)) and [4 unregistered custom-base extension resources](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
     },
     "typespecImprovements": {
       "typespec": 1428,
@@ -166,7 +165,7 @@
       },
       {
         "key": "platformGap",
-        "swagger": 8,
+        "swagger": 9,
         "swaggerAnchor": "swagger-only-platform-policy-gaps",
         "typespec": 0,
         "typespecAnchor": null,
@@ -181,6 +180,19 @@
             ],
             "swagger": 8,
             "swaggerAnchor": "swagger-only-platform-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Second extension-resource path for `ConfigurationAssignment` reported once at the model level in TypeSpec instead of per path",
+            "issues": [
+              {
+                "label": "Azure/typespec-azure#5861",
+                "url": "https://github.com/Azure/typespec-azure/issues/5861"
+              }
+            ],
+            "swagger": 1,
+            "swaggerAnchor": "swagger-only-valid-findings",
             "typespec": 0,
             "typespecAnchor": null
           }
@@ -210,19 +222,11 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 1,
-        "swaggerAnchor": "swagger-only-valid-findings",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 1428,
         "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
-          {
-            "label": "Second extension-resource path for `ConfigurationAssignment` reported once at the model level in TypeSpec instead of per path",
-            "issues": [],
-            "swagger": 1,
-            "swaggerAnchor": "swagger-only-valid-findings",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
           {
             "label": "Wrong-case `eTag` top-level properties (instead of standard lowercase `etag`), missed by Swagger's case-insensitive name check",
             "issues": [],

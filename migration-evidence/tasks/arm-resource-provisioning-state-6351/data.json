@@ -106,10 +106,8 @@
     },
     "functionalIssues": {
       "swagger": 16,
-      "swaggerQualifier": "observed",
       "swaggerLink": "#one-sided-cases",
       "typespec": 4,
-      "typespecQualifier": "observed",
       "typespecLink": "cases.md#typespec-only-platform-policy-gaps",
       "explanation": "Swagger-only: [13 version-snapshot differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) plus [3 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) where child resources are not registered on their own models. TypeSpec-only: [4 preview/removed version-snapshot findings](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) absent from older Swagger snapshots."
     },

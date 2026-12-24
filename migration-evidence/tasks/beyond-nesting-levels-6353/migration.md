@@ -24,7 +24,7 @@ Supporting observations below use grouped cases (keyed by `(project, model)`) fo
 | Equivalent cases | [6](cases.md#shared-cases) | [6](cases.md#shared-cases) | [6 deep tracked resources](cases.md#shared-cases) reported by both unsuppressed TypeSpec and Swagger. |
 | Swagger False positives | [12](cases.md#swagger-only-false-positives) | - | [12 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 10 proxy resources misclassified as tracked because they have `location` without `tags`, plus 2 shallow resources flagged on deep read-only sub-routes. |
 | TypeSpec False Positives | - | 0 | All 8 unsuppressed TypeSpec warnings flag genuine 4- or 5-level tracked resources. |
-| Functional issues | [4 (observed)](cases.md#swagger-only-rule-issues) | 0 | [4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) where 4th-level nesting comes from custom or legacy routes instead of parent-resource links. |
+| Functional issues | [6](#one-sided-cases) | 0 | [4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) on deep custom/legacy routes plus [2 older legacy `Logic` Swagger resources](cases.md#unpaired-legacy-logic-swagger-resources) absent from TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)). |
 | TypeSpec Improvements | - | [2](cases.md#typespec-only-valid-findings) | [2 valid 5-level tracked resources](cases.md#typespec-only-valid-findings) caught by TypeSpec and missed by Swagger (`RecoveryPointResource` and `RequestHistory`). |
 | Grouped cases (all observations) | [24](cases.md) | [8](cases.md) | Unique `(project, model)` keys: Swagger 6 shared + 18 Swagger-only = 24; TypeSpec 6 shared + 2 TypeSpec-only = 8. |
 | Raw diagnostics | [38](#notes) | [8](#notes) | Swagger reports once per Swagger file (38 raw across 24 unique models, including 14 cross-file repeats of `PublicIPAddress` in Network). Unsuppressed TypeSpec reports once per model (8 raw across 8 unique models, bypassing 8 inline source suppressions). |
@@ -42,10 +42,10 @@ Grouping warnings by `(project, model)` produces **18 Swagger-only** and **2 Typ
 | &nbsp;&nbsp;↳ Shallow (1–3 level) resource flagged because it is returned by a deep read-only sub-route | [2](cases.md#shallow-resources-flagged-on-non-lifecycle-or-cross-rp-sub-routes) | 0 |
 | **TypeSpec rule / resolver issue** | **[4](cases.md#swagger-only-rule-issues)** | 0 |
 | &nbsp;&nbsp;↳ Rule checks only declared parent-resource links, missing deep custom or legacy routes ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) | [4](cases.md#swagger-only-rule-issues) | 0 |
-| **TypeSpec platform / policy gap** | 0 | 0 |
+| **TypeSpec platform / policy gap** | **[2](cases.md#swagger-only-valid-findings)** | 0 |
+| &nbsp;&nbsp;↳ Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [2](cases.md#unpaired-legacy-logic-swagger-resources) | 0 |
 | **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
-| **TypeSpec Improvements** | **[2](cases.md#swagger-only-valid-findings)** | **[2](cases.md#typespec-only-valid-findings)** |
-| &nbsp;&nbsp;↳ Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec | [2](cases.md#unpaired-legacy-logic-swagger-resources) | 0 |
+| **TypeSpec Improvements** | 0 | **[2](cases.md#typespec-only-valid-findings)** |
 | &nbsp;&nbsp;↳ Genuine 5-level tracked resources caught via parent links and missed by Swagger | 0 | [2](cases.md#typespec-only-valid-findings) |
 | **Needs investigation** | 0 | 0 |
 | **Total (unique observed cases)** | **18** | **2** |
