@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "rule": "arm-resource-provisioning-state",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6351",
+    "url": "https://github.com/Azure/typespec-azure/issues/6351"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "ProvisioningStateMustBeReadOnly",
+        "code": "RPC-Async-V1-16",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/provisioning-state-must-be-read-only.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/provisioning-state-must-be-read-only.ts"
+      },
+      {
+        "name": "ProvisioningStateValidation",
+        "code": "RPC-Async-V1-03",
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/provisioning-state-validation.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/provisioning-state.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "arm-resource-provisioning-state",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-provisioning-state-rule.ts"
+    },
+    "implementationPr": null,
+    "enablementPr": null
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 0,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 0,
+    "assessedSwaggerDocs": 750,
+    "suppressionsInSource": 62,
+    "groupingKey": "`(service, target, check)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": 77, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 0, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 1791,
+    "rawTypespec": 0,
+    "rawBreakdown": {
+      "Read-only (ProvisioningStateMustBeReadOnly)": [1721, 0],
+      "Terminal states (ProvisioningStateValidation)": [70, 0]
+    },
+    "sharedKeys": 0,
+    "swaggerOnly": 475,
+    "typespecOnly": 0
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": null,
+      "typespec": null,
+      "swaggerLink": "#notes",
+      "typespecLink": "#notes",
+      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (62 real violations are caught and explicitly suppressed in TypeSpec source), while Swagger ran without suppressions."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 398,
+      "link": "cases.md#swagger-only-false-positives",
+      "explanation": "[398 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 394 where Swagger drops `readOnly: true` next to a `$ref` schema, plus 4 non-resource payloads or nested objects."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+    },
+    "functionalIssues": {
+      "swagger": 15,
+      "swaggerQualifier": "observed",
+      "swaggerLink": "#one-sided-cases",
+      "typespec": 0,
+      "explanation": "[12 version-snapshot differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) plus [3 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) where child resources are not registered on their own models."
+    },
+    "typespecImprovements": {
+      "typespec": 0,
+      "explanation": "No active TypeSpec-only findings were observed."
+    },
+    "groupedExplanation": "Unique `(service, target, check)` keys: Swagger 0 shared + 475 Swagger-only = 475; TypeSpec 0 shared + 0 TypeSpec-only = 0 (62 valid cases are explicitly suppressed in TypeSpec source).",
+    "rawExplanation": "Swagger reports per operation response (1,721 read-only warnings across 454 models after removing 3,840 cross-file duplicates) and per scanned definition (70 terminal-state warnings across 21 definitions). TypeSpec emits 0 active warnings because the rule is already enforced by default with source suppressions."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 398,
+        "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Swagger ignores `readOnly: true` placed alongside a `$ref` schema link",
+            "issues": [],
+            "swagger": 394,
+            "swaggerAnchor": "swagger-only-fp-ref-sibling-readonly",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Non-resource request payload, nested sub-object, or status-polling record flagged",
+            "issues": [],
+            "swagger": 4,
+            "swaggerAnchor": "swagger-only-fp-non-resource-targets",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "platformGap",
+        "swagger": 12,
+        "swaggerAnchor": "swagger-only-platform-policy-gaps",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "TypeSpec checks all API versions together, while Swagger checks an older selected version",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 12,
+            "swaggerAnchor": "swagger-only-platform-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 3,
+        "swaggerAnchor": "swagger-only-spec-authoring",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Child resources attached to a parent model instead of registered as their own ARM resources",
+            "issues": [
+              { "label": "Azure/typespec-azure#6379", "url": "https://github.com/Azure/typespec-azure/issues/6379" }
+            ],
+            "swagger": 3,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 62,
+        "swaggerAnchor": "swagger-only-valid-findings",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Caught by TypeSpec and explicitly suppressed in source (missing read-only marking)",
+            "issues": [],
+            "swagger": 45,
+            "swaggerAnchor": "swagger-only-valid-suppressed-readonly",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Caught by TypeSpec and explicitly suppressed in source (missing `Succeeded`, `Failed`, or `Canceled` states)",
+            "issues": [],
+            "swagger": 17,
+            "swaggerAnchor": "swagger-only-valid-suppressed-terminal-states",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": "16 Swagger-only cases compare an older selected Swagger version against a newer TypeSpec spec (the 12 version-gap cases plus 4 suppressed cases in DataMigration and Subscription)."
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Require `properties.provisioningState` to be read-only ([RPC-Async-V1-16](#scope))",
+      "status": "Covered",
+      "outcome": "Checks read-only status once per registered ARM resource, eliminating 394 Swagger `$ref`-sibling false positives and per-operation duplicates."
+    },
+    {
+      "behavior": "Require terminal values `Succeeded`, `Failed`, and `Canceled` ([RPC-Async-V1-03](#scope))",
+      "status": "Covered",
+      "outcome": "Requires `properties.provisioningState` on every registered ARM resource to include all three terminal values (case-sensitive check vs. Swagger's case-insensitive check)."
+    },
+    {
+      "behavior": "Check non-resource payloads or nested sub-objects ([RPC-Async-V1-16](#scope), [RPC-Async-V1-03](#scope))",
+      "status": "Different",
+      "outcome": "TypeSpec intentionally checks only top-level `properties.provisioningState` on registered ARM resources, avoiding false positives on request payloads and polling records."
+    },
+    {
+      "behavior": "Check legacy child resources left unregistered under a parent model ([RPC-Async-V1-03](#scope))",
+      "status": "Not covered",
+      "outcome": "3 unregistered child resources are skipped until their TypeSpec definitions register them as ARM resources ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(service, target, check)` keys with a confirmed provisioning-state violation. Excluding 398 Swagger false positives leaves 77 confirmed valid Swagger cases (62 already caught and suppressed in TypeSpec source, 12 on older Swagger versions, 3 unregistered child models). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
+    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts cannot establish [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
+    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

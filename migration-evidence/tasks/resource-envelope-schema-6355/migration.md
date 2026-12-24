@@ -2,67 +2,69 @@
 
 ## Scope
 
-- Swagger rules: `RequiredPropertiesMissingInResourceModel` ([doc](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/docs/required-properties-missing-in-resource-model.md), [impl](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/packages/rulesets/src/native/functions/arm-resource-validation.ts#L177)) and `AzureResourceTagsSchema` ([doc](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/docs/azure-resource-tags-schema.md), [impl](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/packages/rulesets/src/native/legacyRules/AzureResourceTagsSchema.ts))
-- TypeSpec rule: `resource-envelope-schema`
-- Activation: opt-in in the central `resource-manager` ruleset and package `all` ruleset (development build matching merged [PR #6164](https://github.com/Azure/typespec-azure/pull/6164); not released-package enablement approval)
-- Implementation: [PR #6164](https://github.com/Azure/typespec-azure/pull/6164), tracked in [issue #6355](https://github.com/Azure/typespec-azure/issues/6355)
-- Population scope: full eligible public ARM TypeSpec population in `Azure/azure-rest-api-specs` `main` (497 eligible ARM service projects out of 652 tracked `main.tsp` entrypoints, excluding 138 non-ARM, 2 data-plane, and 15 shared/model-only library entrypoints; 766 unique paired Swagger root documents)
+*If any terminology in this report is unfamiliar, refer to the [shared glossary](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#terminology) for definitions.*
+
+- **Swagger rules:** [`RequiredPropertiesMissingInResourceModel`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/required-properties-missing-in-resource-model.md), [`AzureResourceTagsSchema`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/azure-resource-tags-schema.md).
+- **TypeSpec rule:** [`resource-envelope-schema`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/resource-envelope-schema.md).
+- **Implementation PR:** [Azure/typespec-azure#6164](https://github.com/Azure/typespec-azure/pull/6164)
+- **Enablement PR:** [Azure/azure-rest-api-specs#49028](https://github.com/Azure/azure-rest-api-specs/pull/49028)
 
 ## Coverage
 
-All **497 / 497** selected TypeSpec ARM projects were assessed with 0 compiler errors, 0 ambient diagnostics, and 0 unassessed projects. On the Swagger side, all **766 / 766** selected paired root documents were assessed with 0 failures and 0 unassessed documents (all 766 hash-verified against explicit-core `3.10.9` receipts confirming activation and completion of both `RequiredPropertiesMissingInResourceModel` and `AzureResourceTagsSchema`). Synthetic violating and compliant controls (including virtual-resource exclusion) passed on both validators and are excluded from all counts.
-
-| Evidence | Identity properties | Tags schema | Total |
-| -------- | ------------------: | ----------: | ----: |
-| Swagger  |                3498 |           0 |  3498 |
-| TypeSpec |                  93 |           0 |    93 |
-
-Candidate: [`d0ec0f0`](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9) (rule matches merged [PR #6164](https://github.com/Azure/typespec-azure/pull/6164)). Public specs `main`: [`9996ffa`](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5). Population: full eligible public ARM inventory (497 paired projects, 766 unique paired Swagger roots).
+| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
+| ---: | ---: | ---: | ---: | ---: |
+| [120](#notes) | [93](cases.md#shared-cases) | [77.5%](#notes) | [1](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
-| Comparison | Swagger | TypeSpec | Explanation |
-|---|---:|---:|---|
-| Raw diagnostics | 3498 | 93 | Swagger reports once per root document where a flagged model appears (`Microsoft.Network` alone accounts for 2,962 raw findings across multi-file roots for 231 unique models); TypeSpec reports once per registered ARM resource model in declaration view. |
-| [Shared case keys](cases.md#shared-cases) | 93 | 93 | Grouped by `(project, model, category)`; all 93 shared cases are `Microsoft.Network/Network` resources with writable `id`. |
-| [Swagger-only cases](cases.md#swagger-only-false-positives) | 587 | 0 | 560 Swagger false positives on non-resource models + 27 Bicep-confirmed ARM resources unregistered due to spec authoring. |
-| TypeSpec-only cases | 0 | 0 | 0 TypeSpec-only cases across all 497 assessed eligible ARM TypeSpec projects. |
-| Total grouped cases | 680 | 93 | Swagger: 93 + 587; TypeSpec: 93 + 0. |
-| Raw difference | | | Swagger minus TypeSpec: **3498 − 93 = +3405**. |
+Supporting observations below are grouped by `(project, model, category)` before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.
 
-Matching grouped totals do not imply individual diagnostics pair, and shared case keys do not establish operation-level or version-level parity.
+| Comparison | Swagger | TypeSpec | Explanation |
+| --- | ---: | ---: | --- |
+| Equivalent cases | [93](cases.md#shared-cases) | [93](cases.md#shared-cases) | All [93 shared cases](cases.md#shared-cases) are verified `Microsoft.Network` resources whose `id` property is not marked read-only; both linters flagged every one of these 93 models. |
+| Swagger False positives | [560](cases.md#swagger-only-false-positives) | - | [560 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 388 list and provider-operations wrappers plus 172 non-resource response models without a published Bicep resource. |
+| TypeSpec False Positives | - | 0 | No TypeSpec false positives were observed. |
+| Functional issues | [27 (observed)](cases.md#swagger-only-spec-authoring) | 0 | [27 Bicep-confirmed Azure resources](cases.md#swagger-only-spec-authoring) that opt out of standard ARM resource registration in TypeSpec ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390)). |
+| TypeSpec Improvements | - | 0 | No extra TypeSpec-only findings were observed. |
+| Grouped cases (all observations) | [680](cases.md) | [93](cases.md) | Unique `(project, model, category)` keys: Swagger 93 shared + 587 Swagger-only = 680; TypeSpec 93 shared + 0 TypeSpec-only = 93. |
+| Raw diagnostics | [3,498](#notes) | [93](#notes) | Swagger reports once per Swagger file where a model appears (Network alone accounts for 2,962 raw warnings across multi-file roots for 231 models). TypeSpec reports once per registered ARM resource model across all versions (93 raw = 93 grouped). |
+
+Matching grouped totals do not imply individual warnings pair one-to-one, and shared `(project, model, category)` keys do not prove operation-level, path-level, or API-version-level equivalence.
 
 ## One-sided cases
 
-The full eligible public ARM run found **587 Swagger-only** and **0 TypeSpec-only** grouped cases (grouped by `(project, model, category)`).
+Grouping warnings by `(project, model, category)` produces **587 Swagger-only** and **0 TypeSpec-only** observed cases alongside **[93](cases.md#shared-cases)** shared keys. These categories explain why warnings differ and are not validity totals.
 
 | Disposition | Swagger-only | TypeSpec-only |
-|---|---:|---:|
+| --- | ---: | ---: |
 | **Swagger false positive** | **[560](cases.md#swagger-only-false-positives)** | 0 |
-| &nbsp;&nbsp;↳ Collection / list wrappers and provider `Operations` lists (Swagger `getAllResources` includes all GET/list responses) | [388](cases.md#swagger-fp-list-and-operations-wrappers) | 0 |
-| &nbsp;&nbsp;↳ Non-resource `GET`/`PUT`/`PATCH` response payloads without a published Bicep ARM resource | [172](cases.md#swagger-fp-non-resource-payloads) | 0 |
+| &nbsp;&nbsp;↳ List wrappers and provider `/operations` responses flagged as ARM resources | [388](cases.md#swagger-fp-list-and-operations-wrappers) | 0 |
+| &nbsp;&nbsp;↳ Non-resource GET/PUT/PATCH response payloads without a published Bicep resource | [172](cases.md#swagger-fp-non-resource-payloads) | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | 0 | 0 |
-| **TypeSpec spec authoring** ([#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[27](cases.md#swagger-only-spec-authoring)** | 0 |
-| &nbsp;&nbsp;↳ TrafficManager resources unregistered via `extends TrackedResource/ProxyResource` + `arm-custom-resource-no-key` ([#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [5](cases.md#spec-authoring-6372) | 0 |
-| &nbsp;&nbsp;↳ FrontDoor, GuestConfiguration, and SQL resources unregistered via legacy `extends Resource/ProxyResource` ([#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [4](cases.md#spec-authoring-6381) | 0 |
-| &nbsp;&nbsp;↳ Network, AppInsights, OffAzure, Compute, Automation, and AppService resources unregistered via legacy `SubResource`/`customAzureResource`/plain-model authoring ([#6390](https://github.com/Azure/typespec-azure/issues/6390)) | [18](cases.md#spec-authoring-6390) | 0 |
-| **Valid finding or intentional difference** | 0 | 0 |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[27](cases.md#swagger-only-spec-authoring)** | 0 |
+| &nbsp;&nbsp;↳ TrafficManager resources opted out of standard ARM resource registration ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [5](cases.md#spec-authoring-6372) | 0 |
+| &nbsp;&nbsp;↳ FrontDoor, GuestConfiguration, and SQL resources left unregistered via legacy base models ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) | [4](cases.md#spec-authoring-6381) | 0 |
+| &nbsp;&nbsp;↳ Network, AppInsights, OffAzure, Compute, Automation, and AppService resources left unregistered via legacy or plain models ([Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390)) | [18](cases.md#spec-authoring-6390) | 0 |
+| **TypeSpec Improvements** | 0 | 0 |
 | **Needs investigation** | 0 | 0 |
-| **Total (unique cases)** | **587** | **0** |
+| **Total (unique observed cases)** | **587** | **0** |
 
 ## Function-level coverage
 
 | Swagger behavior | TypeSpec outcome and limit |
-| ---------------- | -------------------------- |
-| Select ARM resource models for identity checks (`RequiredPropertiesMissingInResourceModel`) | **Different** — TypeSpec checks registered ARM resource models (excluding virtual resource path segments), avoiding 560 Swagger false positives on list wrappers and non-resource responses, but skipping 27 Bicep-confirmed resources that opt out of ARM resource registration in TypeSpec ([#6372](https://github.com/Azure/typespec-azure/issues/6372), [#6381](https://github.com/Azure/typespec-azure/issues/6381), [#6390](https://github.com/Azure/typespec-azure/issues/6390)). |
-| Require `name`, `id`, and `type` in resource hierarchy marked read-only (`RequiredPropertiesMissingInResourceModel`) | **Covered** — validates inherited and JSON-encoded top-level `name`, `id`, and `type` properties as read-only across all registered ARM resources (93/93 shared findings matched in `Microsoft.Network`). |
-| Skip models referencing ARM `common-types` definitions | **Covered** — standard TypeSpec ARM resource templates (`TrackedResource`, `ProxyResource`, `ExtensionResource`) inherit compliant read-only `name`, `id`, and `type` automatically. |
-| Require `tags` on ARM resources to be a string-valued map (`AzureResourceTagsSchema`) | **Covered** — validates `tags` (including nullable wrappers, derived string scalars, and string enums/unions) on registered ARM resources; 0 violations observed on either side across all 497 projects / 766 roots. |
-| Check individual versioned Swagger documents | **Different** — TypeSpec runs on declaration view across all versions rather than a single selected Swagger version. |
+| --- | --- |
+| Select real Azure resource models for identity checks ([RequiredPropertiesMissingInResourceModel](#scope)) | **Different** — TypeSpec checks registered ARM resources (excluding virtual resource paths), avoiding 560 Swagger false positives on wrappers and non-resource payloads while skipping 27 resources not registered as ARM resources in their specs ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390)). |
+| Require read-only `name`, `id`, and `type` properties on resources ([RequiredPropertiesMissingInResourceModel](#scope)) | **Covered** — Checks top-level and inherited `name`, `id`, and `type` properties as read-only across all registered resources (93 of 93 shared `Microsoft.Network` findings matched). |
+| Require `tags` to be a string-to-string map ([AzureResourceTagsSchema](#scope)) | **Covered** — Checks `tags` types on all registered ARM resources; 0 violations were found by either linter across all 497 projects. |
 
-## Run settings and evidence
+## Notes
 
-- **Tools:** TypeSpec compiler `1.19.0` / `@azure-tools/typespec-azure-resource-manager` `0.75.0` (declaration view, no-emit, source suppressions kept); AutoRest `3.8.0` with explicit `@autorest/core` `3.10.9`, `@microsoft.azure/openapi-validator` `2.2.4`, rulesets `2.2.6` (all 766 hash-verified reused receipts, README suppressions off).
-- **Selection:** All 497 eligible public ARM TypeSpec projects; per project, path-bearing OAS 2.0 root documents from the latest stable standard version folder (or latest preview if no stable exists), resolved via containing directory and `tspconfig.yaml` emitter outputs (766 unique roots).
-- **Evidence:** [cases.md](cases.md) (per-project receipts, synthetic control logs, and input hashes are kept locally).
+- **Count basis:** Distinct `(project, model, category)` keys with a confirmed resource-envelope violation. All 680 observed Swagger cases and 93 observed TypeSpec cases are fully classified: 93 shared valid `Microsoft.Network` violations + 27 valid unregistered Bicep resources = **120 valid Swagger findings**; **93 valid TypeSpec findings** (0 false positives on TypeSpec, 560 false positives excluded on Swagger).
+- **TypeSpec impact and files:** **1 impacted project** (`Microsoft.Network/Network`) out of **497 assessed projects** (emitting warnings from **92 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.
+- **Percentage:** 77.5% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`93 / 120` equivalent valid findings; the remaining 27 valid Swagger findings are unregistered spec-authoring resources tracked under [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)).
+- **Difference:** Swagger minus TypeSpec: `120 - 93 = +27` valid grouped findings.
+- **Raw difference:** Swagger minus TypeSpec: 3,498 - 93 = +3,405 emitted warnings. This is not a difference between valid grouped findings (most raw Swagger difference comes from multi-file duplication and 560 false-positive models).
+- **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded).
+- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6355](https://github.com/Azure/typespec-azure/issues/6355). Enabled in public specs via [Azure/azure-rest-api-specs#49028](https://github.com/Azure/azure-rest-api-specs/pull/49028). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
+- **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.

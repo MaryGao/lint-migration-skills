@@ -8,7 +8,11 @@
   "scripts": {
     "test": "node --test",
     "gap": "node tools/gap-analyzer/cli.mjs",
+    "render:report": "node tools/report-renderer/render-report.mjs",
+    "render:all": "node tools/report-renderer/render-report.mjs --all",
+    "render:check": "node tools/report-renderer/render-report.mjs --all --check",
     "verify:report": "node tools/report-verifier/verify-report.mjs",
+    "verify:all": "node tools/report-verifier/verify-report.mjs --all",
     "registry:build": "node tools/registry/build-registry.mjs",
     "registry:check": "node tools/registry/build-registry.mjs --check",
     "registry:verify-pr": "node tools/registry/verify-pr.mjs"

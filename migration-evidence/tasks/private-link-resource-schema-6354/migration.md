@@ -2,64 +2,67 @@
 
 ## Scope
 
-- Swagger rules: `PrivateEndpointResourceSchemaValidation` ([doc](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/docs/private-endpoint-resource-schema-validation.md), [impl](https://github.com/Azure/azure-openapi-validator/blob/405e6f094fa8280e05af23327845f6202a8edc65/packages/rulesets/src/native/legacyRules/PrivateEndpointResourceSchemaValidation.ts))
-- TypeSpec rule: `private-link-resource-schema`
-- Activation: opt-in in the central `resource-manager` ruleset and package `all` ruleset (development build matching merged [PR #6165](https://github.com/Azure/typespec-azure/pull/6165); not released-package enablement approval)
-- Implementation: [PR #6165](https://github.com/Azure/typespec-azure/pull/6165), tracked in [issue #6354](https://github.com/Azure/typespec-azure/issues/6354)
-- Population scope: full eligible public ARM TypeSpec population in `Azure/azure-rest-api-specs` `main` (497 eligible ARM service projects out of 652 tracked `main.tsp` entrypoints, excluding 138 non-ARM, 2 data-plane, and 15 shared/model-only library entrypoints; 766 unique paired Swagger root documents, of which 73 contain matching private-link GET routes; 1,116 unmatched standard-version and 6 non-standard-variant Swagger documents with private-link GET routes remain outside the paired TypeSpec population)
+*If any terminology in this report is unfamiliar, refer to the [shared glossary](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#terminology) for definitions.*
+
+- **Swagger rules:** [`PrivateEndpointResourceSchemaValidation`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/private-endpoint-resource-schema-validation.md).
+- **TypeSpec rule:** [`private-link-resource-schema`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/private-link-resource-schema.md).
+- **Implementation PR:** [Azure/typespec-azure#6165](https://github.com/Azure/typespec-azure/pull/6165)
+- **Enablement PR:** [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027)
 
 ## Coverage
 
-All **497 / 497** selected TypeSpec ARM projects were assessed with 0 compiler errors, 0 ambient diagnostics, and 0 unassessed projects. On the Swagger side, all **766 / 766** selected paired root documents were assessed with 0 failures and 0 unassessed documents (700 hash-verified reused explicit-core `3.10.9` receipts + 66 fresh explicit-core `3.10.9` runs). Synthetic violating and compliant controls passed on both validators and are excluded from all counts.
-
-| Evidence | Connection GETs | Link resource GETs | Total |
-| -------- | --------------: | -----------------: | ----: |
-| Swagger  |               2 |                  2 |     4 |
-| TypeSpec |               2 |                  2 |     4 |
-
-Candidate: [`d0ec0f0`](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9) (rule matches merged [PR #6165](https://github.com/Azure/typespec-azure/pull/6165)). Public specs `main`: [`9996ffa`](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5). Population: full eligible public ARM inventory (497 paired projects, 766 unique paired Swagger roots).
+| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
+| ---: | ---: | ---: | ---: | ---: |
+| [4](cases.md#shared-cases) | [4](cases.md#shared-cases) | [100%](#notes) | [4](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
-| Comparison | Swagger | TypeSpec | Explanation |
-|---|---:|---:|---|
-| Raw diagnostics | 4 | 4 | Both linters report 1 diagnostic per violating GET operation (no raw-to-grouped multiplicity across the 4 findings). |
-| [Shared case keys](cases.md#shared-cases) | 4 | 4 | Grouped by service, normalized route path, and private-link kind (`connection` or `link`). |
-| Swagger-only cases | 0 | 0 | 0 Swagger-only cases across all 766 assessed paired Swagger documents. |
-| TypeSpec-only cases | 0 | 0 | 0 TypeSpec-only cases across all 497 assessed eligible ARM TypeSpec projects. |
-| Total grouped cases | 4 | 4 | Swagger: 4 + 0; TypeSpec: 4 + 0. |
-| Raw difference | | | Swagger minus TypeSpec: **4 − 4 = 0**. |
+Supporting observations below are grouped by `(service, normalized path, kind)` before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.
 
-Matching grouped totals do not imply individual diagnostics pair, and shared case keys do not establish operation-level or version-level parity.
+| Comparison | Swagger | TypeSpec | Explanation |
+| --- | ---: | ---: | --- |
+| Equivalent cases | [4](cases.md#shared-cases) | [4](cases.md#shared-cases) | All [4 shared cases](cases.md#shared-cases) were individually verified with pinned TypeSpec and Swagger sources: both linters flagged the exact same 2 private-link resource and 2 private-endpoint connection schema violations. |
+| Swagger False positives | 0 | - | No Swagger false positives were observed. |
+| TypeSpec False Positives | - | 0 | No TypeSpec false positives were observed. |
+| Functional issues | 0 | 0 | No one-sided rule, platform, or spec-authoring gaps were observed. Note that [10 compliant matching TypeSpec GETs](cases.md#selection-boundaries-and-route-differences) sit outside standard resource ownership and would not be checked if a schema error were added later. |
+| TypeSpec Improvements | - | 0 | No extra TypeSpec-only findings were observed. |
+| Grouped cases (all observations) | [4](cases.md) | [4](cases.md) | Unique `(service, normalized path, kind)` keys: Swagger 4 shared + 0 Swagger-only = 4; TypeSpec 4 shared + 0 TypeSpec-only = 4. |
+| Raw diagnostics | [4](#notes) | [4](#notes) | Both linters report 1 warning per violating private-link GET operation (4 raw warnings = 4 grouped cases on each side). |
+
+Matching grouped totals do not imply individual warnings pair one-to-one, and shared `(service, normalized path, kind)` keys do not prove operation-level, path-level, or API-version-level equivalence.
 
 ## One-sided cases
 
-The full eligible public ARM run found **0 Swagger-only** and **0 TypeSpec-only** grouped cases (grouped by service, normalized route path, and private-link kind).
+Grouping warnings by `(service, normalized path, kind)` produces **0 Swagger-only** and **0 TypeSpec-only** observed cases alongside **[4](cases.md#shared-cases)** shared keys. These categories explain why warnings differ and are not validity totals.
 
 | Disposition | Swagger-only | TypeSpec-only |
-|---|---:|---:|
+| --- | ---: | ---: |
 | **Swagger false positive** | 0 | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | 0 | 0 |
-| **TypeSpec spec authoring** ([#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
-| **Valid finding or intentional difference** | 0 | 0 |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | 0 | 0 |
+| **TypeSpec Improvements** | 0 | 0 |
 | **Needs investigation** | 0 | 0 |
-| **Total (unique cases)** | **0** | **0** |
+| **Total (unique observed cases)** | **0** | **0** |
 
-Separately, declaration-view TypeSpec includes 6 compliant private-link GET routes across 2 projects (`chaos` removed in `2026-11-01`; `hardwaresecuritymodules` added in `2025-12-01-preview` after the selected `2025-03-31` stable Swagger), and 10 compliant matching TypeSpec GETs across 6 projects are outside resolved ARM resource ownership ([cases.md](cases.md#selection-boundaries-and-route-differences)). These are selection boundaries, not one-sided diagnostic cases, and do not prove operation-level or version-level parity.
+*Comparison limit (overlapping, not additional cases):* 6 compliant private-link GET routes across 2 projects (`chaos`, `hardwaresecuritymodules`) differ between API versions, and 10 compliant GETs across 6 projects sit outside standard resource ownership ([cases.md](cases.md#selection-boundaries-and-route-differences)). All 16 are compliant and produce 0 warnings.
 
 ## Function-level coverage
 
 | Swagger behavior | TypeSpec outcome and limit |
-| ---------------- | -------------------------- |
-| Match `GET` paths ending in `/privateEndpointConnections` or `/privateEndpointConnections/{param}` | **Partial** — checks matching `GET` routes on resolved ARM resources, but skips operations not owned by a resolved resource (10 compliant matching `GET`s observed across 6 projects). |
-| Match `GET` paths ending in `/privateLinkResources` | **Partial** — checks matching collection `GET` routes on resolved ARM resources with the same resolved-resource ownership boundary; individual `/privateLinkResources/{name}` `GET`s are not checked by either linter. |
-| Require `properties.privateEndpoint` and `properties.privateLinkServiceConnectionState` on connection `200` responses (and `value` array wrapper on collection routes) | **Covered** — validates inherited and JSON-encoded response properties on `200` (and status ranges containing `200`), unwrapping nullable types and checking all union variants. |
-| Require `value` array items with `properties.groupId`, `properties.requiredMembers`, and `properties.requiredZoneNames` on private-link resource collection `200` responses | **Covered** — matches executable Swagger behavior (flags missing `value`, missing `properties` envelope, or missing required fields, without checking nested field types). |
-| Check individual versioned Swagger documents | **Different** — TypeSpec runs on declaration view across all versions rather than a single selected Swagger version (`chaos` and `hardwaresecuritymodules` show compliant version-specific route differences). |
+| --- | --- |
+| Check GET paths ending in `/privateEndpointConnections` or `/privateEndpointConnections/{name}` ([PrivateEndpointResourceSchemaValidation](#scope)) | **Partial** — Checks matching GETs on standard ARM resources; skips matching GETs not attached to a resource (10 compliant routes observed across 6 projects). |
+| Check GET paths ending in `/privateLinkResources` ([PrivateEndpointResourceSchemaValidation](#scope)) | **Partial** — Checks matching list GETs on standard ARM resources with the same ownership boundary; single-item `/privateLinkResources/{name}` GETs are unchecked by both linters. |
+| Require `properties.privateEndpoint` and `properties.privateLinkServiceConnectionState` (plus `value` array wrapper on lists) ([PrivateEndpointResourceSchemaValidation](#scope)) | **Covered** — Validates inherited and optional response fields on `200` responses, catching both bare-array list violations (`deviceprovisioningservices`, `iothub`). |
+| Require `value` items with `properties.groupId`, `properties.requiredMembers`, and `properties.requiredZoneNames` ([PrivateEndpointResourceSchemaValidation](#scope)) | **Covered** — Matches Swagger checks and catches both missing-field violations (`automation`, `containerservice`). |
 
-## Run settings and evidence
+## Notes
 
-- **Tools:** TypeSpec compiler `1.19.0` / `@azure-tools/typespec-azure-resource-manager` `0.75.0` (declaration view, no-emit, source suppressions kept); AutoRest `3.8.0` with explicit `@autorest/core` `3.10.9`, `@microsoft.azure/openapi-validator` `2.2.4`, rulesets `2.2.6` (700 hash-verified reused + 66 fresh runs, README suppressions off).
-- **Selection:** All 497 eligible public ARM TypeSpec projects; per project, path-bearing OAS 2.0 root documents from the latest stable standard version folder (or latest preview if no stable exists), resolved via containing directory and `tspconfig.yaml` emitter outputs (766 unique roots).
-- **Evidence:** [cases.md](cases.md) (per-project receipts, synthetic control logs, and input hashes are kept locally).
+- **Count basis:** Distinct `(service, normalized path, kind)` keys with a confirmed private-link response schema violation. All 4 shared cases in [cases.md](cases.md#shared-cases) are individually verified valid violations matched 1-to-1 across both linters (0 false positives, 0 one-sided cases).
+- **TypeSpec impact and files:** **4 impacted projects** out of **497 assessed projects** (emitting warnings from **4 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.
+- **Percentage:** 100% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`4 / 4` equivalent valid findings in the comparable assessed population).
+- **Difference:** Swagger minus TypeSpec: `4 - 4 = 0` valid grouped findings.
+- **Raw difference:** Swagger minus TypeSpec: 4 - 4 = 0 emitted warnings. Here raw warnings match grouped findings 1-to-1.
+- **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (73 contain private-link GET routes; 0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded; unmatched non-TypeSpec Swagger files remain outside the paired set).
+- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6354](https://github.com/Azure/typespec-azure/issues/6354). Enabled in public specs via [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027). TypeSpec checked all API versions together with inline source suppressions kept; Swagger checked the latest selected API version (700 reused + 66 fresh verified runs) with README suppressions off.
+- **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.

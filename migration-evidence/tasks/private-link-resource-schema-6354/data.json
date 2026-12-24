@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "rule": "private-link-resource-schema",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6354",
+    "url": "https://github.com/Azure/typespec-azure/issues/6354"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "PrivateEndpointResourceSchemaValidation",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/private-endpoint-resource-schema-validation.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/PrivateEndpointResourceSchemaValidation.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "private-link-resource-schema",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/private-link-resource-schema.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/private-link-resource-schema.ts"
+    },
+    "implementationPr": {
+      "label": "Azure/typespec-azure#6165",
+      "url": "https://github.com/Azure/typespec-azure/pull/6165"
+    },
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#49027",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/49027"
+    }
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 4,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 4,
+    "assessedSwaggerDocs": 766,
+    "suppressionsInSource": 0,
+    "groupingKey": "`(service, normalized path, kind)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": 4, "link": "cases.md#shared-cases" },
+    "typespecValid": { "value": 4, "link": "cases.md#shared-cases" },
+    "percentage": { "value": "100%", "link": "#notes" },
+    "impactedProjects": { "value": 4, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 4,
+    "rawTypespec": 4,
+    "rawBreakdown": {
+      "Connection GETs": [2, 2],
+      "Link resource GETs": [2, 2]
+    },
+    "sharedKeys": 4,
+    "swaggerOnly": 0,
+    "typespecOnly": 0
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": 4,
+      "typespec": 4,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "All [4 shared cases](cases.md#shared-cases) were individually verified with pinned TypeSpec and Swagger sources: both linters flagged the exact same 2 private-link resource and 2 private-endpoint connection schema violations."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 0,
+      "explanation": "No Swagger false positives were observed."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No TypeSpec false positives were observed."
+    },
+    "functionalIssues": {
+      "swagger": 0,
+      "typespec": 0,
+      "explanation": "No one-sided rule, platform, or spec-authoring gaps were observed. Note that [10 compliant matching TypeSpec GETs](cases.md#selection-boundaries-and-route-differences) sit outside standard resource ownership and would not be checked if a schema error were added later."
+    },
+    "typespecImprovements": {
+      "typespec": 0,
+      "explanation": "No extra TypeSpec-only findings were observed."
+    },
+    "groupedExplanation": "Unique `(service, normalized path, kind)` keys: Swagger 4 shared + 0 Swagger-only = 4; TypeSpec 4 shared + 0 TypeSpec-only = 4.",
+    "rawExplanation": "Both linters report 1 warning per violating private-link GET operation (4 raw warnings = 4 grouped cases on each side)."
+  },
+  "oneSided": {
+    "categories": [
+      { "key": "swaggerFalsePositive", "swagger": 0, "swaggerAnchor": null, "typespec": 0, "typespecAnchor": null, "subrows": [] },
+      { "key": "ruleIssue", "swagger": 0, "swaggerAnchor": null, "typespec": 0, "typespecAnchor": null, "subrows": [] },
+      { "key": "platformGap", "swagger": 0, "swaggerAnchor": null, "typespec": 0, "typespecAnchor": null, "subrows": [] },
+      { "key": "specAuthoring", "swagger": 0, "swaggerAnchor": null, "typespec": 0, "typespecAnchor": null, "subrows": [] },
+      { "key": "typespecImprovements", "swagger": 0, "swaggerAnchor": null, "typespec": 0, "typespecAnchor": null, "subrows": [] },
+      { "key": "needsInvestigation", "swagger": 0, "swaggerAnchor": null, "typespec": 0, "typespecAnchor": null, "subrows": [] }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": "6 compliant private-link GET routes across 2 projects (`chaos`, `hardwaresecuritymodules`) differ between API versions, and 10 compliant GETs across 6 projects sit outside standard resource ownership ([cases.md](cases.md#selection-boundaries-and-route-differences)). All 16 are compliant and produce 0 warnings."
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Check GET paths ending in `/privateEndpointConnections` or `/privateEndpointConnections/{name}` ([PrivateEndpointResourceSchemaValidation](#scope))",
+      "status": "Partial",
+      "outcome": "Checks matching GETs on standard ARM resources; skips matching GETs not attached to a resource (10 compliant routes observed across 6 projects)."
+    },
+    {
+      "behavior": "Check GET paths ending in `/privateLinkResources` ([PrivateEndpointResourceSchemaValidation](#scope))",
+      "status": "Partial",
+      "outcome": "Checks matching list GETs on standard ARM resources with the same ownership boundary; single-item `/privateLinkResources/{name}` GETs are unchecked by both linters."
+    },
+    {
+      "behavior": "Require `properties.privateEndpoint` and `properties.privateLinkServiceConnectionState` (plus `value` array wrapper on lists) ([PrivateEndpointResourceSchemaValidation](#scope))",
+      "status": "Covered",
+      "outcome": "Validates inherited and optional response fields on `200` responses, catching both bare-array list violations (`deviceprovisioningservices`, `iothub`)."
+    },
+    {
+      "behavior": "Require `value` items with `properties.groupId`, `properties.requiredMembers`, and `properties.requiredZoneNames` ([PrivateEndpointResourceSchemaValidation](#scope))",
+      "status": "Covered",
+      "outcome": "Matches Swagger checks and catches both missing-field violations (`automation`, `containerservice`)."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(service, normalized path, kind)` keys with a confirmed private-link response schema violation. All 4 shared cases in [cases.md](cases.md#shared-cases) are individually verified valid violations matched 1-to-1 across both linters (0 false positives, 0 one-sided cases).",
+    "impactAndFiles": "**4 impacted projects** out of **497 assessed projects** (emitting warnings from **4 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "100% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`4 / 4` equivalent valid findings in the comparable assessed population).",
+    "difference": "Swagger minus TypeSpec: `4 - 4 = 0` valid grouped findings.",
+    "rawDifferenceNote": "Here raw warnings match grouped findings 1-to-1.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (73 contain private-link GET routes; 0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded; unmatched non-TypeSpec Swagger files remain outside the paired set).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027). TypeSpec checked all API versions together with inline source suppressions kept; Swagger checked the latest selected API version (700 reused + 66 fresh verified runs) with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

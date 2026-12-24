@@ -2,75 +2,80 @@
 
 ## Scope
 
-- **Swagger rules:** [`NestedResourcesMustHaveListOperation`](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/legacyRules/NestedResourcesMustHaveListOperation.ts) (`R4015`), [`TopLevelResourcesListByResourceGroup`](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/legacyRules/TopLevelResourcesListByResourceGroup.ts) (`R4016`), [`TopLevelResourcesListBySubscription`](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/native/legacyRules/TopLevelResourcesListBySubscription.ts) (`R4017`).
-- **TypeSpec rule:** [`resource-missing-list`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/resource-missing-list.ts).
-- **Activation:** Merged in PR [#6258](https://github.com/Azure/typespec-azure/pull/6258) (opt-in / not enabled by default in the shared public ARM ruleset at pinned spec commit `9996ffa6`); explicitly enabled for this standalone coverage report.
-- **Implementation:** Tracking issue [#6356](https://github.com/Azure/typespec-azure/issues/6356); implementation PR [#6258](https://github.com/Azure/typespec-azure/pull/6258) targeting `Azure/typespec-azure` `main`.
-- **Population scope:** Full eligible public ARM population in `Azure/azure-rest-api-specs` at commit `9996ffa6`. This is a standalone development-build coverage report and does not establish released-package validation or enablement approval.
+*If any terminology in this report is unfamiliar, refer to the [shared glossary](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#terminology) for definitions.*
+
+- **Swagger rules:** [`NestedResourcesMustHaveListOperation / R4015`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/nested-resources-must-have-list-operation.md), [`TopLevelResourcesListByResourceGroup / R4016`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/top-level-resources-list-by-resource-group.md), [`TopLevelResourcesListBySubscription / R4017`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/top-level-resources-list-by-subscription.md).
+- **TypeSpec rule:** [`resource-missing-list`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/resource-missing-list.md).
+- **Implementation PR:** [Azure/typespec-azure#6258](https://github.com/Azure/typespec-azure/pull/6258)
+- **Enablement PR:** [Azure/azure-rest-api-specs#49041](https://github.com/Azure/azure-rest-api-specs/pull/49041)
 
 ## Coverage
 
-All **497 / 497** eligible independent ARM TypeSpec projects were assessed in declaration view with **0** compiler or HTTP-analysis errors (**5,034 / 5,034** unique TypeSpec input files SHA-256 verified; 138 data-plane and 17 shared/model-only entrypoints excluded by the pinned entrypoint-role audit). On the Swagger side, all **750 / 750** mapped Swagger root documents across **497 / 497** fully paired projects were assessed with explicit AutoRest core `3.10.9` (**467** hash-verified reused receipts + **283** fresh/mid-run verified explicit-core receipts; **0** failures, **0** timeouts, **0** unrun; **26** secondary cross-referenced `Microsoft.Network` diagnostics were attributed to their defining root documents without double-counting). Outside the paired TypeSpec population, **296** Swagger roots without TypeSpec project mappings and **120** supplemental README-default Swagger files (119 path-bearing, 1 no-path) identified outside the 1,046-root inventory remain unassessed selection boundaries. Synthetic violating and compliant controls passed on both sides and are excluded from all counts.
-
-| Evidence | Nested (`R4015`) | Top-level RG (`R4016`) | Top-level Sub (`R4017`) | Total |
-| --- | ---: | ---: | ---: | ---: |
-| Swagger | 64 | 4 | 14 | 82 |
-| TypeSpec | — | — | — | 256 |
-
-Candidate: [`b8aa8389`](https://github.com/Azure/typespec-azure/commit/b8aa8389eabb74165b8dda4a6df1d8b2ae69350c) (merged as [`d0ec0f05`](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9)) | Public specs `main`: [`9996ffa6`](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5) | Population: 497 independent ARM TypeSpec projects / 750 mapped Swagger roots (1,046 total roots).
+| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
+| ---: | ---: | ---: | ---: | ---: |
+| [N/A](#notes) | [N/A](#notes) | [N/A](#notes) | [73](#notes) | [5,034](#notes) |
 
 ## Why diagnostic counts differ
 
-| Comparison | Swagger | TypeSpec | Explanation |
-|---|---:|---:|---|
-| Raw diagnostics | 82 | 256 | Swagger emits per-root-document, per-rule diagnostics (82 raw across 72 unique `(service, model)` keys after deduplicating 26 secondary cross-referenced `Microsoft.Network` findings). TypeSpec emits one diagnostic per missing collection path per resolved resource model in declaration view (256 raw across 190 unique `(service, model)` keys). |
-| [Shared case keys](cases.md#shared-cases) | 43 | 43 | Grouped by `(service, model)` where both linters report at least one missing-LIST diagnostic. |
-| [Swagger-only cases](cases.md#swagger-only-false-positives) | 29 | 0 | [25 Swagger false positives](cases.md#swagger-only-false-positives); [4 spec authoring](cases.md#swagger-only-spec-authoring) (`#6372`, `#6301`). |
-| TypeSpec-only cases | 0 | 147 | [50 platform/policy gaps](cases.md#typespec-only-platform-and-policy-gaps) (`#5886`, `#5875`); [24 spec authoring](cases.md#typespec-only-spec-authoring) (`#6301`, `#6303`, `#6379`); [73 valid/intentional](cases.md#typespec-only-valid-findings); 0 unresolved. |
-| Total grouped cases | 72 | 190 | Swagger: 43 + 29 = 72; TypeSpec: 43 + 147 = 190. |
-| Raw difference | | | Swagger minus TypeSpec: **82 − 256 = -174**. |
+Supporting observations below are grouped by `(service, model)` before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.
 
-Matching grouped totals do not imply individual diagnostics pair, and shared `(service, model)` keys do not establish operation-level, path-level, or API-version-level parity.
+| Comparison | Swagger | TypeSpec | Explanation |
+| --- | ---: | ---: | --- |
+| Equivalent cases | [N/A](#notes) | [N/A](#notes) | The [43 shared case keys](cases.md#shared-cases) show both linters reported at least one missing-list warning for that service and model, not that they detected the same valid violation. Complete validity and path/version matching remain unverified. |
+| Swagger False positives | [25 (known subtotal)](cases.md#swagger-only-false-positives) | - | [25 confirmed Swagger-only false positives](cases.md#swagger-only-false-positives): 18 where a list GET already exists or scope was misread, plus 7 non-resource models. Shared-key validity is incomplete, so this is a known subtotal. |
+| TypeSpec False Positives | - | [43 (known subtotal)](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) | The [43 custom-action list cases](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) already have an HTTP list GET at the exact reported path ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)); they are not missing an HTTP GET. Other authoring, versioning, and shared cases require separate validity review. |
+| Functional issues | [4 (observed)](cases.md#swagger-only-spec-authoring) | [74 (observed)](#one-sided-cases) | Observed cause groups (not validity totals): [4 Swagger-only spec-authoring cases](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)); [50 TypeSpec-only platform/policy cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) + [24 spec-authoring cases](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)). Includes the 43 TypeSpec false positives above plus 4 confirmed valid TypeSpec cases explained in Notes. |
+| TypeSpec Improvements | - | [73 (known subtotal)](cases.md#typespec-only-valid-findings) | [73 confirmed TypeSpec-only valid findings](cases.md#typespec-only-valid-findings): 18 tenant-scoped, 22 extension-scoped, 18 singleton/fixed-segment, and 15 exact-parent-path checks that go beyond Swagger's original scope. |
+| Grouped cases (all observations) | [72](cases.md) | [190](cases.md) | Unique `(service, model)` keys: Swagger 43 shared + 29 Swagger-only = 72; TypeSpec 43 shared + 147 TypeSpec-only = 190. One model key can hold multiple distinct missing list paths. |
+| Raw diagnostics | [82](#notes) | [256](#notes) | Swagger reports once per Swagger file and rule (64 nested + 4 resource-group + 14 subscription = 82, after removing 26 cross-file Network duplicates). TypeSpec reports once per missing list path on each resource across all API versions (256 raw across 190 models). |
+
+Matching grouped totals do not imply individual warnings pair one-to-one, and shared `(service, model)` keys do not prove operation-level, path-level, or API-version-level equivalence.
 
 ## One-sided cases
 
-Grouping diagnostics by `(service, model)` produces **29 Swagger-only** and **147 TypeSpec-only** cases alongside **43** shared case keys.
+Grouping warnings by `(service, model)` produces **29 Swagger-only** and **147 TypeSpec-only** observed cases alongside **[43](cases.md#shared-cases)** shared keys. These categories explain why warnings differ and are not validity totals.
 
 | Disposition | Swagger-only | TypeSpec-only |
-|---|---:|---:|
+| --- | ---: | ---: |
 | **Swagger false positive** | **[25](cases.md#swagger-only-false-positives)** | 0 |
-| &nbsp;&nbsp;↳ Existing collection GET missed by Swagger helper or false RG-scope PUT | [18](cases.md#swagger-only-fp-existing-collection-get) | 0 |
-| &nbsp;&nbsp;↳ Non-resource payload, collection wrapper, or PATCH/DELETE-only model not in Bicep | [7](cases.md#swagger-only-fp-non-resource-models) | 0 |
+| &nbsp;&nbsp;↳ List GET already exists, or Swagger misidentified the resource scope | [18](cases.md#swagger-only-fp-existing-collection-get) | 0 |
+| &nbsp;&nbsp;↳ Not an Azure resource (payload wrapper or model without standard resource operations) | [7](cases.md#swagger-only-fp-non-resource-models) | 0 |
 | **TypeSpec rule / resolver issue** | 0 | 0 |
 | **TypeSpec platform / policy gap** | 0 | **[50](cases.md#typespec-only-platform-and-policy-gaps)** |
-| &nbsp;&nbsp;↳ Collection GET authored as parent action or routed operation ([#5886](https://github.com/Azure/typespec-azure/issues/5886)) | 0 | [43](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) |
-| &nbsp;&nbsp;↳ Declaration-view vs. version-snapshot linting ([#5875](https://github.com/Azure/typespec-azure/issues/5875)) | 0 | [7](cases.md#typespec-only-platform-and-policy-gaps-versioning-5875) |
-| **TypeSpec spec authoring** ([#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[4](cases.md#swagger-only-spec-authoring)** | **[24](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ Unregistered Bicep-confirmed ARM resource (`CustomAzureProxyResource<false>` / `arm-custom-resource-no-key`) ([#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [3](cases.md#swagger-only-spec-authoring-unregistered-bicep-resources-6372) | 0 |
-| &nbsp;&nbsp;↳ Non-resource or child sub-route bound to parent model via lifecycle template ([#6301](https://github.com/Azure/typespec-azure/issues/6301), [#6303](https://github.com/Azure/typespec-azure/issues/6303), [#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [1](cases.md#swagger-only-spec-authoring-cross-model-split-6301) | [24](cases.md#typespec-only-spec-authoring-wrong-operation-binding-6301-6303-6379) |
-| **Valid finding or intentional difference** | 0 | **[73](cases.md#typespec-only-valid-findings)** |
-| &nbsp;&nbsp;↳ Tenant-scoped resource missing LIST (no tenant exception per [#6307](https://github.com/Azure/typespec-azure/issues/6307)) | 0 | [18](cases.md#typespec-only-valid-tenant-scoped) |
-| &nbsp;&nbsp;↳ Extension-scoped resource missing LIST at extension path | 0 | [22](cases.md#typespec-only-valid-extension-scoped) |
-| &nbsp;&nbsp;↳ Singleton or fixed-segment resource missing LIST | 0 | [18](cases.md#typespec-only-valid-singleton-resources) |
-| &nbsp;&nbsp;↳ Missing LIST at exact containing path (Swagger accepts collection GET at a different scope) | 0 | [15](cases.md#typespec-only-valid-exact-path-checks) |
+| &nbsp;&nbsp;↳ List GET written as a parent action or custom-routed operation instead of a standard resource list ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)) | 0 | [43](cases.md#typespec-only-platform-and-policy-gaps-parent-action-gets-5886) |
+| &nbsp;&nbsp;↳ TypeSpec checks all API versions together, while Swagger checks one selected version ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) | 0 | [7](cases.md#typespec-only-platform-and-policy-gaps-versioning-5875) |
+| **TypeSpec spec authoring** ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[4](cases.md#swagger-only-spec-authoring)** | **[24](cases.md#typespec-only-spec-authoring)** |
+| &nbsp;&nbsp;↳ Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)) | [3](cases.md#swagger-only-spec-authoring-unregistered-bicep-resources-6372) | 0 |
+| &nbsp;&nbsp;↳ Non-resource or child sub-route attached to a parent resource model ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301), [Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303), [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) | [1](cases.md#swagger-only-spec-authoring-cross-model-split-6301) | [24](cases.md#typespec-only-spec-authoring-wrong-operation-binding-6301-6303-6379) |
+| **TypeSpec Improvements** | 0 | **[73](cases.md#typespec-only-valid-findings)** |
+| &nbsp;&nbsp;↳ Tenant-scoped resource missing a list operation (no tenant exemption per [Azure/typespec-azure#6307](https://github.com/Azure/typespec-azure/issues/6307)) | 0 | [18](cases.md#typespec-only-valid-tenant-scoped) |
+| &nbsp;&nbsp;↳ Extension-scoped resource missing a list operation at the extension path | 0 | [22](cases.md#typespec-only-valid-extension-scoped) |
+| &nbsp;&nbsp;↳ Singleton or fixed-segment resource missing a list operation | 0 | [18](cases.md#typespec-only-valid-singleton-resources) |
+| &nbsp;&nbsp;↳ Missing list operation at the exact parent path (Swagger accepts a list at a different scope) | 0 | [15](cases.md#typespec-only-valid-exact-path-checks) |
 | **Needs investigation** | 0 | 0 |
-| **Total (unique cases)** | **29** | **147** |
+| **Total (unique observed cases)** | **29** | **147** |
 
-*Comparison limit (overlapping, not additional cases):* **14** TypeSpec-only cases have no matching model definition in the selected Swagger version (7 in `#5875`, 2 overlapping with `#5886`/`#6379`, and 5 in older stable Swagger snapshots); version mismatch alone is not proof of a Swagger miss or versioning bug.
+*Comparison limit (overlapping, not additional cases):* 14 TypeSpec-only cases have no matching model in the selected Swagger version (7 in [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875), 2 overlapping with [Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886) / [Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), and 5 in older stable Swagger snapshots); version mismatch alone does not prove a Swagger miss or a versioning bug.
 
 ## Function-level coverage
 
 | Swagger behavior | TypeSpec outcome and limit |
 | --- | --- |
-| Require a GET list operation for nested ARM resources (`NestedResourcesMustHaveListOperation`) | **Covered** — Checks every resolved child resource with a service GET or PUT at its parent collection path; requires a registered resource LIST rather than a parent action (`#5886`). |
-| Require a resource-group GET list for RG-scoped top-level resources (`TopLevelResourcesListByResourceGroup`) | **Covered** — Requires a GET list at the exact resolved RG collection path; avoids Swagger false positives caused by missing individual GETs or sub-route PUTs. |
-| Require a subscription GET list for subscription-scoped top-level resources (`TopLevelResourcesListBySubscription`) | **Covered** — Requires a GET list at the exact resolved subscription collection path; also checks tenant, extension, and singleton scopes not checked by Swagger (`#6307` resolved: no tenant exception). |
-| Require any collection GET returning the model anywhere in the spec | **Different** — TypeSpec requires a GET list at the exact containing/parent path of each resolved instance route, rather than accepting a collection GET at a different scope. |
-| Skip fixed-segment singletons and non-RG/non-subscription scopes | **Different** — TypeSpec intentionally checks singletons, tenant resources (`#6307`), and extension resources at every resolved scope. |
-| Flag legacy/custom models lacking ARM resource registration | **Not covered** — Unregistered Bicep resources opted out via `CustomAzureProxyResource<false>` or `arm-custom-resource-no-key` are skipped until spec authoring is updated (`#6372`). |
+| Nested child resources must have a list operation ([R4015](#scope)) | **Covered for registered resources** — Checks child resources with GET or PUT and requires a standard list at the parent path; list GETs written as custom actions remain a gap ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)). |
+| Resource-group top-level resources must have a list operation ([R4016](#scope)) | **Covered for registered resources** — Requires a list at the exact resource-group collection path and avoids Swagger's false positives. |
+| Subscription top-level resources must have a list operation ([R4017](#scope)) | **Covered for registered resources** — Requires a list at the exact subscription collection path. |
+| Accept a list at another scope, and skip tenant, extension, and singleton paths ([R4015](#scope), [R4016](#scope), [R4017](#scope)) | **Different** — TypeSpec enforces list operations at the exact parent path and covers tenant ([Azure/typespec-azure#6307](https://github.com/Azure/typespec-azure/issues/6307)), extension, and singleton resources. |
+| Check custom models not registered as standard ARM resources ([R4015](#scope), [R4016](#scope), [R4017](#scope)) | **Not covered** — 3 confirmed unregistered Bicep resources remain skipped until their specs are updated ([Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372)). |
 
-## Run settings and evidence
+## Notes
 
-- **Tools:** TypeSpec candidate build `b8aa8389` (declaration view, no-emit, source suppressions kept, 5,034 input files hash-verified); Swagger `autorest@3.8.0` with explicit `@autorest/core@3.10.9`, `@microsoft.azure/openapi-validator@2.2.4`, `@microsoft.azure/openapi-validator-rulesets@2.2.6` (467 hash-verified reused receipts + 283 fresh explicit-core receipts, README suppressions off).
-- **Selection:** All 497 independent ARM TypeSpec projects and all 750 mapped latest-version Swagger roots at `Azure/azure-rest-api-specs@9996ffa6` (0 timeouts, 0 unrun).
-- **Evidence:** [cases.md](cases.md) (per-case dual pinned GitHub source links; raw receipts, stdout logs, and SHA-256 manifests kept locally).
+- **Count basis:** Distinct `(service, model)` keys with at least one confirmed missing-list violation under the assessed scope and path policy. This is a grouped-key metric, not a count of individual missing paths. Complete valid totals remain `N/A`; confirmed subtotals below exclude false positives and unverified cases.
+- **TypeSpec impact and files:** **73 impacted source-owning projects** out of **497 assessed projects** (referencing **189 distinct TypeSpec source files** across the 190 observed TypeSpec groups, including false positives); **5,034 unique assessed TypeSpec input files** across the 497 projects.
+- **Known valid subtotals:** **Swagger known subtotal: 4** ([3 unregistered Bicep resources](cases.md#swagger-only-spec-authoring-unregistered-bicep-resources-6372) plus the [RecoveryServices certificate child resource](cases.md#swagger-only-spec-authoring-cross-model-split-6301), confirmed in [Bicep docs](https://learn.microsoft.com/en-us/azure/templates/microsoft.recoveryservices/2026-11-01/vaults/certificates)). **TypeSpec known subtotal: 77** ([73 additional scope/path findings](cases.md#typespec-only-valid-findings) + 3 verified singleton resources in Compute Recommender and EventHub + 1 `Vault` binding case reporting the real missing certificate list).
+- **Why complete totals remain N/A:** The [43 shared keys](cases.md#shared-cases) have not all been individually verified for validity or path/version equivalence (for example, API Management `GroupContract` already has a Swagger list GET authored as a custom action in TypeSpec). Likewise, the remaining authoring and version-difference keys require independent path-level verification.
+- **Percentage:** N/A. Complete validity and matching across all shared keys are not yet established for [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method), and the certificate case shows that matching only identical model names can miss cross-model matches.
+- **Difference:** Swagger minus TypeSpec on complete valid totals is `N/A` because neither complete valid total is established (subtracting partial subtotals would not represent the full population).
+- **Raw difference:** Swagger minus TypeSpec: 82 - 256 = -174 emitted warnings. This is not a difference between valid grouped findings.
+- **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).
+- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6356](https://github.com/Azure/typespec-azure/issues/6356). Enabled in public specs via [Azure/azure-rest-api-specs#49041](https://github.com/Azure/azure-rest-api-specs/pull/49041). TypeSpec checked all API versions together with inline source suppressions kept; Swagger checked the latest selected API version (467 reused + 283 fresh verified runs) with README suppressions off.
+- **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.

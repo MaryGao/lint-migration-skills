@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "rule": "arm-resource-name-pattern",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6350",
+    "url": "https://github.com/Azure/typespec-azure/issues/6350"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "ResourceNameRestriction",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/resource-name-restriction.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/resource-name-restriction.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "arm-resource-name-pattern",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-name-pattern.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-name-pattern.ts"
+    },
+    "implementationPr": {
+      "label": "Azure/typespec-azure#359",
+      "url": "https://github.com/Azure/typespec-azure/pull/359"
+    },
+    "enablementPr": null
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 0,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 0,
+    "assessedSwaggerDocs": 735,
+    "suppressionsInSource": 85,
+    "groupingKey": "`(project, parameterName)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": 618, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 0, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 8242,
+    "rawTypespec": 0,
+    "rawBreakdown": {
+      "Resource name pattern": [8242, 0]
+    },
+    "sharedKeys": 0,
+    "swaggerOnly": 647,
+    "typespecOnly": 0
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": null,
+      "typespec": null,
+      "swaggerLink": "#notes",
+      "typespecLink": "#notes",
+      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (85 matching cases are suppressed in TypeSpec source), while Swagger ran without suppressions."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 29,
+      "link": "cases.md#swagger-only-false-positives",
+      "explanation": "[29 confirmed Swagger false positives](cases.md#swagger-only-false-positives) on non-resource or system path parameters ending in `Name` (such as `locationName` or `groupName`)."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+    },
+    "functionalIssues": {
+      "swagger": 533,
+      "swaggerQualifier": "observed",
+      "swaggerLink": "#one-sided-cases",
+      "typespec": 0,
+      "explanation": "[495 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393), [Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)), [20 version-snapshot differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [18 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6390](https://github.com/Azure/typespec-azure/issues/6390), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6372](https://github.com/Azure/typespec-azure/issues/6372), [Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301))."
+    },
+    "typespecImprovements": {
+      "typespec": 0,
+      "explanation": "No extra TypeSpec-only findings were observed."
+    },
+    "groupedExplanation": "Unique `(project, parameterName)` keys: Swagger 0 shared + 647 Swagger-only = 647 across 134 projects; TypeSpec 0 shared + 0 TypeSpec-only = 0.",
+    "rawExplanation": "Swagger fires once on every URL path occurrence of an unpatterned `*Name` parameter (8,242 raw across 298 files — 4,628 in Network alone). TypeSpec checks each resource's `name` property once and emits 0 active warnings because the rule is already enforced with source suppressions and misses the rule gaps below."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 29,
+        "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Non-resource or system path parameter ending in `Name` (such as `locationName` or `groupName`)",
+            "issues": [],
+            "swagger": 29,
+            "swaggerAnchor": "swagger-only-false-positives",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 495,
+        "swaggerAnchor": "swagger-only-rule-issues",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Empty name pattern (`\"\"`) accepted as a valid pattern by the TypeSpec rule",
+            "issues": [
+              { "label": "Azure/typespec-azure#6393", "url": "https://github.com/Azure/typespec-azure/issues/6393" }
+            ],
+            "swagger": 426,
+            "swaggerAnchor": "swagger-only-empty-pattern-bypass",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Resource-name path parameters defined directly on operations skipped by model-only check",
+            "issues": [
+              { "label": "Azure/typespec-azure#6394", "url": "https://github.com/Azure/typespec-azure/issues/6394" }
+            ],
+            "swagger": 64,
+            "swaggerAnchor": "swagger-only-inline-path-parameters",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Shared library private-link name parameter lacks a pattern and is skipped",
+            "issues": [
+              { "label": "Azure/typespec-azure#6394", "url": "https://github.com/Azure/typespec-azure/issues/6394" }
+            ],
+            "swagger": 5,
+            "swaggerAnchor": "swagger-only-library-privatelink-parameter",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "platformGap",
+        "swagger": 20,
+        "swaggerAnchor": "swagger-only-platform-policy-gaps",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "TypeSpec checks all API versions together, while Swagger checks an older or sibling version",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 20,
+            "swaggerAnchor": "swagger-only-platform-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 18,
+        "swaggerAnchor": "swagger-only-spec-authoring",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy or plain models",
+            "issues": [
+              { "label": "Azure/typespec-azure#6390", "url": "https://github.com/Azure/typespec-azure/issues/6390" }
+            ],
+            "swagger": 11,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Real Azure resources (confirmed in Bicep) left unregistered via legacy base models",
+            "issues": [
+              { "label": "Azure/typespec-azure#6381", "url": "https://github.com/Azure/typespec-azure/issues/6381" }
+            ],
+            "swagger": 4,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Real Azure resources (confirmed in Bicep) opted out of standard ARM resource registration",
+            "issues": [
+              { "label": "Azure/typespec-azure#6372", "url": "https://github.com/Azure/typespec-azure/issues/6372" }
+            ],
+            "swagger": 2,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Child resource operation attached to parent `Vault` model instead of its own child model",
+            "issues": [
+              { "label": "Azure/typespec-azure#6301", "url": "https://github.com/Azure/typespec-azure/issues/6301" }
+            ],
+            "swagger": 1,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 85,
+        "swaggerAnchor": "swagger-only-valid-findings",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Suppressed inline in TypeSpec source while Swagger ran without README suppressions",
+            "issues": [],
+            "swagger": 85,
+            "swaggerAnchor": "swagger-only-valid-findings",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": null
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Require a regex `pattern` on resource-name path parameters ([ResourceNameRestriction](#scope))",
+      "status": "Partial",
+      "outcome": "Checks the `name` property on registered ARM resources (avoiding non-resource `*Name` false positives), but misses empty `\"\"` patterns ([Azure/typespec-azure#6393](https://github.com/Azure/typespec-azure/issues/6393)), inline operation parameters ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394)), and shared library private-link parameters ([Azure/typespec-azure#6394](https://github.com/Azure/typespec-azure/issues/6394))."
+    },
+    {
+      "behavior": "Exempt parameters that use a fixed enum list ([ResourceNameRestriction](#scope))",
+      "status": "Different",
+      "outcome": "TypeSpec requires an explicit pattern and does not automatically exempt enum or union resource names."
+    },
+    {
+      "behavior": "Exempt common system parameters such as `resourceGroupName` ([ResourceNameRestriction](#scope))",
+      "status": "Covered",
+      "outcome": "TypeSpec checks resource `name` properties rather than raw path names, naturally excluding system scope parameters."
+    },
+    {
+      "behavior": "Report once per path occurrence across all operations ([ResourceNameRestriction](#scope))",
+      "status": "Different",
+      "outcome": "TypeSpec reports once per resource model, avoiding thousands of duplicate per-path warnings."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(project, parameterName)` keys with a confirmed missing resource-name pattern. Excluding 29 Swagger false positives leaves 618 confirmed valid Swagger cases (85 suppressed in TypeSpec source, 495 missed by TypeSpec rule issues, 20 version differences, 18 spec-authoring misses). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
+    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects** (1 project, `Microsoft.AzureResilienceManagement`, reported a compiler feature-flag error and had 0 Swagger findings); **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts cannot establish [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
+    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (296 unmapped Swagger roots and 120 README-only selection exceptions remain outside the paired set).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Already enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

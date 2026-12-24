@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "rule": "arm-resource-invalid-envelope-property",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6349",
+    "url": "https://github.com/Azure/typespec-azure/issues/6349"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "BodyTopLevelProperties",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/body-top-level-properties.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/functions/arm-resource-validation.ts#L132"
+      },
+      {
+        "name": "SystemDataDefinitionsCommonTypes",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/system-data-definitions-common-types.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/az-arm.ts#L998"
+      },
+      {
+        "name": "TrackedExtensionResourcesAreNotAllowed",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/tracked-extension-resources-are-not-allowed.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/functions/tracked-extension-resources-are-not-allowed.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "arm-resource-invalid-envelope-property",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-envelope-property.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-invalid-envelope-property.ts"
+    },
+    "implementationPr": null,
+    "enablementPr": null
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 0,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 0,
+    "assessedSwaggerDocs": 766,
+    "suppressionsInSource": 1360,
+    "groupingKey": "`(project, rule, model, property)` or `(project, rule, path)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": 42, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 0, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 819,
+    "rawTypespec": 0,
+    "rawBreakdown": {
+      "BodyTopLevelProperties": [773, 0],
+      "SystemDataDefinitionsCommonTypes": [9, 0],
+      "TrackedExtensionResourcesAreNotAllowed": [37, 0]
+    },
+    "sharedKeys": 0,
+    "swaggerOnly": 615,
+    "typespecOnly": 0
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": null,
+      "typespec": null,
+      "swaggerLink": "#notes",
+      "typespecLink": "#notes",
+      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (30 matching cases are suppressed in TypeSpec source), while Swagger ran without suppressions."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 573,
+      "link": "cases.md#swagger-only-false-positives",
+      "explanation": "[573 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 569 non-resource payloads, 1 unused orphan model, and 3 read-only status/query responses."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+    },
+    "functionalIssues": {
+      "swagger": 4,
+      "swaggerQualifier": "observed",
+      "swaggerLink": "cases.md#swagger-only-spec-authoring",
+      "typespec": 0,
+      "explanation": "[4 spec-authoring cases](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)) where extension resources use a custom local base model instead of the standard ARM resource type."
+    },
+    "typespecImprovements": {
+      "typespec": 0,
+      "explanation": "No extra TypeSpec-only findings were observed."
+    },
+    "groupedExplanation": "Swagger: 0 shared + 615 Swagger-only = 615; TypeSpec: 0 shared + 0 TypeSpec-only = 0 (30 valid violations are explicitly suppressed in TypeSpec source).",
+    "rawExplanation": "Swagger reports per file, property, and operation (773 + 9 + 37 = 819 raw across 615 unique cases after removing multi-file and multi-method duplicates). TypeSpec emits 0 active warnings because the rule is already enforced by default with 1,360 inline suppressions across 798 files."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 573,
+        "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Non-resource payloads (async status, list wrappers, query responses) flagged as ARM resources",
+            "issues": [],
+            "swagger": 569,
+            "swaggerAnchor": "bodytoplevelproperties-non-resource-payloads",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Unused non-resource orphan model flagged for custom `systemData`",
+            "issues": [],
+            "swagger": 1,
+            "swaggerAnchor": "systemdatadefinitionscommontypes-orphan-model",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Read-only non-resource status or query responses flagged as tracked extension resources",
+            "issues": [],
+            "swagger": 3,
+            "swaggerAnchor": "trackedextensionresourcesarenotallowed-non-resource-get-payloads",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "platformGap",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 4,
+        "swaggerAnchor": "swagger-only-spec-authoring",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Extension resource uses a custom local base model with `location` instead of the standard ARM resource type",
+            "issues": [
+              { "label": "Azure/typespec-azure#6381", "url": "https://github.com/Azure/typespec-azure/issues/6381" }
+            ],
+            "swagger": 4,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 38,
+        "swaggerAnchor": "swagger-only-valid-findings",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Caught by TypeSpec and explicitly suppressed in source while Swagger ran without README suppressions",
+            "issues": [],
+            "swagger": 30,
+            "swaggerAnchor": "caught-by-typespec-and-suppressed-in-source",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Valid `systemData` findings on older Swagger versions already fixed in newer TypeSpec versions",
+            "issues": [],
+            "swagger": 8,
+            "swaggerAnchor": "older-unpaired-swagger-versions-fixed-in-typespec",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": "8 `SystemDataDefinitionsCommonTypes` findings (`HealthcareApis` `2024-03-31`, `ServiceFabric` `2021-06-01`) come from older Swagger API versions already superseded in TypeSpec."
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Reject extra top-level properties outside the standard ARM resource envelope ([BodyTopLevelProperties](#scope))",
+      "status": "Covered",
+      "outcome": "Checks all registered ARM resources and avoids 569 Swagger false positives on non-resource payloads; skips 4 resources using non-standard custom base models ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+    },
+    {
+      "behavior": "Require `systemData` to use the standard ARM common type ([SystemDataDefinitionsCommonTypes](#scope))",
+      "status": "Partial",
+      "outcome": "Rejects custom `systemData` on registered ARM resources while skipping non-resource models (avoiding orphan-model false positives)."
+    },
+    {
+      "behavior": "Forbid `location` on extension resources ([TrackedExtensionResourcesAreNotAllowed](#scope))",
+      "status": "Partial",
+      "outcome": "Catches `location` added directly on an extension or proxy resource (8 of 8 registered public cases caught and suppressed), but does not flag an extension resource explicitly modeled as a tracked resource (0 real public specs currently do this)."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(project, rule, model, property)` or `(project, rule, path)` keys with a confirmed invalid-envelope violation. Excluding 573 Swagger false positives leaves 42 confirmed valid Swagger cases (30 suppressed in TypeSpec source, 8 fixed in newer TypeSpec versions, 4 unregistered custom base models). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
+    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts do not provide a comparable [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
+    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; non-ARM, shared library, and client-only configs excluded).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

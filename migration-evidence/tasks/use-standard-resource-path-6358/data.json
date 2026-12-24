@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "rule": "use-standard-resource-path",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6358",
+    "url": "https://github.com/Azure/typespec-azure/issues/6358"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "PathContainsResourceType",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/path-contains-resource-type.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/PathContainsResourceType.ts"
+      },
+      {
+        "name": "PathForNestedResource",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/path-for-nested-resource.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/PathForNestedResource.ts"
+      },
+      {
+        "name": "PathForTrackedResourceTypes",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/path-for-tracked-resource-types.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/PathForTrackedResourceTypes.ts"
+      },
+      {
+        "name": "PathResourceProviderNamePascalCase",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/path-resource-provider-name-pascal-case.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/PathResourceProviderNamePascalCase.ts"
+      },
+      {
+        "name": "PathResourceProviderMatchNamespace",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/path-resource-provider-match-namespace.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/PathResourceProviderMatchNamespace.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "use-standard-resource-path",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/use-standard-resource-path.ts"
+    },
+    "implementationPr": {
+      "label": "Azure/typespec-azure#6163",
+      "url": "https://github.com/Azure/typespec-azure/pull/6163"
+    },
+    "enablementPr": {
+      "label": "Azure/azure-rest-api-specs#49030",
+      "url": "https://github.com/Azure/azure-rest-api-specs/pull/49030"
+    }
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 30,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 48,
+    "assessedSwaggerDocs": 766,
+    "suppressionsInSource": 0,
+    "groupingKey": "`(project, normalizedPath, category)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": null, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 30, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 903,
+    "rawTypespec": 180,
+    "rawBreakdown": {
+      "Resource type": [32, 15],
+      "Nested path": [134, 4],
+      "Tracked scope": [98, 93],
+      "Provider case": [504, 41],
+      "Provider namespace": [135, 27]
+    },
+    "sharedKeys": 93,
+    "swaggerOnly": 496,
+    "typespecOnly": 9
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": null,
+      "typespec": null,
+      "swaggerLink": "#notes",
+      "typespecLink": "#notes",
+      "explanation": "The [93 shared case keys](cases.md#shared-cases) (5 resource type, 2 nested, 31 tracked scope, 34 provider casing, 21 provider namespace) show both linters flagged the same path and category, but individual validity and version equivalence across all 93 shared keys have not been verified."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 476,
+      "qualifier": "known subtotal",
+      "link": "cases.md#swagger-only-false-positives",
+      "explanation": "[476 confirmed Swagger-only false positives](cases.md#swagger-only-false-positives) (329 valid Azure RP acronyms rejected by Swagger's strict casing pattern, 45 declared singletons, 36 actions, 23 platform/lookup routes, 16 non-resource GETs, 12 folder-name mismatches, 9 async polling routes, 4 resource-group singletons, 2 non-resource legacy routes)."
+    },
+    "typespecFalsePositives": {
+      "typespec": 4,
+      "qualifier": "known subtotal",
+      "link": "cases.md#typespec-only-rule-issues",
+      "explanation": "[4 TypeSpec false positives](cases.md#typespec-only-rule-issues) caused by an un-substituted placeholder provider name ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389))."
+    },
+    "functionalIssues": {
+      "swagger": 14,
+      "swaggerQualifier": "observed",
+      "swaggerLink": "#one-sided-cases",
+      "typespec": 5,
+      "typespecQualifier": "observed",
+      "typespecLink": "#one-sided-cases",
+      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [5 version-difference cases](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); TypeSpec-only includes [4 placeholder-name rule bugs](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) and [1 spec-authoring binding case](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
+    },
+    "typespecImprovements": {
+      "typespec": 4,
+      "qualifier": "known subtotal",
+      "link": "cases.md#typespec-only-valid-findings",
+      "explanation": "[4 confirmed TypeSpec-only valid findings](cases.md#typespec-only-valid-findings): 2 namespace-level casing warnings reported once instead of per path, plus 2 client-extension interfaces omitted from Swagger."
+    },
+    "groupedExplanation": "Unique `(project, normalizedPath, category)` keys: Swagger 93 shared + 496 Swagger-only = 589; TypeSpec 93 shared + 9 TypeSpec-only = 102.",
+    "rawExplanation": "Swagger reports per path and method across 766 versioned files (903 raw across 589 grouped cases). TypeSpec reports per operation across all versions and once per service namespace for casing (180 raw across 102 grouped cases)."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 476,
+        "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Overly strict PascalCase check rejecting valid Azure provider names (`AVS`, `AAD`, `AzureStackHCI`, `DBforPostgreSQL`, etc.)",
+            "issues": [],
+            "swagger": 329,
+            "swaggerAnchor": "swagger-fp-provider-case",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Valid non-`default` singleton child resources rejected by Swagger's hardcoded name check",
+            "issues": [],
+            "swagger": 45,
+            "swaggerAnchor": "swagger-fp-nested-singletons",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Non-resource action sub-routes flagged as invalid nested resource paths",
+            "issues": [],
+            "swagger": 36,
+            "swaggerAnchor": "swagger-fp-nested-actions",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Platform, full-ID lookup, and external-provider routes flagged as missing a resource type",
+            "issues": [],
+            "swagger": 23,
+            "swaggerAnchor": "swagger-fp-resource-type",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Read-only catalog/status GETs, proxy resources, and full-ID routes flagged as tracked resources",
+            "issues": [],
+            "swagger": 16,
+            "swaggerAnchor": "swagger-fp-tracked-non-resource",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Swagger directory-casing mismatch (`Microsoft.PowerBIdedicated` folder vs. `Microsoft.PowerBIDedicated` paths)",
+            "issues": [],
+            "swagger": 12,
+            "swaggerAnchor": "swagger-fp-provider-namespace-folder",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Long-running async polling routes flagged as invalid nested resource paths",
+            "issues": [],
+            "swagger": 9,
+            "swaggerAnchor": "swagger-fp-nested-lro-polling",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Resource-group-scoped non-`default` singletons misflagged as invalid tracked resource paths",
+            "issues": [],
+            "swagger": 4,
+            "swaggerAnchor": "swagger-fp-tracked-rg-singleton",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Non-resource legacy route returning a plain non-ARM model (`ApplicationInsights/AnalyticsItems`)",
+            "issues": [],
+            "swagger": 2,
+            "swaggerAnchor": "swagger-fp-nested-non-resource-routes",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 9,
+        "swaggerAnchor": "swagger-only-rule-issues",
+        "typespec": 4,
+        "typespecAnchor": "typespec-only-rule-issues",
+        "subrows": [
+          {
+            "label": "Operations with parameterized resource-type segments omitted by TypeSpec resource discovery",
+            "issues": [
+              { "label": "Azure/typespec-azure#6388", "url": "https://github.com/Azure/typespec-azure/issues/6388" }
+            ],
+            "swagger": 9,
+            "swaggerAnchor": "swagger-only-rule-issues",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Un-substituted `Microsoft.ThisWillBeReplaced` placeholder flagged in provider actions",
+            "issues": [
+              { "label": "Azure/typespec-azure#6389", "url": "https://github.com/Azure/typespec-azure/issues/6389" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 4,
+            "typespecAnchor": "typespec-only-rule-issues"
+          }
+        ]
+      },
+      {
+        "key": "platformGap",
+        "swagger": 5,
+        "swaggerAnchor": "swagger-only-platform-policy-gaps",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "TypeSpec checks all API versions together, while Swagger checks an older legacy snapshot",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 5,
+            "swaggerAnchor": "swagger-only-platform-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 1,
+        "typespecAnchor": "typespec-only-spec-authoring",
+        "subrows": [
+          {
+            "label": "Async status endpoint attached to a tracked resource as a standard read operation",
+            "issues": [
+              { "label": "Azure/typespec-azure#6379", "url": "https://github.com/Azure/typespec-azure/issues/6379" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "typespec-only-spec-authoring"
+          }
+        ]
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 6,
+        "swaggerAnchor": "swagger-only-valid-findings",
+        "typespec": 4,
+        "typespecAnchor": "typespec-only-valid-findings",
+        "subrows": [
+          {
+            "label": "Invalid provider namespace casing reported once at the service namespace instead of repeating per path",
+            "issues": [],
+            "swagger": 6,
+            "swaggerAnchor": "swagger-only-valid-findings",
+            "typespec": 2,
+            "typespecAnchor": "typespec-only-valid-findings"
+          },
+          {
+            "label": "Extension-scoped client interfaces imported by the TypeSpec spec but omitted from Swagger",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 2,
+            "typespecAnchor": "typespec-only-valid-findings"
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": null
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Require a literal resource type after `/providers/<namespace>` ([PathContainsResourceType](#scope))",
+      "status": "Partial",
+      "outcome": "Checks standard resource paths while avoiding 23 platform/lookup false positives, but omits parameterized resource-type paths ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388))."
+    },
+    {
+      "behavior": "Require alternating type/name segments on nested resource paths ([PathForNestedResource](#scope))",
+      "status": "Partial",
+      "outcome": "Validates declared singletons and skips action/polling routes (eliminating 90 Swagger false positives), but omits parameterized child-type paths ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388))."
+    },
+    {
+      "behavior": "Require resource-group scope for tracked resources ([PathForTrackedResourceTypes](#scope))",
+      "status": "Covered",
+      "outcome": "Checks tracked resources on non-list operations, avoiding 20 Swagger false positives on proxy resources, read-only catalogs, and singletons."
+    },
+    {
+      "behavior": "Require PascalCase for `/providers/<namespace>` segments ([PathResourceProviderNamePascalCase](#scope))",
+      "status": "Different",
+      "outcome": "Allows standard Azure provider acronyms (eliminating 329 Swagger false positives) and reports invalid service namespaces once instead of per path."
+    },
+    {
+      "behavior": "Require the provider segment to match the service namespace ([PathResourceProviderMatchNamespace](#scope))",
+      "status": "Partial",
+      "outcome": "Compares every path against the declared service namespace (avoiding 12 folder-name false positives), but falsely flags 4 un-substituted placeholder actions ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389))."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(project, normalizedPath, category)` keys with a confirmed resource-path violation. Complete valid totals remain `N/A` because the 93 shared keys have not all been individually verified for validity and version equivalence.",
+    "impactAndFiles": "**30 impacted projects** out of **497 assessed projects** (emitting warnings from **48 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [
+      {
+        "title": "Known valid subtotals",
+        "text": "On the TypeSpec-only side, at least **4** confirmed valid findings are documented in [TypeSpec-only valid findings](cases.md#typespec-only-valid-findings). On the Swagger-only side, excluding 476 confirmed false positives leaves 20 Swagger-only candidates plus the 93 unverified shared keys."
+      }
+    ],
+    "percentage": "N/A. Complete validity and version matching across the 93 shared keys are not yet established for [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
+    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because neither complete valid total is established.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings (most raw Swagger difference comes from 476 false positives and multi-file repetition).",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; non-ARM, data-plane, and shared library entrypoints excluded).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49030](https://github.com/Azure/azure-rest-api-specs/pull/49030). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

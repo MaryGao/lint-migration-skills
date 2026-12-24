@@ -1,10 +1,42 @@
-# Strict report format: `migration.md` and `cases.md`
+# Strict report format: `data.json`, `migration.md`, and `cases.md`
 
-Use this contract for every `migration.md` and `cases.md` pair produced by this skill (implementation, enablement, standalone full-population coverage reports, and selected-subset validation reports). Keep `migration.md` concise and put per-case evidence in `cases.md`. Follow the canonical structure of [resource-required-operations `migration.md`](https://github.com/MaryGao/typespec-azure-paging/blob/d82c655a749f0caae9892fa361b06ea2d523d8da/migration-evidence/resource-required-operations/migration.md) and its linked [`cases.md`](https://github.com/MaryGao/typespec-azure-paging/blob/d82c655a749f0caae9892fa361b06ea2d523d8da/migration-evidence/resource-required-operations/cases.md).
+Use this two-step contract for every migration report produced by this skill (implementation, enablement, standalone full-population coverage reports, and selected-subset validation reports). It separates **evidence collection (`data.json` + `cases.md`)** from **report formatting (`migration.md`)** so future format changes only re-render from `data.json` without re-running coverage scans.
+
+Follow the canonical [report template](report-authoring/migration.md) and [authoring guide & shared glossary](report-authoring/GUIDANCE.md).
+
+## Two-step workflow (data vs. format)
+
+1. **Step 1 — Collect & save data (`cases.md` + `data.json`):**
+   - Run paired validation and evidence-driven case classification.
+   - Write per-case evidence with pinned dual public source links (TypeSpec + Swagger) in `cases.md`.
+   - Save all structured report facts in a single self-contained **`data.json`** file in the same directory as `cases.md`.
+   - Record full population metadata (assessed projects, impacted projects, unique assessed spec files, diagnostic-source files, raw counts by sub-category, suppression counts, revisions, PR/issue/doc links, validity assessments, and plain-English descriptions) in `data.json` so future format updates can add or reorder columns without re-scanning specs.
+2. **Step 2 — Render & verify format (`migration.md`):**
+   - Render `migration.md` deterministically from `data.json`:
+     ```powershell
+     node tools/report-renderer/render-report.mjs <path-to-data.json>
+     # Or re-render every published task report after a format update:
+     npm run render:all
+     ```
+   - Verify `data.json`, `migration.md`, and `cases.md`:
+     ```powershell
+     node tools/report-verifier/verify-report.mjs <path-to-migration.md>
+     # Or verify every published report and confirm zero drift from data.json:
+     npm run verify:all
+     ```
+
+## Audience, wording, and linking rules
+
+- **Simple, direct, plain English:** Write `migration.md` for readers who do not know TypeSpec or Swagger linter internals. Avoid internal compiler/resolver/plugin API names, template/decorator names, and raw build details (put technical specifics in linked GitHub issues, `cases.md`, or `data.json` metadata).
+- **Link every rule and number:**
+  - Link every Swagger rule and TypeSpec rule to its **human-readable rule documentation** (pinned to a commit when available).
+  - Link every value in `Coverage` (`N/A` or numeric) to `#notes` or the `cases.md` section that explains it.
+  - Link every non-zero count (and `N/A`) in `Why diagnostic counts differ` and `One-sided cases` to its exact `cases.md#<anchor>`, `#one-sided-cases`, or `#notes`.
+  - Link every GitHub issue or PR as `[owner/repo#number](https://github.com/...)` — never leave bare `#1234` references.
 
 ## Required `migration.md` section order
 
-Include these **7 sections in this exact order** (no extra top-level sections, no reordered headings), progressing from scope and coverage totals to reconciliation and detailed one-sided case breakdowns:
+Include these **7 sections in this exact order** (no extra top-level sections, no reordered headings):
 
 1. `# Migration report: \`<rule>\``
 2. `## Scope`
@@ -12,134 +44,203 @@ Include these **7 sections in this exact order** (no extra top-level sections, n
 4. `## Why diagnostic counts differ`
 5. `## One-sided cases`
 6. `## Function-level coverage`
-7. `## Run settings and evidence`
+7. `## Notes`
 
 ### 1. `# Migration report: \`<rule>\``
 
-Use the unqualified TypeSpec rule name in backticks (for example, `# Migration report: \`private-link-resource-schema\``).
+Use the unqualified TypeSpec rule name in backticks (for example, `# Migration report: \`resource-missing-list\``).
 
 ### 2. `## Scope`
 
-Provide a concise bullet list:
+Start with the italic shared-glossary sentence linking to `report-authoring/GUIDANCE.md#terminology`, followed by **4 concise bullets**:
 
-- `Swagger rules:` exact Swagger rule ID(s) (with implementation/doc links if helpful).
-- `TypeSpec rule:` unqualified TypeSpec rule name.
-- `Activation:` current ruleset state (e.g., opt-in in `resource-manager` and package `all` rulesets, or enabled in target repo).
-- `Implementation:` (or `Enablement:`) link to the tracking PR/issue and target branch.
-- `Population scope:` state whether this is a full eligible population, suitable-services population, or a **selected subset** (for a subset or pilot, explicitly state it is a selected subset for validation and **not** a full-population coverage claim).
+- `**Swagger rules:**` clickable rule name/code links to pinned human-readable rule documentation.
+- `**TypeSpec rule:**` clickable TypeSpec rule name link to pinned human-readable rule documentation.
+- `**Implementation PR:**` link **only** to the implementation PR (never a coverage tracking issue); leave empty when none exists.
+- `**Enablement PR:**` link **only** to the specs enablement PR; leave empty when none exists.
+
+Put activation state, coverage tracking issue, and population/release qualifications in `## Notes`.
 
 ### 3. `## Coverage`
 
-- State the selected, assessed, and unassessed project and Swagger document counts, compiler errors or ambient diagnostics, and whether Swagger results were newly executed or reused after verifying input hashes. Keep unassessed entries explicit and separate from clean/zero results.
-- Include a compact diagnostics table with `Swagger` and `TypeSpec` rows and a `Total` column (add rule-specific sub-category columns when the rule checks distinct categories, such as PUT/PATCH or connection/link GETs):
+Include one **5-column, 1-data-row** summary table (every cell linked to `#notes` or its `cases.md` anchor):
 
 ```markdown
-| Evidence | <Category A> | <Category B> | Total |
-| -------- | -----------: | -----------: | ----: |
-| Swagger  |            0 |            0 |     0 |
-| TypeSpec |            0 |            0 |     0 |
+| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
+| ---: | ---: | ---: | ---: | ---: |
+| [N or N/A](#notes) | [N or N/A](#notes) | [P% or N/A](#notes) | [N](#notes) | [N](#notes) |
 ```
 
-- Follow the table with one pinned-revisions line naming the `Candidate` commit link, `Public specs main` (or target repo) commit link, and the pinned population list or manifest reference.
+- `Swagger valid grouped findings` / `TypeSpec valid grouped findings`: confirmed complete valid grouped totals, or `N/A` if shared-key validity, matching, or suppression comparability is incomplete.
+- `Percentage`: proposed Swagger baseline recall (`M / (M + S) × 100`), or `N/A` if unresolved or denominator is `0`.
+- `TypeSpec impacted projects`: distinct projects emitting at least one observed TypeSpec diagnostic (including false positives; `0` if none).
+- `TypeSpec spec files`: unique assessed TypeSpec (`.tsp`) input files across the assessed population.
 
 ### 4. `## Why diagnostic counts differ`
 
-Include the reconciliation table with these exact 4 columns and 6 rows:
+Include the 4-column comparison table with **these exact 7 rows in this exact order**:
 
 ```markdown
 | Comparison | Swagger | TypeSpec | Explanation |
-|---|---:|---:|---|
-| Raw diagnostics | R_s | R_t | Explain per-document vs per-operation/scope reporting and any raw-to-grouped multiplicity. |
-| [Shared case keys](cases.md#shared-cases) | S | S | State the exact grouping key (e.g., service, path/operation, kind). |
-| [Swagger-only cases](cases.md#swagger-only-false-positives) | SO | 0 | Reported only by Swagger for the grouped key. |
-| TypeSpec-only cases | 0 | TO | Linked breakdown by disposition (confirmed issues, known issues, confirmed valid, unresolved). |
-| Total grouped cases | S + SO | S + TO | Swagger: S + SO; TypeSpec: S + TO. |
-| Raw difference | | | Swagger minus TypeSpec: **R_s − R_t = ±D**. |
+| --- | ---: | ---: | --- |
+| Equivalent cases | [N or N/A](#notes) | [N or N/A](#notes) | Plain-English explanation of verified equivalence or why it is N/A. |
+| Swagger False positives | [N](cases.md#swagger-only-false-positives) | - | Linked confirmed Swagger false positives (label `(known subtotal)` if partial). |
+| TypeSpec False Positives | - | [N](cases.md#...) | Linked confirmed TypeSpec false positives (label `(known subtotal)` if partial). |
+| Functional issues | [N (observed)](#one-sided-cases) | [N (observed)](#one-sided-cases) | Linked rule, platform/versioning, and spec-authoring observations (not validity totals). |
+| TypeSpec Improvements | - | [N](cases.md#typespec-only-valid-findings) | Linked confirmed valid extra coverage or intentional broader checks. |
+| Grouped cases (all observations) | [S + SO](cases.md) | [S + TO](cases.md) | Grouping key and `shared + one-sided` breakdown on each side. |
+| Raw diagnostics | [R_s](#notes) | [R_t](#notes) | Plain-English explanation of why raw warning counts differ from grouped cases. |
 ```
 
-- Omit the markdown link on `Shared case keys` or `Swagger-only cases` only when the count is `0` (or link to the `0 cases` section if present).
-- End the section with the caveat: matching grouped totals do not imply individual diagnostics pair, and shared case keys do not establish operation-level or version-level parity.
+- Use `-` (not `0`) in inapplicable cells (`Swagger False positives` TypeSpec column, `TypeSpec False Positives` Swagger column, `TypeSpec Improvements` Swagger column).
+- Use `0` only for measured zeroes.
+- End the section with the caveat that matching grouped totals do not imply individual diagnostics pair and shared keys do not prove operation-, path-, or version-level parity.
 
 ### 5. `## One-sided cases`
 
-- Keep prose minimal — let the two-level table carry the breakdown:
-  - **Before the table:** one short line stating **N Swagger-only** and **M TypeSpec-only** grouped cases and the grouping key (do not repeat per-category counts in prose).
-  - **Table:** exact column headers, right-aligned counts, and the **6 canonical top-level disposition categories** (consistent across all rules). Whenever a category is nonzero, add indented **second-level plain-English sub-rows** (`&nbsp;&nbsp;↳ <plain-English cause> (<clickable issue link if applicable>)`) under its bold parent row so readers can understand every category directly from the table and click any count to jump to its exact section in `cases.md`:
-
-```markdown
-| Disposition | Swagger-only | TypeSpec-only |
-|---|---:|---:|
-| **Swagger false positive** | **[N](cases.md#swagger-only-false-positives)** | 0 |
-| &nbsp;&nbsp;↳ `<plain-English Swagger FP mechanism>` | [N](cases.md#...) | 0 |
-| **TypeSpec rule / resolver issue** | 0 | **[N](cases.md#typespec-only-rule-issues)** |
-| &nbsp;&nbsp;↳ `<plain-English rule/resolver defect>` ([#NNNN](https://github.com/Azure/typespec-azure/issues/NNNN)) | 0 | [N](cases.md#typespec-only-rule-issues) |
-| **TypeSpec platform / policy gap** | **[N](cases.md#swagger-only-platform-policy-gaps)** | **[N](cases.md#typespec-only-platform-policy-gaps)** |
-| &nbsp;&nbsp;↳ Declaration-view vs. version-snapshot linting ([#5875](https://github.com/Azure/typespec-azure/issues/5875)) | [N](cases.md#swagger-only-platform-policy-gaps) | [N](cases.md#typespec-only-platform-policy-gaps) |
-| **TypeSpec spec authoring** ([#6300](https://github.com/Azure/typespec-azure/issues/6300)) | **[N](cases.md#swagger-only-spec-authoring)** | **[N](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ `<plain-English authoring pattern>` ([#NNNN](https://github.com/Azure/typespec-azure/issues/NNNN)) | [N](cases.md#...) | [N](cases.md#...) |
-| **Valid finding or intentional difference** | **[N](cases.md#swagger-only-valid-findings)** | **[N](cases.md#typespec-only-valid-findings)** |
-| &nbsp;&nbsp;↳ `<plain-English valid/intentional reason>` | [N](cases.md#...) | [N](cases.md#...) |
-| **Needs investigation** | 0 | **[N](cases.md#typespec-only-needs-investigation)** |
-| &nbsp;&nbsp;↳ `<plain-English blocker / unassessed counterpart>` | 0 | [N](cases.md#typespec-only-needs-investigation) |
-| **Total (unique cases)** | **N** | **M** |
-```
-
-- Link every nonzero count (on both parent rows and sub-rows) directly to its section or `###` sub-section anchor in `cases.md`; leave zero counts as plain `0`. Avoid ` — ` em-dashes in `cases.md` headings (use `: `) so GitHub GFM anchors match `verify-report.mjs`.
-- **Mandatory tracking issues (categories 2, 3, and 4):** Every nonzero row in `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub tracking issue link (`[#NNNN](https://github.com/Azure/typespec-azure/issues/NNNN)`, not plain backticks, so links work in the separate evidence repo) alongside a short plain-English description, under `#5861` for rule/resolver and platform/policy gaps, or under `#6300` for spec authoring (create a new sub-issue if none exists). Keep `TypeSpec rule / resolver issue` strictly for linter/resolver defects in `typespec-azure` (`#5861`), `TypeSpec platform / policy gap` for tracked platform/policy issues under `#5861` (such as `#5875`), and `TypeSpec spec authoring` for spec-side authoring issues (such as `#5886`, `#6301`, `#6303`, `#6372`, `#6379`, `#6381` — note that `#5886` collection GETs authored as parent actions are spec-authoring issues, not `resolveArmResources` bugs, even if existing specs may not be fixed). If a case overlaps multiple tracked issues, mark the overlapping row with `*`, add an `*Overlap note:*` paragraph immediately below the table, and count each unique case once in `**Total (unique cases)**`.
-- **After the table:** keep **only** necessary overlap / comparison-limit notes (for example, an `*Overlap note:*` when a case maps to multiple rows, and a 1-line note if unpaired API versions or unassessed counterparts overlap the table). Do **not** add redundant `- **Swagger-only:**` / `- **TypeSpec-only:**` bullets that restate the table rows.
+- **Before the table:** one short line stating **N Swagger-only**, **M TypeSpec-only**, and **[S](cases.md#shared-cases)** shared keys, noting dispositions are observed causes rather than validity totals.
+- **Table:** exact column headers (`Disposition | Swagger-only | TypeSpec-only`) and these **6 canonical top-level disposition categories in exact order**:
+  1. `**Swagger false positive**`
+  2. `**TypeSpec rule / resolver issue**`
+  3. `**TypeSpec platform / policy gap**`
+  4. `**TypeSpec spec authoring**` (link `[Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)` when non-zero)
+  5. `**TypeSpec Improvements**`
+  6. `**Needs investigation**`
+  followed by `**Total (unique observed cases)**`.
+- Add indented plain-English sub-rows (`&nbsp;&nbsp;↳ <plain-English cause> ([owner/repo#NNNN](...))`) for every non-zero category; omit zero-only sub-rows.
+- Link every non-zero count (parent and sub-row) directly to its `cases.md#<anchor>` heading; leave zero counts as plain `0`. Avoid ` — ` em-dashes in `cases.md` headings so GitHub GFM anchors match `verify-report.mjs`.
+- **Mandatory tracking issues (categories 2, 3, and 4):** Every non-zero row in `TypeSpec rule / resolver issue`, `TypeSpec platform / policy gap`, and `TypeSpec spec authoring` **must** cite a clickable GitHub issue link under `Azure/typespec-azure#5861` (rule/resolver or platform/policy) or `Azure/typespec-azure#6300` (spec authoring).
+- **After the table:** keep only necessary overlap or comparison-limit notes (e.g., unpaired API versions).
 
 ### 6. `## Function-level coverage`
 
-Include a concise 2-column table with **one short plain-English line per Swagger check** (lead each outcome with a status like **Covered**, **Partial**, **Different**, or **Not covered**; avoid TypeSpec compiler API jargon like `createMetadataInfo` or `Visibility.Read`):
+Include a 2-column table (`Swagger behavior | TypeSpec outcome and limit`) with **one short plain-English line per mapped Swagger requirement**, linking every Swagger rule name/code to its documentation and leading each outcome with **Covered**, **Partial**, **Different**, or **Not covered**.
 
-```markdown
-| Swagger behavior | TypeSpec outcome and limit |
-| ---------------- | -------------------------- |
-| ... | **Covered** / **Partial** / **Different** — one-line plain-English summary of behavior and key limit. |
+### 7. `## Notes`
+
+Include concise, plain-English bullets for:
+- **Count basis:** grouping key, validity rules, and known valid subtotals (or why complete totals are `N/A`).
+- **TypeSpec impact and files:** impacted projects out of assessed projects, diagnostic-source files subset, and unique assessed TypeSpec input files basis.
+- **Percentage:** named metric and exact fraction, or plain-English reason for `N/A`, linking to [the percentage method](report-authoring/GUIDANCE.md#proposed-percentage-method).
+- **Difference:** Swagger minus TypeSpec on complete valid grouped findings (or `N/A`).
+- **Raw difference:** `Swagger minus TypeSpec: R_s - R_t = ±D`.
+- **Population scope:** full eligible population vs. selected subset, excluded/unassessed boundaries.
+- **Revisions and run policy:** pinned candidate commit, specs commit, activation state, coverage tracking issue link, and plain-English run/suppression policy.
+- **Evidence:** links to `[Detailed cases](cases.md)` and `[structured report data](data.json)`.
+
+## Canonical `data.json` schema (`schemaVersion: 1`)
+
+Each report folder stores one `data.json` file alongside `cases.md` and `migration.md`:
+
+```json
+{
+  "schemaVersion": 1,
+  "rule": "<unqualified-typespec-rule>",
+  "trackingIssue": { "label": "Azure/typespec-azure#6356", "url": "https://..." },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      { "name": "RuleName", "code": "R4015", "docUrl": "https://...", "sourceUrl": "https://..." }
+    ],
+    "typespecRule": { "name": "rule-name", "docUrl": "https://...", "sourceUrl": "https://..." },
+    "implementationPr": { "label": "Azure/typespec-azure#6258", "url": "https://..." },
+    "enablementPr": { "label": "Azure/azure-rest-api-specs#49041", "url": "https://..." }
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 73,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 189,
+    "assessedSwaggerDocs": 750,
+    "suppressionsInSource": 0,
+    "groupingKey": "`(service, model)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": null, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 73, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 82,
+    "rawTypespec": 256,
+    "rawBreakdown": { "Nested (R4015)": [64, null] },
+    "sharedKeys": 43,
+    "swaggerOnly": 29,
+    "typespecOnly": 147
+  },
+  "comparison": {
+    "equivalent": { "swagger": null, "typespec": null, "swaggerLink": "#notes", "typespecLink": "#notes", "explanation": "..." },
+    "swaggerFalsePositives": { "swagger": 25, "qualifier": "known subtotal", "link": "cases.md#swagger-only-false-positives", "explanation": "..." },
+    "typespecFalsePositives": { "typespec": 43, "qualifier": "known subtotal", "link": "cases.md#...", "explanation": "..." },
+    "functionalIssues": { "swagger": 4, "swaggerQualifier": "observed", "swaggerLink": "cases.md#...", "typespec": 74, "typespecQualifier": "observed", "typespecLink": "#one-sided-cases", "explanation": "..." },
+    "typespecImprovements": { "typespec": 73, "qualifier": "known subtotal", "link": "cases.md#typespec-only-valid-findings", "explanation": "..." },
+    "groupedExplanation": "...",
+    "rawExplanation": "..."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 25, "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0, "typespecAnchor": null,
+        "subrows": [
+          { "label": "...", "issues": [], "swagger": 18, "swaggerAnchor": "...", "typespec": 0, "typespecAnchor": null }
+        ]
+      }
+    ],
+    "comparisonLimitNote": "...",
+    "overlapNote": null
+  },
+  "functionCoverage": [
+    { "behavior": "...", "status": "Covered", "outcome": "..." }
+  ],
+  "notes": {
+    "countBasis": "...",
+    "impactAndFiles": "...",
+    "extraBullets": [
+      { "title": "Known valid subtotals", "text": "..." }
+    ],
+    "percentage": "...",
+    "difference": "...",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "...",
+    "revisions": {
+      "candidate": { "label": "d0ec0f05", "url": "https://..." },
+      "specs": { "label": "9996ffa6", "url": "https://..." },
+      "policy": "..."
+    },
+    "evidence": "..."
+  }
+}
 ```
-
-Distinguish executable behavior from documentation/diagnostic wording, and link the pinned Swagger rule implementation only when clarifying non-obvious behavior.
-
-### 7. `## Run settings and evidence`
-
-Keep this section short — **3 concise bullets** (leave file SHA-256 hashes, plugin internals, and per-project receipts in local validation storage, and do not repeat caveats already stated above):
-
-- **Tools:** TypeSpec compiler version (declaration view, source suppressions kept); Swagger validator and rulesets versions (fresh run or reused from pinned commit, README suppressions off/on).
-- **Selection:** One-line Swagger version/root-document selection policy (and subset criteria if not full population).
-- **Evidence:** Link to `[cases.md](cases.md)` (note raw logs/receipts are kept locally).
 
 ## Required `cases.md` structure and conventions
 
 - Title: `# <Rule or short topic> migration case evidence`
 - Intro paragraph: Candidate commit SHA, specs commit SHA, Swagger execution/reuse note, concise summary of what the rule checks, and link to `[migration.md](migration.md)`.
 - Grouping paragraph: Exact grouping key and explicit note that a shared key is not proof of operation-level equivalence.
-- One `##` section per linked anchor from `migration.md`, using predictable headings so every anchor resolves:
-  - `## Swagger-only false positives` (and/or `## Swagger-only confirmed valid findings`, `## Swagger-only needs investigation` when applicable)
-  - `## TypeSpec-only confirmed issues`
-  - `## TypeSpec-only known issues`
-  - `## TypeSpec-only confirmed valid findings` (when applicable)
-  - `## TypeSpec-only needs investigation`
-  - `## Shared ... cases`
-- Begin each section with `**N cases.**` (including `**0 cases.**` for empty sections kept for explicit accountability).
-- In every case table, include the service/resource (or operation/path), sub-category/kind, compared versions (TypeSpec / warning version and selected Swagger version), and evidence-backed cause.
-- **Dual pinned source links:** Whenever a TypeSpec declaration/operation and a Swagger operation/schema both exist for a case, link **both** pinned public GitHub source URLs at the assessed specs commit (not only Swagger JSON links, and never local-only filesystem paths).
+- One `##` / `###` heading per linked anchor from `data.json` / `migration.md`, starting each section with `**N cases.**`.
+- **Dual pinned source links:** Whenever both a TypeSpec declaration/operation and a Swagger operation/schema exist, link **both** pinned public GitHub source URLs at the assessed specs commit (never local-only filesystem paths).
 
 ## Pre-publication format-conformance checklist
 
-When working from this repository, run the automated verifier before finalizing or publishing:
+Run both commands before finalizing or publishing:
 
 ```powershell
-node tools/report-verifier/verify-report.mjs <path-to-migration.md> [<path-to-cases.md>]
+node tools/report-renderer/render-report.mjs <path-to-data.json>
+node tools/report-verifier/verify-report.mjs <path-to-migration.md>
 ```
 
-Verify all 6 items (automated check + manual review of evidence accuracy):
+Verify all 7 items:
 
-1. **Exact sections:** `migration.md` has all 7 required headings in exact order.
-2. **Exact tables:** `One-sided cases`, `Coverage`, `Why diagnostic counts differ` (all 6 rows including `Raw difference`), and `Function-level coverage` use the required columns and formatting.
-3. **Exact arithmetic:**
-   - `**Total (unique cases)**` in `One-sided cases` equals the unique Swagger-only (`SO`) and TypeSpec-only (`TO`) counts (with overlap note if any case appears in more than one tracked-issue row).
-   - `Total grouped cases` equals `S + SO` (Swagger) and `S + TO` (TypeSpec).
-   - `Raw difference` equals `R_s − R_t` with exact sign, and any difference between raw diagnostics and grouped cases is explained in the `Raw diagnostics` row.
-4. **Anchor integrity:** Every `[count](cases.md#<anchor>)` link in `migration.md` matches an actual `##` heading in `cases.md`.
-5. **Evidence integrity:** Every classified case in `cases.md` cites pinned public source URLs (TypeSpec and Swagger where both exist) and contains no local-only file paths in published prose.
-6. **Scope honesty:** Selected subsets/pilots are explicitly labeled as non-full-population runs; unassessed projects/documents are reported separately from zero-finding results; unresolved findings remain in `Needs investigation`.
+1. **Data-to-format sync:** `data.json` exists alongside `migration.md` and `render-report.mjs --check` confirms zero drift.
+2. **Exact sections:** `migration.md` has all 7 required headings in exact order, ending with `## Notes`.
+3. **Exact tables:** `Coverage` (5 columns, 1 row), `Why diagnostic counts differ` (exact 7 rows in required order, `-` for inapplicable cells), `One-sided cases` (6 canonical categories with `TypeSpec Improvements`), and `Function-level coverage` (2 columns).
+4. **Exact arithmetic:** `shared + swaggerOnly === groupedSwagger`, `shared + typespecOnly === groupedTypespec`, `Total (unique observed cases)` matches `swaggerOnly`/`typespecOnly`, and `Raw difference` equals `R_s - R_t`.
+5. **Every rule and number linked:** Every Swagger/TypeSpec rule links to documentation, every `Coverage` value and non-zero/N/A table count links to `cases.md#<anchor>`, `#one-sided-cases`, or `#notes`, and every GitHub issue/PR is a clickable link.
+6. **Simple, direct plain English:** No internal compiler, resolver, template, or validator plugin implementation jargon in `migration.md`.
+7. **Anchor & evidence integrity:** Every `cases.md#<anchor>` and relative link resolves cleanly, `cases.md` cites pinned public source URLs, and zero local filesystem paths appear anywhere.

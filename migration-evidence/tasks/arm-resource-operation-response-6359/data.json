@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "rule": "arm-resource-operation-response",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6359",
+    "url": "https://github.com/Azure/typespec-azure/issues/6359"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "PutGetPatchResponseSchema",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/put-get-patch-response-schema.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/az-arm.ts"
+      },
+      {
+        "name": "PutRequestResponseSchemeArm",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/put-request-response-scheme-arm.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/az-arm.ts"
+      },
+      {
+        "name": "XmsResourceInPutResponse",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/xms-resource-in-put-response.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/spectral/az-arm.ts"
+      },
+      {
+        "name": "GetCollectionResponseSchema",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/get-collection-response-schema.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/GetCollectionResponseSchema.ts"
+      }
+    ],
+    "typespecRule": {
+      "name": "arm-resource-operation-response",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-operation-response.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/arm-resource-operation-response.ts"
+    },
+    "implementationPr": {
+      "label": "Azure/typespec-azure#5423",
+      "url": "https://github.com/Azure/typespec-azure/pull/5423"
+    },
+    "enablementPr": null
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 60,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 186,
+    "assessedSwaggerDocs": 766,
+    "suppressionsInSource": 0,
+    "groupingKey": "`(project, category, normalizedPath)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": null, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 60, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 530,
+    "rawTypespec": 296,
+    "rawBreakdown": {
+      "PUT/GET/PATCH": [59, 59],
+      "PUT req/resp": [249, 183],
+      "PUT x-ms-resource": [178, 45],
+      "LIST collection": [44, 9]
+    },
+    "sharedKeys": 194,
+    "swaggerOnly": 96,
+    "typespecOnly": 95
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": null,
+      "typespec": null,
+      "swaggerLink": "#notes",
+      "typespecLink": "#notes",
+      "explanation": "The [194 shared case keys](cases.md#shared-cases) (3 PUT/GET/PATCH, 145 PUT request/response, 45 PUT resource marker, 1 LIST) show both linters flagged the same path and category, but individual validity and version equivalence across all 194 shared keys have not been verified."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 43,
+      "qualifier": "known subtotal",
+      "link": "cases.md#swagger-only-false-positives",
+      "explanation": "[43 confirmed Swagger-only false positives](cases.md#swagger-only-false-positives) (35 empty-response comparisons, 3 list+PUT paths, 3 mismatched collection/item GET pairs, 2 matching collection responses). Shared-key validity is not yet complete."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No confirmed TypeSpec rule false positives were isolated separately; [40 spec-authoring cases](cases.md#typespec-only-spec-authoring) and [20 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) require case-by-case validity review."
+    },
+    "functionalIssues": {
+      "swagger": 39,
+      "swaggerQualifier": "observed",
+      "swaggerLink": "#one-sided-cases",
+      "typespec": 60,
+      "typespecQualifier": "observed",
+      "typespecLink": "#one-sided-cases",
+      "explanation": "Observed cause groups, not validity totals: Swagger-only includes [2 resource-discovery misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [25 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [12 spec-authoring gaps](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)); TypeSpec-only includes [20 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [40 spec-authoring cases](cases.md#typespec-only-spec-authoring)."
+    },
+    "typespecImprovements": {
+      "typespec": 35,
+      "qualifier": "known subtotal",
+      "link": "cases.md#typespec-only-valid-findings-and-intentional-differences",
+      "explanation": "[35 confirmed TypeSpec-only valid findings](cases.md#typespec-only-valid-findings-and-intentional-differences): 20 PUTs missing a request body, 13 stricter canonical resource-model and 2xx checks, and 2 async `202`-only PUT request mismatches."
+    },
+    "groupedExplanation": "Unique `(project, category, normalizedPath)` keys: Swagger 194 shared + 96 Swagger-only = 290; TypeSpec 194 shared + 95 TypeSpec-only = 289.",
+    "rawExplanation": "Swagger reports once per Swagger file (multi-file services like Network and API Management repeat warnings across files: 530 raw across 290 grouped cases). TypeSpec reports once per operation across all versions (296 raw across 289 grouped cases)."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 43,
+        "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Empty `200`/`202`/`204` response compared as a distinct schema",
+            "issues": [],
+            "swagger": 35,
+            "swaggerAnchor": "void-or-empty-200202204-response-compared-as-a-schema",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Collection path defining both a list GET and a PUT",
+            "issues": [],
+            "swagger": 3,
+            "swaggerAnchor": "collection-path-with-both-list-get-and-put",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "List GET compared against an unrelated single-item GET",
+            "issues": [],
+            "swagger": 3,
+            "swaggerAnchor": "collection-get-paired-with-unrelated-individual-get",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Valid bare-array or matching collection response misflagged",
+            "issues": [],
+            "swagger": 2,
+            "swaggerAnchor": "bare-array-or-matching-collection-response",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 2,
+        "swaggerAnchor": "swagger-only-rule-issues",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Custom Azure resources omitted by TypeSpec resource discovery",
+            "issues": [
+              { "label": "Azure/typespec-azure#5919", "url": "https://github.com/Azure/typespec-azure/issues/5919" }
+            ],
+            "swagger": 2,
+            "swaggerAnchor": "resources-marked-with-customazureresource-omitted-by-resolvearmresources",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "platformGap",
+        "swagger": 25,
+        "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+        "typespec": 20,
+        "typespecAnchor": "typespec-only-platform-and-policy-gaps",
+        "subrows": [
+          {
+            "label": "List GET written as a parent action or provider operation instead of a standard resource list",
+            "issues": [
+              { "label": "Azure/typespec-azure#5886", "url": "https://github.com/Azure/typespec-azure/issues/5886" }
+            ],
+            "swagger": 24,
+            "swaggerAnchor": "collection-get-authored-as-parent-action-or-provider-operation",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 1,
+            "swaggerAnchor": "declaration-view-vs-version-snapshot-drift",
+            "typespec": 20,
+            "typespecAnchor": "typespec-only-platform-and-policy-gaps"
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 12,
+        "swaggerAnchor": "swagger-only-spec-authoring",
+        "typespec": 40,
+        "typespecAnchor": "typespec-only-spec-authoring",
+        "subrows": [
+          {
+            "label": "Non-resource or child sub-routes attached to a parent resource model",
+            "issues": [
+              { "label": "Azure/typespec-azure#6379", "url": "https://github.com/Azure/typespec-azure/issues/6379" }
+            ],
+            "swagger": 1,
+            "swaggerAnchor": "sub-route-put-misbound-as-lifecycle-read",
+            "typespec": 30,
+            "typespecAnchor": "non-lifecycle-sub-routes-bound-to-parent-resource-models"
+          },
+          {
+            "label": "Legacy Azure resource models not registered as standard ARM resources",
+            "issues": [
+              { "label": "Azure/typespec-azure#6381", "url": "https://github.com/Azure/typespec-azure/issues/6381" }
+            ],
+            "swagger": 8,
+            "swaggerAnchor": "legacy-unregistered-resource-models",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Local wrapper resource model overriding request or response with a different model",
+            "issues": [
+              { "label": "Azure/typespec-azure#6300", "url": "https://github.com/Azure/typespec-azure/issues/6300" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 8,
+            "typespecAnchor": "local-wrapper-resource-model-overriding-response-or-request-with-commontypes-or-sibling-model"
+          },
+          {
+            "label": "Resource PUT authored outside standard resource operations",
+            "issues": [
+              { "label": "Azure/typespec-azure#6304", "url": "https://github.com/Azure/typespec-azure/issues/6304" }
+            ],
+            "swagger": 3,
+            "swaggerAnchor": "resource-put-authored-outside-resource-lifecycle",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "RecoveryServices `vaults/certificates` bound to parent `Vault` instead of its own child resource",
+            "issues": [
+              { "label": "Azure/typespec-azure#6301", "url": "https://github.com/Azure/typespec-azure/issues/6301" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "recoveryservices-vaultscertificates-bound-to-parent-vault"
+          },
+          {
+            "label": "Search `createQueryKey` POST written as a resource create operation",
+            "issues": [
+              { "label": "Azure/typespec-azure#6303", "url": "https://github.com/Azure/typespec-azure/issues/6303" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "search-createquerykey-post-authored-with-createorupdatesync"
+          }
+        ]
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 14,
+        "swaggerAnchor": "swagger-only-valid-findings-and-intentional-differences",
+        "typespec": 35,
+        "typespecAnchor": "typespec-only-valid-findings-and-intentional-differences",
+        "subrows": [
+          {
+            "label": "PUT operation missing a request body (skipped by Swagger)",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 20,
+            "typespecAnchor": "put-operation-missing-request-body"
+          },
+          {
+            "label": "Stricter checks against the canonical resource model across all `2xx` responses (including GET-only and `201`/`202`)",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 13,
+            "typespecAnchor": "canonical-resource-model-and-all-2xx-response-checks"
+          },
+          {
+            "label": "Non-resource action or provider PUT intentionally outside resource request-body check",
+            "issues": [],
+            "swagger": 7,
+            "swaggerAnchor": "non-resource-action-or-provider-put-outside-lifecycle-request-check",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Duplicate secondary warning skipped when the primary response mismatch is already reported",
+            "issues": [],
+            "swagger": 4,
+            "swaggerAnchor": "duplicate-nonresourceresponse-suppressed-after-default-failure",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Issue already caught under response mismatch or valid discriminated subtype allowed",
+            "issues": [],
+            "swagger": 3,
+            "swaggerAnchor": "violation-reported-under-response-mismatch-or-discriminated-subtype-allowed",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Long-running `202`-only PUT with a mismatched request body",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 2,
+            "typespecAnchor": "202-only-lro-put-with-mismatched-request-body"
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": null
+  },
+  "functionCoverage": [
+    {
+      "behavior": "PUT, GET, and PATCH on the same path must return the same response schema ([PutGetPatchResponseSchema](#scope))",
+      "status": "Covered",
+      "outcome": "Checks every resource GET, PUT, and PATCH `2xx` body against the resource model, skips empty responses, and allows valid subtypes; misses unregistered legacy resources ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+    },
+    {
+      "behavior": "PUT request body must match its `200`/`201` response schema ([PutRequestResponseSchemeArm](#scope))",
+      "status": "Different",
+      "outcome": "Compares resource PUT request bodies against the resource model (also catching missing request bodies and `202`-only async PUTs); does not check non-resource action PUTs or unassociated PUTs ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304))."
+    },
+    {
+      "behavior": "PUT `200`/`201` response must be marked as an Azure resource ([XmsResourceInPutResponse](#scope))",
+      "status": "Covered",
+      "outcome": "Checks PUT `200`/`201` responses for the Azure resource marker without duplicating warnings; misses custom unregistered resources ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+    },
+    {
+      "behavior": "List GET item schema must match the single-item GET response ([GetCollectionResponseSchema](#scope))",
+      "status": "Partial",
+      "outcome": "Checks standard resource list responses against the resource model; misses list GETs written as parent actions or provider operations ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886))."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(project, category, normalizedPath)` keys with a confirmed request/response schema violation. Complete valid totals are `N/A` because the 194 shared keys and 60 TypeSpec-only functional-issue keys have not all been individually verified for violation validity and version equivalence.",
+    "impactAndFiles": "**60 impacted projects** out of **497 assessed projects** (emitting warnings from **186 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [
+      {
+        "title": "Known valid subtotals",
+        "text": "On the TypeSpec-only side, at least **35** confirmed valid additional findings are documented in [TypeSpec-only valid findings](cases.md#typespec-only-valid-findings-and-intentional-differences). On the Swagger-only side, excluding 43 confirmed false positives leaves up to 53 Swagger-only candidates plus the 194 unverified shared keys."
+      }
+    ],
+    "percentage": "N/A. Complete validity and operation/version matching across the 194 shared keys are not yet established for [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
+    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because neither complete valid total is established.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library projects excluded).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Opt-in rule explicitly enabled for this standalone coverage report (not yet default-enabled in public specs). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

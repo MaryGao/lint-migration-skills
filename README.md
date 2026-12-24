@@ -22,6 +22,15 @@ In the user Copilot settings, set `autoUpdate: true` on the `marygao-lint-migrat
 
 The plugin uses the skill in `.github/skills` directly. Its `SKILL.md` directs you to the reference for the current phase.
 
+## Report renderer and verifier
+
+Migration reports separate structured evidence (`data.json` + `cases.md`) from presentation (`migration.md`). When report formatting requirements change, update the template/renderer and re-render all reports directly from `data.json` without re-running coverage scans:
+
+```powershell
+npm run render:all   # Re-render all migration-evidence/tasks/*/migration.md from data.json
+npm run verify:all   # Verify all data.json, migration.md, and cases.md files (including drift check)
+```
+
 ## Gap analyzer
 
 The [executable analyzer and evaluation runner](tools/gap-analyzer/README.md) use Copilot CLI and evidence-linked cases. Requires Node.js 22 or later. Run `npm test` for local behavior checks.

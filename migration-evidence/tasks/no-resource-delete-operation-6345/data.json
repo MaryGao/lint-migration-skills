@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "rule": "no-resource-delete-operation",
+  "trackingIssue": {
+    "label": "Azure/typespec-azure#6345",
+    "url": "https://github.com/Azure/typespec-azure/issues/6345"
+  },
+  "glossaryPath": "../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md",
+  "caseEvidenceFile": "cases.md",
+  "scope": {
+    "swaggerRules": [
+      {
+        "name": "AllTrackedResourcesMustHaveDelete",
+        "code": null,
+        "docUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/docs/all-tracked-resources-must-have-delete.md",
+        "sourceUrl": "https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/functions/arm-resource-validation.ts#L34"
+      }
+    ],
+    "typespecRule": {
+      "name": "no-resource-delete-operation",
+      "docUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/no-resource-delete-operation.md",
+      "sourceUrl": "https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/no-resource-delete-operation.ts"
+    },
+    "implementationPr": null,
+    "enablementPr": null
+  },
+  "population": {
+    "scopeType": "full-public-arm",
+    "assessedProjects": 497,
+    "impactedProjects": 0,
+    "assessedSpecFiles": 5034,
+    "diagnosticSourceFiles": 0,
+    "assessedSwaggerDocs": 735,
+    "suppressionsInSource": 174,
+    "groupingKey": "`(project, model)`"
+  },
+  "coverage": {
+    "swaggerValid": { "value": 63, "link": "#notes" },
+    "typespecValid": { "value": null, "link": "#notes" },
+    "percentage": { "value": null, "link": "#notes" },
+    "impactedProjects": { "value": 0, "link": "#notes" },
+    "specFiles": { "value": 5034, "link": "#notes" }
+  },
+  "counts": {
+    "rawSwagger": 118,
+    "rawTypespec": 0,
+    "rawBreakdown": {
+      "DELETE diagnostics": [118, 0]
+    },
+    "sharedKeys": 0,
+    "swaggerOnly": 79,
+    "typespecOnly": 0
+  },
+  "comparison": {
+    "equivalent": {
+      "swagger": null,
+      "typespec": null,
+      "swaggerLink": "#notes",
+      "typespecLink": "#notes",
+      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (19 matching cases are suppressed in TypeSpec source), while Swagger ran without suppressions."
+    },
+    "swaggerFalsePositives": {
+      "swagger": 16,
+      "link": "cases.md#swagger-only-false-positives",
+      "explanation": "[16 confirmed Swagger false positives](cases.md#swagger-only-false-positives): 9 where Swagger checked an unrelated first path instead of the resource's real path, plus 7 non-resource status, analytics, or action models."
+    },
+    "typespecFalsePositives": {
+      "typespec": 0,
+      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+    },
+    "functionalIssues": {
+      "swagger": 5,
+      "swaggerQualifier": "observed",
+      "swaggerLink": "#one-sided-cases",
+      "typespec": 0,
+      "explanation": "[2 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)), [2 version-snapshot differences](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [1 unregistered legacy resource](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+    },
+    "typespecImprovements": {
+      "typespec": 0,
+      "explanation": "No active TypeSpec-only findings were observed."
+    },
+    "groupedExplanation": "Unique `(project, model)` keys: Swagger 0 shared + 79 Swagger-only = 79; TypeSpec 0 shared + 0 TypeSpec-only = 0.",
+    "rawExplanation": "Swagger reports once per Swagger file (118 raw across 79 unique models, including 39 cross-file repeats in SQL and Network). TypeSpec emits 0 active warnings because the rule is already enforced by default with 174 inline source suppressions."
+  },
+  "oneSided": {
+    "categories": [
+      {
+        "key": "swaggerFalsePositive",
+        "swagger": 16,
+        "swaggerAnchor": "swagger-only-false-positives",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Swagger checked for DELETE on an unrelated first operation path instead of the resource's real path",
+            "issues": [],
+            "swagger": 9,
+            "swaggerAnchor": "delete-checked-on-unrelated-first-operation-path",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Non-resource read-only status, analytics, recommendation, or action response model",
+            "issues": [],
+            "swagger": 7,
+            "swaggerAnchor": "non-resource-read-only-status-analytics-recommendation-or-action-payload-models",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "ruleIssue",
+        "swagger": 2,
+        "swaggerAnchor": "swagger-only-rule-issues",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Older resource lookup misses PUT operations defined with legacy operation patterns",
+            "issues": [
+              { "label": "Azure/typespec-azure#6392", "url": "https://github.com/Azure/typespec-azure/issues/6392" }
+            ],
+            "swagger": 2,
+            "swaggerAnchor": "swagger-only-rule-issues",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "platformGap",
+        "swagger": 2,
+        "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "TypeSpec checks all API versions together, while Swagger checks one selected version",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 2,
+            "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "specAuthoring",
+        "swagger": 1,
+        "swaggerAnchor": "swagger-only-spec-authoring",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Real Azure resource (confirmed in Bicep) left unregistered via a legacy base model",
+            "issues": [
+              { "label": "Azure/typespec-azure#6381", "url": "https://github.com/Azure/typespec-azure/issues/6381" }
+            ],
+            "swagger": 1,
+            "swaggerAnchor": "swagger-only-spec-authoring",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "typespecImprovements",
+        "swagger": 58,
+        "swaggerAnchor": "swagger-only-valid-findings",
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": [
+          {
+            "label": "Suppressed inline in TypeSpec source while Swagger ran without README suppressions",
+            "issues": [],
+            "swagger": 19,
+            "swaggerAnchor": "suppressed-in-typespec-source-while-swagger-ran-without-readme-suppressions",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Read-only (`GET`-only) resources without PUT intentionally excluded by TypeSpec (missing PUT is checked separately)",
+            "issues": [],
+            "swagger": 36,
+            "swaggerAnchor": "read-only-resources-without-put-intentionally-excluded-by-typespec",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
+            "issues": [],
+            "swagger": 3,
+            "swaggerAnchor": "unpaired-legacy-logic-swagger-resources",
+            "typespec": 0,
+            "typespecAnchor": null
+          }
+        ]
+      },
+      {
+        "key": "needsInvestigation",
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 0,
+        "typespecAnchor": null,
+        "subrows": []
+      }
+    ],
+    "overlapNote": null,
+    "comparisonLimitNote": null
+  },
+  "functionCoverage": [
+    {
+      "behavior": "Identify Azure resources that require DELETE ([AllTrackedResourcesMustHaveDelete](#scope))",
+      "status": "Different",
+      "outcome": "Checks all registered ARM resources (both tracked and proxy) and avoids Swagger's non-resource false positives, while missing 2 legacy PUTs ([Azure/typespec-azure#6392](https://github.com/Azure/typespec-azure/issues/6392)) and 1 unregistered legacy resource ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+    },
+    {
+      "behavior": "Require DELETE on tracked resources even when PUT does not exist ([AllTrackedResourcesMustHaveDelete](#scope))",
+      "status": "Different",
+      "outcome": "TypeSpec requires DELETE only when a resource supports PUT (create/update), intentionally excluding 36 read-only `GET`-only resources (missing PUT is checked by [`tracked-resource-required-operations`](../tracked-resource-required-operations-6357/migration.md))."
+    },
+    {
+      "behavior": "Check DELETE on the resource's real operation path ([AllTrackedResourcesMustHaveDelete](#scope))",
+      "status": "Covered",
+      "outcome": "Checks the resource's actual delete operation rather than Swagger's arbitrary first path, eliminating all 9 unrelated-path false positives."
+    },
+    {
+      "behavior": "Exempt `privateEndpointConnectionProxies` paths ([AllTrackedResourcesMustHaveDelete](#scope))",
+      "status": "Not covered",
+      "outcome": "TypeSpec does not include this path exemption (0 public specs hit this difference across all 497 projects)."
+    }
+  ],
+  "notes": {
+    "countBasis": "Distinct `(project, model)` keys with a confirmed missing DELETE operation. Excluding 16 Swagger false positives leaves 63 confirmed valid Swagger cases (19 caught and suppressed in TypeSpec source, 36 read-only resources intentionally excluded by TypeSpec, 3 legacy Swagger-only `Logic` resources, 2 missed by TypeSpec, 2 version differences, 1 unregistered legacy resource). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
+    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts cannot establish [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
+    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "rawDifferenceNote": "This is not a difference between valid grouped findings.",
+    "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
+    "revisions": {
+      "candidate": {
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
+      },
+      "specs": {
+        "label": "9996ffa6",
+        "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
+      },
+      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+    },
+    "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
+  }
+}

@@ -25,7 +25,7 @@ test("marketplace plugin includes the skill, its references and analyzer", () =>
   const enablementContents = fs.readFileSync(path.join(enablementSkill, "SKILL.md"), "utf8");
   assert.match(enablementContents, /name: typespec-rule-enablement-pr/);
   for (const [, target] of enablementContents.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
-    if (/^[a-z]+:/i.test(target)) continue;
+    if (/^[a-z]+:/i.test(target) || /^<.*>$/.test(target)) continue;
     assert.ok(
       fs.existsSync(path.resolve(enablementSkill, target)),
       `Missing bundled reference in typespec-rule-enablement-pr: ${target}`,
@@ -33,18 +33,18 @@ test("marketplace plugin includes the skill, its references and analyzer", () =>
   }
 });
 
-test("report format reference encodes the required 7-section migration.md contract", () => {
+test("report format reference encodes the required two-step 7-section migration.md contract", () => {
   const skill = path.join(root, ".github", "skills", "swagger-to-typespec-lint-migration");
   const reportFormatPath = path.join(skill, "references", "report-format.md");
   const reportFormat = fs.readFileSync(reportFormatPath, "utf8");
   const requiredSections = [
     "# Migration report: \\`<rule>\\`",
-    "## One-sided cases",
     "## Scope",
     "## Coverage",
     "## Why diagnostic counts differ",
+    "## One-sided cases",
     "## Function-level coverage",
-    "## Run settings and evidence",
+    "## Notes",
   ];
   let cursor = -1;
   for (const heading of requiredSections) {
@@ -52,11 +52,23 @@ test("report format reference encodes the required 7-section migration.md contra
     assert.ok(idx > cursor, `Missing or out-of-order section in report-format.md: ${heading}`);
     cursor = idx;
   }
+  assert.match(reportFormat, /data\.json/);
+  assert.match(reportFormat, /TypeSpec Improvements/);
+  assert.ok(
+    fs.existsSync(path.join(skill, "references", "report-authoring", "GUIDANCE.md")),
+    "Missing report-authoring/GUIDANCE.md",
+  );
+  assert.ok(
+    fs.existsSync(path.join(skill, "references", "report-authoring", "migration.md")),
+    "Missing report-authoring/migration.md",
+  );
   const gapAnalysis = fs.readFileSync(path.join(skill, "references", "gap-analysis.md"), "utf8");
   assert.match(gapAnalysis, /report-format\.md/);
+  assert.match(gapAnalysis, /data\.json/);
   const pairedValidation = fs.readFileSync(
     path.join(skill, "references", "paired-validation.md"),
     "utf8",
   );
   assert.match(pairedValidation, /report-format\.md/);
+  assert.match(pairedValidation, /data\.json/);
 });
