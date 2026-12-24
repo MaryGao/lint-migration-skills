@@ -50,66 +50,65 @@
     "assessedProjects": 497,
     "impactedProjects": 60,
     "assessedSpecFiles": 5034,
-    "diagnosticSourceFiles": 186,
+    "diagnosticSourceFiles": 187,
     "assessedSwaggerDocs": 766,
-    "suppressionsInSource": 0,
+    "suppressionsInSource": 28,
     "groupingKey": "`(project, category, normalizedPath)`"
   },
   "coverage": {
-    "swaggerValid": { "value": null, "link": "#notes" },
-    "typespecValid": { "value": null, "link": "#notes" },
-    "percentage": { "value": null, "link": "#notes" },
+    "swaggerValid": { "value": 247, "link": "#notes" },
+    "typespecValid": { "value": 250, "link": "#notes" },
+    "percentage": { "value": "78.5%", "link": "#notes" },
     "impactedProjects": { "value": 60, "link": "#notes" },
     "specFiles": { "value": 5034, "link": "#notes" }
   },
   "counts": {
     "rawSwagger": 530,
-    "rawTypespec": 296,
+    "rawTypespec": 305,
     "rawBreakdown": {
-      "PUT/GET/PATCH": [59, 59],
-      "PUT req/resp": [249, 183],
+      "PUT/GET/PATCH": [59, 64],
+      "PUT req/resp": [249, 187],
       "PUT x-ms-resource": [178, 45],
       "LIST collection": [44, 9]
     },
     "sharedKeys": 194,
     "swaggerOnly": 96,
-    "typespecOnly": 95
+    "typespecOnly": 104
   },
   "comparison": {
     "equivalent": {
-      "swagger": null,
-      "typespec": null,
-      "swaggerLink": "#notes",
-      "typespecLink": "#notes",
-      "explanation": "The [194 shared case keys](cases.md#shared-cases) (3 PUT/GET/PATCH, 145 PUT request/response, 45 PUT resource marker, 1 LIST) show both linters flagged the same path and category, but individual validity and version equivalence across all 194 shared keys have not been verified."
+      "swagger": 194,
+      "typespec": 194,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "Grouped cases reported by both TypeSpec and Swagger on the same project, check category, and path ([194 shared cases](cases.md#shared-cases): 3 PUT/GET/PATCH, 145 PUT request/response, 45 PUT resource marker, 1 LIST)."
     },
     "swaggerFalsePositives": {
       "swagger": 43,
-      "qualifier": "known subtotal",
       "link": "cases.md#swagger-only-false-positives",
-      "explanation": "[43 confirmed Swagger-only false positives](cases.md#swagger-only-false-positives) (35 empty-response comparisons, 3 list+PUT paths, 3 mismatched collection/item GET pairs, 2 matching collection responses). Shared-key validity is not yet complete."
+      "explanation": "[43 confirmed Swagger false positives](cases.md#swagger-only-false-positives) (35 empty-response comparisons, 3 collection paths with both list GET and PUT, 3 mismatched collection/item GET pairs, and 2 valid collection responses)."
     },
     "typespecFalsePositives": {
-      "typespec": 0,
-      "explanation": "No confirmed TypeSpec rule false positives were isolated separately; [40 spec-authoring cases](cases.md#typespec-only-spec-authoring) and [20 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) require case-by-case validity review."
+      "typespec": 48,
+      "link": "cases.md#typespec-only-spec-authoring",
+      "explanation": "[48 confirmed TypeSpec false positives](cases.md#typespec-only-spec-authoring) caused by spec-authoring bindings where the emitted HTTP API complies: 38 non-lifecycle sub-routes bound to parent models ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)), 8 local wrapper models emitting matching Swagger schemas ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)), 1 child certificate PUT bound to parent Vault ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)), and 1 POST action written as a create operation ([Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303))."
     },
     "functionalIssues": {
       "swagger": 39,
       "swaggerQualifier": "observed",
       "swaggerLink": "#one-sided-cases",
-      "typespec": 60,
+      "typespec": 69,
       "typespecQualifier": "observed",
       "typespecLink": "#one-sided-cases",
-      "explanation": "Observed cause groups, not validity totals: Swagger-only includes [2 resource-discovery misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [25 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [12 spec-authoring gaps](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)); TypeSpec-only includes [20 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [40 spec-authoring cases](cases.md#typespec-only-spec-authoring)."
+      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [2 resource-discovery misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [25 platform/policy gaps](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886), [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [12 spec-authoring gaps](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379), [Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381), [Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)); TypeSpec-only includes [21 version-difference cases](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [48 spec-authoring cases](cases.md#typespec-only-spec-authoring) (counted as TypeSpec false positives above)."
     },
     "typespecImprovements": {
       "typespec": 35,
-      "qualifier": "known subtotal",
       "link": "cases.md#typespec-only-valid-findings-and-intentional-differences",
       "explanation": "[35 confirmed TypeSpec-only valid findings](cases.md#typespec-only-valid-findings-and-intentional-differences): 20 PUTs missing a request body, 13 stricter canonical resource-model and 2xx checks, and 2 async `202`-only PUT request mismatches."
     },
-    "groupedExplanation": "Unique `(project, category, normalizedPath)` keys: Swagger 194 shared + 96 Swagger-only = 290; TypeSpec 194 shared + 95 TypeSpec-only = 289.",
-    "rawExplanation": "Swagger reports once per Swagger file (multi-file services like Network and API Management repeat warnings across files: 530 raw across 290 grouped cases). TypeSpec reports once per operation across all versions (296 raw across 289 grouped cases)."
+    "groupedExplanation": "Unique `(project, category, normalizedPath)` keys: Swagger 194 shared + 96 Swagger-only = 290; TypeSpec 194 shared + 104 TypeSpec-only = 298.",
+    "rawExplanation": "Swagger reports once per Swagger file (multi-file services like Network and API Management repeat warnings across files: 530 raw across 290 grouped cases). TypeSpec ran with 28 inline `#suppress` directives bypassed in memory and reports once per operation across all versions (305 raw across 298 grouped cases, including 9 newly unsuppressed warnings across 5 operations)."
   },
   "oneSided": {
     "categories": [
@@ -177,7 +176,7 @@
         "key": "platformGap",
         "swagger": 25,
         "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
-        "typespec": 20,
+        "typespec": 21,
         "typespecAnchor": "typespec-only-platform-and-policy-gaps",
         "subrows": [
           {
@@ -197,7 +196,7 @@
             ],
             "swagger": 1,
             "swaggerAnchor": "declaration-view-vs-version-snapshot-drift",
-            "typespec": 20,
+            "typespec": 21,
             "typespecAnchor": "typespec-only-platform-and-policy-gaps"
           }
         ]
@@ -206,7 +205,7 @@
         "key": "specAuthoring",
         "swagger": 12,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 40,
+        "typespec": 48,
         "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
@@ -216,7 +215,7 @@
             ],
             "swagger": 1,
             "swaggerAnchor": "sub-route-put-misbound-as-lifecycle-read",
-            "typespec": 30,
+            "typespec": 38,
             "typespecAnchor": "non-lifecycle-sub-routes-bound-to-parent-resource-models"
           },
           {
@@ -363,16 +362,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, category, normalizedPath)` keys with a confirmed request/response schema violation. Complete valid totals are `N/A` because the 194 shared keys and 60 TypeSpec-only functional-issue keys have not all been individually verified for violation validity and version equivalence.",
-    "impactAndFiles": "**60 impacted projects** out of **497 assessed projects** (emitting warnings from **186 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
-    "extraBullets": [
-      {
-        "title": "Known valid subtotals",
-        "text": "On the TypeSpec-only side, at least **35** confirmed valid additional findings are documented in [TypeSpec-only valid findings](cases.md#typespec-only-valid-findings-and-intentional-differences). On the Swagger-only side, excluding 43 confirmed false positives leaves up to 53 Swagger-only candidates plus the 194 unverified shared keys."
-      }
-    ],
-    "percentage": "N/A. Complete validity and operation/version matching across the 194 shared keys are not yet established for [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
-    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because neither complete valid total is established.",
+    "countBasis": "Distinct `(project, category, normalizedPath)` keys combining duplicate warnings at the same path and check category into one effective violation. Grouped Swagger = 194 shared + 96 Swagger-only = 290; subtracting 43 confirmed Swagger false positives gives **247 Swagger valid grouped findings**. Grouped TypeSpec = 194 shared + 104 TypeSpec-only = 298; subtracting 48 confirmed TypeSpec spec-authoring false positives gives **250 TypeSpec valid grouped findings** (194 shared + 35 TypeSpec improvements + 21 preview/older-version findings outside the selected Swagger snapshot).",
+    "impactAndFiles": "**60 impacted projects** out of **497 assessed projects** (emitting unsuppressed warnings from **187 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects. Bypassing **28 target-rule `#suppress` directives** in memory exposed 9 additional raw warnings across 5 operations (8 spec-authoring sub-route bindings and 1 preview-only polling GET).",
+    "extraBullets": [],
+    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `194 / 247 × 100 = 78.5%` (194 equivalent grouped cases caught by both linters out of 247 valid Swagger grouped findings). The remaining 53 valid Swagger-only cases include 24 list GETs written as actions or provider operations ([Azure/typespec-azure#5886](https://github.com/Azure/typespec-azure/issues/5886)), 14 intentional TypeSpec differences (non-resource action PUTs, duplicate warning suppression, and subtype allowances), 12 spec-authoring gaps, 2 custom-resource discovery misses ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), and 1 version-snapshot difference.",
+    "difference": "Swagger minus TypeSpec on valid grouped findings: `247 - 250 = -3` (TypeSpec reports 3 more valid grouped findings overall, driven by 35 extra TypeSpec improvements and 21 preview/version findings offsetting the 53 Swagger-only valid findings).",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library projects excluded).",
     "revisions": {
@@ -384,7 +378,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Opt-in rule explicitly enabled for this standalone coverage report (not yet default-enabled in public specs). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Opt-in rule explicitly enabled for this standalone coverage report (not yet default-enabled in public specs). TypeSpec checked all API versions together with 28 target-rule `#suppress` directives bypassed in memory (without editing the specs checkout); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

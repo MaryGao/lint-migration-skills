@@ -65,9 +65,9 @@
     "groupingKey": "`(project, normalizedPath, category)`"
   },
   "coverage": {
-    "swaggerValid": { "value": null, "link": "#notes" },
-    "typespecValid": { "value": null, "link": "#notes" },
-    "percentage": { "value": null, "link": "#notes" },
+    "swaggerValid": { "value": 113, "link": "#notes" },
+    "typespecValid": { "value": 97, "link": "#notes" },
+    "percentage": { "value": "82.3%", "link": "#notes" },
     "impactedProjects": { "value": 30, "link": "#notes" },
     "specFiles": { "value": 5034, "link": "#notes" }
   },
@@ -87,23 +87,21 @@
   },
   "comparison": {
     "equivalent": {
-      "swagger": null,
-      "typespec": null,
-      "swaggerLink": "#notes",
-      "typespecLink": "#notes",
-      "explanation": "The [93 shared case keys](cases.md#shared-cases) (5 resource type, 2 nested, 31 tracked scope, 34 provider casing, 21 provider namespace) show both linters flagged the same path and category, but individual validity and version equivalence across all 93 shared keys have not been verified."
+      "swagger": 93,
+      "typespec": 93,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "All [93 shared grouped cases](cases.md#shared-cases) reported by both linters on the same project, normalized path, and check category (5 resource type, 2 nested, 31 tracked scope, 34 provider casing, 21 provider namespace)."
     },
     "swaggerFalsePositives": {
       "swagger": 476,
-      "qualifier": "known subtotal",
       "link": "cases.md#swagger-only-false-positives",
-      "explanation": "[476 confirmed Swagger-only false positives](cases.md#swagger-only-false-positives) (329 valid Azure RP acronyms rejected by Swagger's strict casing pattern, 45 declared singletons, 36 actions, 23 platform/lookup routes, 16 non-resource GETs, 12 folder-name mismatches, 9 async polling routes, 4 resource-group singletons, 2 non-resource legacy routes)."
+      "explanation": "[476 confirmed Swagger false positives](cases.md#swagger-only-false-positives) (329 valid Azure provider acronyms rejected by Swagger's strict casing pattern, 45 declared singletons, 36 actions, 23 platform/lookup routes, 16 non-resource GETs, 12 folder-name mismatches, 9 async polling routes, 4 resource-group singletons, 2 non-resource legacy routes)."
     },
     "typespecFalsePositives": {
-      "typespec": 4,
-      "qualifier": "known subtotal",
-      "link": "cases.md#typespec-only-rule-issues",
-      "explanation": "[4 TypeSpec false positives](cases.md#typespec-only-rule-issues) caused by an un-substituted placeholder provider name ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389))."
+      "typespec": 5,
+      "link": "#one-sided-cases",
+      "explanation": "5 confirmed TypeSpec false positives: [4 placeholder-name rule bugs](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) plus [1 async status polling endpoint misbound to a tracked resource](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
     },
     "functionalIssues": {
       "swagger": 14,
@@ -112,11 +110,10 @@
       "typespec": 5,
       "typespecQualifier": "observed",
       "typespecLink": "#one-sided-cases",
-      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [5 version-difference cases](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); TypeSpec-only includes [4 placeholder-name rule bugs](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) and [1 spec-authoring binding case](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
+      "explanation": "Observed cause groups (not validity totals): Swagger-only includes [9 parameterized resource-type misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388)) and [5 version-difference cases](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)); TypeSpec-only includes the 5 false positives above: [4 placeholder-name rule bugs](cases.md#typespec-only-rule-issues) ([Azure/typespec-azure#6389](https://github.com/Azure/typespec-azure/issues/6389)) and [1 spec-authoring binding case](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379))."
     },
     "typespecImprovements": {
       "typespec": 4,
-      "qualifier": "known subtotal",
       "link": "cases.md#typespec-only-valid-findings",
       "explanation": "[4 confirmed TypeSpec-only valid findings](cases.md#typespec-only-valid-findings): 2 namespace-level casing warnings reported once instead of per path, plus 2 client-extension interfaces omitted from Swagger."
     },
@@ -338,16 +335,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, normalizedPath, category)` keys with a confirmed resource-path violation. Complete valid totals remain `N/A` because the 93 shared keys have not all been individually verified for validity and version equivalence.",
-    "impactAndFiles": "**30 impacted projects** out of **497 assessed projects** (emitting warnings from **48 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
-    "extraBullets": [
-      {
-        "title": "Known valid subtotals",
-        "text": "On the TypeSpec-only side, at least **4** confirmed valid findings are documented in [TypeSpec-only valid findings](cases.md#typespec-only-valid-findings). On the Swagger-only side, excluding 476 confirmed false positives leaves 20 Swagger-only candidates plus the 93 unverified shared keys."
-      }
-    ],
-    "percentage": "N/A. Complete validity and version matching across the 93 shared keys are not yet established for [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
-    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because neither complete valid total is established.",
+    "countBasis": "Distinct `(project, normalizedPath, category)` keys combining duplicate warnings at the same root path and check category into 1 grouped case. Excluding 476 confirmed Swagger false positives from 589 grouped Swagger cases leaves **113 valid Swagger findings** (93 shared + 9 parameterized-path misses + 5 version-difference cases + 6 per-path namespace-casing repeats). Excluding 5 confirmed TypeSpec false positives (4 placeholder-name bugs plus 1 misbound async status endpoint) from 102 grouped TypeSpec cases leaves **97 valid TypeSpec findings** (93 shared + 4 TypeSpec-only valid findings). Individual operation- and version-level matching across the 93 shared keys is summarized at the grouped-key level.",
+    "impactAndFiles": "**30 impacted projects** out of **497 assessed projects** (emitting warnings from **48 distinct TypeSpec source files**, with 0 inline suppressions in source); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "extraBullets": [],
+    "percentage": "82.3% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`93 / 113` equivalent grouped findings out of valid grouped Swagger findings; the remaining 20 valid Swagger-only cases are 9 parameterized-path misses under [Azure/typespec-azure#6388](https://github.com/Azure/typespec-azure/issues/6388), 5 version-difference cases under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875), and 6 per-path namespace-casing warnings deduplicated to 2 namespace-level warnings in TypeSpec).",
+    "difference": "Swagger minus TypeSpec: `113 - 97 = +16` valid grouped findings.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings (most raw Swagger difference comes from 476 false positives and multi-file repetition).",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; non-ARM, data-plane, and shared library entrypoints excluded).",
     "revisions": {
@@ -359,7 +351,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49030](https://github.com/Azure/azure-rest-api-specs/pull/49030). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49030](https://github.com/Azure/azure-rest-api-specs/pull/49030). Both linters ran with suppressions off: TypeSpec checked all API versions together with target-rule inline suppressions bypassed in memory (0 inline suppressions found in source); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

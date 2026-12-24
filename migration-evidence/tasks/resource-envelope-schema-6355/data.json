@@ -216,7 +216,7 @@
   ],
   "notes": {
     "countBasis": "Distinct `(project, model, category)` keys with a confirmed resource-envelope violation. All 680 observed Swagger cases and 93 observed TypeSpec cases are fully classified: 93 shared valid `Microsoft.Network` violations + 27 valid unregistered Bicep resources = **120 valid Swagger findings**; **93 valid TypeSpec findings** (0 false positives on TypeSpec, 560 false positives excluded on Swagger).",
-    "impactAndFiles": "**1 impacted project** (`Microsoft.Network/Network`) out of **497 assessed projects** (emitting warnings from **92 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "impactAndFiles": "**1 impacted project** (`Microsoft.Network/Network`) out of **497 assessed projects** (emitting warnings from **92 distinct TypeSpec source files**, with 0 inline suppressions in source); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
     "percentage": "77.5% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`93 / 120` equivalent valid findings; the remaining 27 valid Swagger findings are unregistered spec-authoring resources tracked under [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)).",
     "difference": "Swagger minus TypeSpec: `120 - 93 = +27` valid grouped findings.",
@@ -231,7 +231,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49028](https://github.com/Azure/azure-rest-api-specs/pull/49028). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49028](https://github.com/Azure/azure-rest-api-specs/pull/49028). Both linters ran with suppressions off: TypeSpec checked all API versions together with target-rule inline suppressions bypassed in memory (0 inline suppressions found in source); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

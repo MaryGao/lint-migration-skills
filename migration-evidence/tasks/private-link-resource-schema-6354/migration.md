@@ -17,7 +17,7 @@
 
 ## Why diagnostic counts differ
 
-Supporting observations below are grouped by `(service, normalized path, kind)` before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.
+Supporting observations below use grouped cases (keyed by `(service, normalized path, kind)`) for all rows except Raw diagnostics, combining duplicate warnings at the same root target into one effective violation.
 
 | Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
@@ -59,10 +59,10 @@ Grouping warnings by `(service, normalized path, kind)` produces **0 Swagger-onl
 ## Notes
 
 - **Count basis:** Distinct `(service, normalized path, kind)` keys with a confirmed private-link response schema violation. All 4 shared cases in [cases.md](cases.md#shared-cases) are individually verified valid violations matched 1-to-1 across both linters (0 false positives, 0 one-sided cases).
-- **TypeSpec impact and files:** **4 impacted projects** out of **497 assessed projects** (emitting warnings from **4 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.
+- **TypeSpec impact and files:** **4 impacted projects** out of **497 assessed projects** (emitting warnings from **4 distinct TypeSpec source files**, with 0 inline suppressions in source); **5,034 unique assessed TypeSpec input files** across the 497 projects.
 - **Percentage:** 100% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`4 / 4` equivalent valid findings in the comparable assessed population).
 - **Difference:** Swagger minus TypeSpec: `4 - 4 = 0` valid grouped findings.
 - **Raw difference:** Swagger minus TypeSpec: 4 - 4 = 0 emitted warnings. Here raw warnings match grouped findings 1-to-1.
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (73 contain private-link GET routes; 0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded; unmatched non-TypeSpec Swagger files remain outside the paired set).
-- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6354](https://github.com/Azure/typespec-azure/issues/6354). Enabled in public specs via [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027). TypeSpec checked all API versions together with inline source suppressions kept; Swagger checked the latest selected API version (700 reused + 66 fresh verified runs) with README suppressions off.
+- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6354](https://github.com/Azure/typespec-azure/issues/6354). Enabled in public specs via [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027). Both linters ran with suppressions off: TypeSpec checked all API versions together with target-rule inline suppressions bypassed in memory (0 inline suppressions found in source); Swagger checked the latest selected API version (700 reused + 66 fresh verified runs) with README suppressions off.
 - **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.

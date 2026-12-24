@@ -17,11 +17,11 @@
 
 ## Why diagnostic counts differ
 
-Supporting observations below are grouped by `(project, path)` before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.
+Supporting observations below use grouped cases (keyed by `(project, path)`) for all rows except Raw diagnostics, combining duplicate warnings at the same root target into one effective violation.
 
 | Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
-| Equivalent cases | 0 | 0 | TypeSpec reported 0 warnings across all 497 projects and missed all 74 confirmed valid Swagger violations (none of those 74 paths are suppressed in TypeSpec). |
+| Equivalent cases | 0 | 0 | TypeSpec reported 0 warnings across all 497 projects even with all 10 inline source suppressions bypassed in memory, missing all 74 confirmed valid Swagger violations. |
 | Swagger False positives | [1](cases.md#swagger-only-false-positives) | - | [1 confirmed Swagger false positive](cases.md#swagger-only-false-positives) where Swagger checked a URL parameter placeholder (`{VirtualWANName}`) as if it were a static resource segment. |
 | TypeSpec False Positives | - | 0 | No TypeSpec warnings were emitted. |
 | Functional issues | [74 (observed)](cases.md#swagger-only-rule-issues) | 0 | [74 confirmed TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)): 24 dropped when using standard name-parameter helpers, 25 skipped on custom or generic resource models, and 25 skipped on operation-level or singleton routes. |
@@ -65,10 +65,10 @@ Grouping warnings by `(project, path)` produces **75 Swagger-only** and **0 Type
 ## Notes
 
 - **Count basis:** Distinct `(project, path)` keys with a confirmed invalid or non-camelCase resource path segment. All 75 Swagger-only paths exist in TypeSpec with 0 suppressions: 1 is a confirmed Swagger false positive and 74 are confirmed valid violations missed by TypeSpec.
-- **TypeSpec impact and files:** **0 impacted projects** out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects (`10,451` HTTP paths inventoried).
+- **TypeSpec impact and files:** **0 impacted projects** out of **497 assessed projects** (emitting warnings from **0 distinct TypeSpec source files**, even with all 10 inline source suppressions bypassed in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects (`10,451` HTTP paths inventoried).
 - **Percentage:** 0% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`0 / 74` valid Swagger baseline violations caught by TypeSpec; all 74 live violations were missed because of the rule bugs tracked in [Azure/typespec-azure#6396](https://github.com/Azure/typespec-azure/issues/6396) and [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)).
 - **Difference:** Swagger minus TypeSpec: `74 - 0 = +74` valid grouped findings.
 - **Raw difference:** Swagger minus TypeSpec: 244 - 0 = +244 emitted warnings. This is not a difference between valid grouped findings.
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded).
-- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6352](https://github.com/Azure/typespec-azure/issues/6352). Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept (0 suppressions exist for the 74 missed paths); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
+- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6352](https://github.com/Azure/typespec-azure/issues/6352). Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. Both linters ran with suppressions off: TypeSpec checked all API versions together with all 10 target-rule inline suppressions bypassed in memory (still emitting 0 warnings across all 497 projects); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
 - **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.

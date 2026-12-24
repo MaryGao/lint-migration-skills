@@ -30,60 +30,62 @@
   "population": {
     "scopeType": "full-public-arm",
     "assessedProjects": 497,
-    "impactedProjects": 0,
+    "impactedProjects": 90,
     "assessedSpecFiles": 5034,
-    "diagnosticSourceFiles": 0,
+    "diagnosticSourceFiles": 405,
     "assessedSwaggerDocs": 735,
-    "suppressionsInSource": 567,
+    "suppressionsInSource": 603,
     "groupingKey": "`(project, normalized HTTP PUT path)`"
   },
   "coverage": {
     "swaggerValid": { "value": 584, "link": "#notes" },
-    "typespecValid": { "value": null, "link": "#notes" },
-    "percentage": { "value": null, "link": "#notes" },
-    "impactedProjects": { "value": 0, "link": "#notes" },
+    "typespecValid": { "value": 414, "link": "#notes" },
+    "percentage": { "value": "67.3%", "link": "#notes" },
+    "impactedProjects": { "value": 90, "link": "#notes" },
     "specFiles": { "value": 5034, "link": "#notes" }
   },
   "counts": {
     "rawSwagger": 663,
-    "rawTypespec": 0,
+    "rawTypespec": 414,
     "rawBreakdown": {
-      "Response-code diagnostics": [663, 0],
+      "Response-code diagnostics": [663, 414],
       "Async-flag diagnostics": [0, 0]
     },
-    "sharedKeys": 0,
-    "swaggerOnly": 584,
-    "typespecOnly": 0
+    "sharedKeys": 393,
+    "swaggerOnly": 191,
+    "typespecOnly": 21
   },
   "comparison": {
     "equivalent": {
-      "swagger": null,
-      "typespec": null,
-      "swaggerLink": "#notes",
-      "typespecLink": "#notes",
-      "explanation": "TypeSpec already enforces this rule in CI with inline suppressions kept (567 paths are suppressed in TypeSpec source), while Swagger ran with suppressions off, so unsuppressed counts are not directly comparable."
+      "swagger": 393,
+      "typespec": 393,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "Grouped HTTP PUT paths reported by both unsuppressed TypeSpec and Swagger."
     },
     "swaggerFalsePositives": {
       "swagger": 0,
-      "explanation": "Every one of the 584 Swagger-only paths violates the required `200`, `201`, and `default` response-code set in TypeSpec."
+      "explanation": "All 584 grouped Swagger PUT paths violate the required `200`, `201`, and `default` response-code set."
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+      "explanation": "All 414 grouped TypeSpec PUT paths violate the required `200`, `201`, and `default` response-code set."
     },
     "functionalIssues": {
-      "swagger": 17,
+      "swagger": 191,
       "swaggerQualifier": "observed",
       "swaggerLink": "cases.md#swagger-only-rule-issues",
-      "typespec": 0,
-      "explanation": "[17 live unsuppressed TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)). Another [174 source-suppressed paths](cases.md#suppressed-and-skipped-by-getarmresources) are also latently skipped by TypeSpec's older resource lookup."
+      "typespec": 21,
+      "typespecQualifier": "observed",
+      "typespecLink": "cases.md#typespec-only-platform-and-policy-gaps",
+      "explanation": "Swagger-only: [191 TypeSpec rule or resource-discovery misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397)). TypeSpec-only: [21 valid violations on preview or removed API versions](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875))."
     },
     "typespecImprovements": {
       "typespec": 0,
-      "explanation": "No extra TypeSpec-only findings were observed."
+      "explanation": "No extra TypeSpec-only findings on paired Swagger versions were observed."
     },
-    "groupedExplanation": "Unique `(project, normalized HTTP PUT path)` keys: Swagger 0 shared + 584 Swagger-only = 584; TypeSpec 0 shared + 0 TypeSpec-only = 0.",
-    "rawExplanation": "Swagger reports once per Swagger file (663 raw across 584 unique paths, including 79 cross-file repeats in Network and HDInsight). TypeSpec emits 0 active warnings because the rule is already enforced by default and legacy violations are suppressed in source."
+    "groupedExplanation": "Unique `(project, normalized HTTP PUT path)` keys: Swagger 393 shared + 191 Swagger-only = 584; TypeSpec 393 shared + 21 TypeSpec-only = 414.",
+    "rawExplanation": "Swagger reports once per Swagger file (663 raw across 584 unique paths, including 79 cross-file repeats in Network and HDInsight). Unsuppressed TypeSpec emits 414 raw warnings across 414 unique PUT paths (one per violating operation)."
   },
   "oneSided": {
     "categories": [
@@ -97,7 +99,7 @@
       },
       {
         "key": "ruleIssue",
-        "swagger": 17,
+        "swagger": 191,
         "swaggerAnchor": "swagger-only-rule-issues",
         "typespec": 0,
         "typespecAnchor": null,
@@ -107,8 +109,18 @@
             "issues": [
               { "label": "Azure/typespec-azure#6397", "url": "https://github.com/Azure/typespec-azure/issues/6397" }
             ],
-            "swagger": 4,
+            "swagger": 139,
             "swaggerAnchor": "getarmresources-misclassified-as-lists",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Older resource lookup omits multi-scope or legacy resource PUT operations found by updated resource discovery",
+            "issues": [
+              { "label": "Azure/typespec-azure#6397", "url": "https://github.com/Azure/typespec-azure/issues/6397" }
+            ],
+            "swagger": 28,
+            "swaggerAnchor": "missed-by-getarmresources-found-by-resolvearmresources",
             "typespec": 0,
             "typespecAnchor": null
           },
@@ -117,8 +129,18 @@
             "issues": [
               { "label": "Azure/typespec-azure#6397", "url": "https://github.com/Azure/typespec-azure/issues/6397" }
             ],
-            "swagger": 12,
+            "swagger": 13,
             "swaggerAnchor": "non-resource-provideroperations-puts",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Custom or legacy resource PUT operations outside standard resource discovery",
+            "issues": [
+              { "label": "Azure/typespec-azure#6397", "url": "https://github.com/Azure/typespec-azure/issues/6397" }
+            ],
+            "swagger": 10,
+            "swaggerAnchor": "custom-or-legacy-resource-puts-outside-standard-resource-discovery",
             "typespec": 0,
             "typespecAnchor": null
           },
@@ -138,9 +160,20 @@
         "key": "platformGap",
         "swagger": 0,
         "swaggerAnchor": null,
-        "typespec": 0,
-        "typespecAnchor": null,
-        "subrows": []
+        "typespec": 21,
+        "typespecAnchor": "typespec-only-platform-and-policy-gaps",
+        "subrows": [
+          {
+            "label": "TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 21,
+            "typespecAnchor": "typespec-only-platform-and-policy-gaps"
+          }
+        ]
       },
       {
         "key": "specAuthoring",
@@ -152,30 +185,11 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 567,
-        "swaggerAnchor": "swagger-only-valid-findings",
+        "swagger": 0,
+        "swaggerAnchor": null,
         "typespec": 0,
         "typespecAnchor": null,
-        "subrows": [
-          {
-            "label": "Suppressed inline in TypeSpec source (caught by TypeSpec) while Swagger ran without README suppressions",
-            "issues": [],
-            "swagger": 393,
-            "swaggerAnchor": "suppressed-and-checked-by-getarmresources",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
-          {
-            "label": "Suppressed inline in TypeSpec source and also latently skipped by TypeSpec's older resource lookup",
-            "issues": [
-              { "label": "Azure/typespec-azure#6397", "url": "https://github.com/Azure/typespec-azure/issues/6397" }
-            ],
-            "swagger": 174,
-            "swaggerAnchor": "suppressed-and-skipped-by-getarmresources",
-            "typespec": 0,
-            "typespecAnchor": null
-          }
-        ]
+        "subrows": []
       },
       {
         "key": "needsInvestigation",
@@ -187,13 +201,13 @@
       }
     ],
     "overlapNote": null,
-    "comparisonLimitNote": "All 584 Swagger-only PUT paths violate the `{200, 201, default}` response requirement in TypeSpec; 17 are live unsuppressed misses in CI today, and 174 of the 567 source-suppressed paths would also be missed if their suppressions were removed."
+    "comparisonLimitNote": "Among the 191 Swagger-only rule misses, 17 were already unsuppressed in source and 174 carried source suppressions even though TypeSpec still skips those operations when suppressions are bypassed."
   },
   "functionCoverage": [
     {
       "behavior": "Check every HTTP PUT operation across the spec ([PutResponseCodes](#scope))",
       "status": "Partial",
-      "outcome": "Checks standard resource create, update, and action PUTs, but misses 17 unsuppressed PUTs (and 174 suppressed PUTs) on provider-level, legacy, or misclassified routes ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397))."
+      "outcome": "Checks standard resource create, update, and action PUTs (393 matched), but misses 191 PUTs on misclassified legacy, multi-scope, provider-level, or custom routes ([Azure/typespec-azure#6397](https://github.com/Azure/typespec-azure/issues/6397))."
     },
     {
       "behavior": "Require exact `200`, `201`, and `default` response codes ([PutResponseCodes](#scope))",
@@ -207,11 +221,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, normalized HTTP PUT path)` keys with a confirmed PUT response-code violation. All 584 Swagger-only cases are confirmed valid violations. Complete unsuppressed TypeSpec valid findings are `N/A` because TypeSpec enforces this rule in CI with inline source suppressions active (567 suppressed paths) while Swagger ran without suppressions.",
-    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "countBasis": "Distinct `(project, normalized HTTP PUT path)` keys with a confirmed PUT response-code violation. All 584 grouped Swagger cases and all 414 grouped unsuppressed TypeSpec cases are confirmed valid violations (0 false positives on either side), with 393 shared keys reported by both linters.",
+    "impactAndFiles": "**90 impacted projects** out of **497 assessed projects**; **405 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects (**603 inline source suppressions** bypassed in memory without editing the specs checkout).",
     "extraBullets": [],
-    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran with suppressions off, so unsuppressed counts cannot establish [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method). Among the 584 confirmed violations, TypeSpec currently checks 393 (suppressed) and misses 191 (17 unsuppressed + 174 suppressed).",
-    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression settings differ between linters.",
+    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `393 / 584 = 67.3%` (equivalent grouped cases divided by confirmed valid Swagger grouped findings). All 191 remaining Swagger-only cases are confirmed TypeSpec rule or resource-discovery misses.",
+    "difference": "Swagger minus TypeSpec on valid grouped findings: `584 - 414 = +170` grouped cases (191 Swagger-only misses offset by 21 TypeSpec-only preview or removed API-version findings).",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
     "revisions": {
@@ -223,7 +237,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Already enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Already enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with target-rule inline source suppressions bypassed in memory (603 bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

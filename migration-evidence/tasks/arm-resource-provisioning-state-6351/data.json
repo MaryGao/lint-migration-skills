@@ -33,38 +33,40 @@
   "population": {
     "scopeType": "full-public-arm",
     "assessedProjects": 497,
-    "impactedProjects": 0,
+    "impactedProjects": 201,
     "assessedSpecFiles": 5034,
-    "diagnosticSourceFiles": 0,
+    "diagnosticSourceFiles": 318,
     "assessedSwaggerDocs": 750,
-    "suppressionsInSource": 62,
+    "suppressionsInSource": 1766,
     "groupingKey": "`(service, target, check)`"
   },
   "coverage": {
     "swaggerValid": { "value": 77, "link": "#notes" },
-    "typespecValid": { "value": null, "link": "#notes" },
-    "percentage": { "value": null, "link": "#notes" },
-    "impactedProjects": { "value": 0, "link": "#notes" },
+    "typespecValid": { "value": 1156, "link": "#notes" },
+    "percentage": { "value": "79.2%", "link": "#notes" },
+    "impactedProjects": { "value": 201, "link": "#notes" },
     "specFiles": { "value": 5034, "link": "#notes" }
   },
   "counts": {
     "rawSwagger": 1791,
-    "rawTypespec": 0,
+    "rawTypespec": 1206,
     "rawBreakdown": {
-      "Read-only (ProvisioningStateMustBeReadOnly)": [1721, 0],
-      "Terminal states (ProvisioningStateValidation)": [70, 0]
+      "Read-only (ProvisioningStateMustBeReadOnly)": [1721, 48],
+      "Terminal states (ProvisioningStateValidation)": [70, 91],
+      "Missing or non-enum provisioningState (TypeSpec extra)": [0, 1064],
+      "Optionality (TypeSpec extra)": [0, 3]
     },
-    "sharedKeys": 0,
-    "swaggerOnly": 475,
-    "typespecOnly": 0
+    "sharedKeys": 61,
+    "swaggerOnly": 414,
+    "typespecOnly": 1095
   },
   "comparison": {
     "equivalent": {
-      "swagger": null,
-      "typespec": null,
-      "swaggerLink": "#notes",
-      "typespecLink": "#notes",
-      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (62 real violations are caught and explicitly suppressed in TypeSpec source), while Swagger ran without suppressions."
+      "swagger": 61,
+      "typespec": 61,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "[61 shared provisioning-state violations](cases.md#shared-cases) reported by both unsuppressed TypeSpec and Swagger: [45 missing read-only markings](cases.md#shared-read-only-findings) and [16 missing terminal-state findings](cases.md#shared-terminal-state-findings)."
     },
     "swaggerFalsePositives": {
       "swagger": 398,
@@ -73,21 +75,24 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+      "explanation": "All 1,156 grouped unsuppressed TypeSpec findings flag genuine missing, non-enum, required, writable, or incomplete provisioning-state definitions on registered ARM resources."
     },
     "functionalIssues": {
-      "swagger": 15,
+      "swagger": 16,
       "swaggerQualifier": "observed",
       "swaggerLink": "#one-sided-cases",
-      "typespec": 0,
-      "explanation": "[12 version-snapshot differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) plus [3 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) where child resources are not registered on their own models."
+      "typespec": 4,
+      "typespecQualifier": "observed",
+      "typespecLink": "cases.md#typespec-only-platform-policy-gaps",
+      "explanation": "Swagger-only: [13 version-snapshot differences](cases.md#swagger-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) plus [3 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6379](https://github.com/Azure/typespec-azure/issues/6379)) where child resources are not registered on their own models. TypeSpec-only: [4 preview/removed version-snapshot findings](cases.md#typespec-only-platform-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) absent from older Swagger snapshots."
     },
     "typespecImprovements": {
-      "typespec": 0,
-      "explanation": "No active TypeSpec-only findings were observed."
+      "typespec": 1091,
+      "link": "cases.md#typespec-only-valid-findings",
+      "explanation": "[1,091 valid extra TypeSpec findings](cases.md#typespec-only-valid-findings): 899 resources missing `provisioningState`, 143 plain-string/non-enum `provisioningState` properties, 46 custom-named enums missing terminal states that Swagger skips, and 3 required (non-optional) `provisioningState` properties."
     },
-    "groupedExplanation": "Unique `(service, target, check)` keys: Swagger 0 shared + 475 Swagger-only = 475; TypeSpec 0 shared + 0 TypeSpec-only = 0 (62 valid cases are explicitly suppressed in TypeSpec source).",
-    "rawExplanation": "Swagger reports per operation response (1,721 read-only warnings across 454 models after removing 3,840 cross-file duplicates) and per scanned definition (70 terminal-state warnings across 21 definitions). TypeSpec emits 0 active warnings because the rule is already enforced by default with source suppressions."
+    "groupedExplanation": "Unique `(service, target, check)` keys: Swagger 61 shared + 414 Swagger-only = 475; TypeSpec 61 shared + 1,095 TypeSpec-only = 1,156.",
+    "rawExplanation": "Swagger reports per operation response (1,721 read-only warnings across 454 models after removing 3,840 cross-file duplicates) and per scanned definition (70 terminal-state warnings across 21 definitions). Unsuppressed TypeSpec emits 1,206 raw warnings across 1,156 grouped cases (48 read-only, 91 terminal-state across 61 enums, 1,064 missing/non-enum across 1,044 models/properties, and 3 optionality warnings) after bypassing 1,766 inline source suppressions in memory."
   },
   "oneSided": {
     "categories": [
@@ -126,20 +131,20 @@
       },
       {
         "key": "platformGap",
-        "swagger": 12,
+        "swagger": 13,
         "swaggerAnchor": "swagger-only-platform-policy-gaps",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 4,
+        "typespecAnchor": "typespec-only-platform-policy-gaps",
         "subrows": [
           {
             "label": "TypeSpec checks all API versions together, while Swagger checks an older selected version",
             "issues": [
               { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
             ],
-            "swagger": 12,
+            "swagger": 13,
             "swaggerAnchor": "swagger-only-platform-policy-gaps",
-            "typespec": 0,
-            "typespecAnchor": null
+            "typespec": 4,
+            "typespecAnchor": "typespec-only-platform-policy-gaps"
           }
         ]
       },
@@ -164,26 +169,42 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 62,
-        "swaggerAnchor": "swagger-only-valid-findings",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 1091,
+        "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
           {
-            "label": "Caught by TypeSpec and explicitly suppressed in source (missing read-only marking)",
+            "label": "ARM resource properties model omits `provisioningState` completely (extra TypeSpec check beyond Swagger)",
             "issues": [],
-            "swagger": 45,
-            "swaggerAnchor": "swagger-only-valid-suppressed-readonly",
-            "typespec": 0,
-            "typespecAnchor": null
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 899,
+            "typespecAnchor": "typespec-only-missing-provisioningstate-property"
           },
           {
-            "label": "Caught by TypeSpec and explicitly suppressed in source (missing `Succeeded`, `Failed`, or `Canceled` states)",
+            "label": "`provisioningState` typed as plain string or non-enum instead of a terminal-state enum/union",
             "issues": [],
-            "swagger": 17,
-            "swaggerAnchor": "swagger-only-valid-suppressed-terminal-states",
-            "typespec": 0,
-            "typespecAnchor": null
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 143,
+            "typespecAnchor": "typespec-only-non-enum-provisioningstate-property"
+          },
+          {
+            "label": "Custom-named enums missing `Succeeded`, `Failed`, or `Canceled` missed by Swagger",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 46,
+            "typespecAnchor": "typespec-only-custom-named-enums-missing-terminal-states"
+          },
+          {
+            "label": "`provisioningState` declared required instead of optional (extra TypeSpec check beyond Swagger)",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 3,
+            "typespecAnchor": "typespec-only-required-non-optional-provisioningstate-property"
           }
         ]
       },
@@ -197,23 +218,28 @@
       }
     ],
     "overlapNote": null,
-    "comparisonLimitNote": "16 Swagger-only cases compare an older selected Swagger version against a newer TypeSpec spec (the 12 version-gap cases plus 4 suppressed cases in DataMigration and Subscription)."
+    "comparisonLimitNote": "17 one-sided cases compare an older selected Swagger stable version against a newer TypeSpec declaration view (13 Swagger-only and 4 TypeSpec-only cases under [Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), plus 3 shared cases in DataMigration and Subscription span older Swagger vs. newer TypeSpec versions."
   },
   "functionCoverage": [
     {
       "behavior": "Require `properties.provisioningState` to be read-only ([RPC-Async-V1-16](#scope))",
       "status": "Covered",
-      "outcome": "Checks read-only status once per registered ARM resource, eliminating 394 Swagger `$ref`-sibling false positives and per-operation duplicates."
+      "outcome": "Catches all 45 paired valid Swagger read-only violations plus 3 preview-version violations while eliminating 394 Swagger `$ref`-sibling false positives and per-operation duplicates."
     },
     {
       "behavior": "Require terminal values `Succeeded`, `Failed`, and `Canceled` ([RPC-Async-V1-03](#scope))",
       "status": "Covered",
-      "outcome": "Requires `properties.provisioningState` on every registered ARM resource to include all three terminal values (case-sensitive check vs. Swagger's case-insensitive check)."
+      "outcome": "Catches all 16 paired valid Swagger terminal-state violations plus 46 additional custom-named enums and 143 plain-string `provisioningState` properties missed by Swagger."
+    },
+    {
+      "behavior": "Require `properties.provisioningState` to exist and be optional (TypeSpec extra checks)",
+      "status": "Different",
+      "outcome": "TypeSpec additionally requires every registered ARM resource properties model to define `provisioningState` (899 extra findings) and mark it optional (3 extra findings)."
     },
     {
       "behavior": "Check non-resource payloads or nested sub-objects ([RPC-Async-V1-16](#scope), [RPC-Async-V1-03](#scope))",
       "status": "Different",
-      "outcome": "TypeSpec intentionally checks only top-level `properties.provisioningState` on registered ARM resources, avoiding false positives on request payloads and polling records."
+      "outcome": "TypeSpec intentionally checks only top-level `properties.provisioningState` on registered ARM resources, avoiding 4 false positives on request payloads and polling records."
     },
     {
       "behavior": "Check legacy child resources left unregistered under a parent model ([RPC-Async-V1-03](#scope))",
@@ -222,11 +248,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(service, target, check)` keys with a confirmed provisioning-state violation. Excluding 398 Swagger false positives leaves 77 confirmed valid Swagger cases (62 already caught and suppressed in TypeSpec source, 12 on older Swagger versions, 3 unregistered child models). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
-    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "countBasis": "Distinct `(service, target, check)` keys with a confirmed provisioning-state violation. Swagger valid = 475 grouped - 398 false positives = **77** (61 shared, 13 older-Swagger version differences, 3 unregistered child models). TypeSpec valid = 1,156 grouped - 0 false positives = **1,156** (61 shared, 4 preview/removed version findings, 1,091 extra TypeSpec checks for missing, non-enum, custom-named, or required `provisioningState`).",
+    "impactAndFiles": "**201 impacted projects** out of **497 assessed projects** (emitting warnings from **318 distinct TypeSpec source files** after bypassing **1,766 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
-    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts cannot establish [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
-    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `61 / 77 = 79.2%` (Equivalent cases divided by Swagger valid grouped findings). Excluding the 13 version-snapshot differences where the selected older Swagger version differs from TypeSpec, recall on paired models is `61 / 64 = 95.3%`.",
+    "difference": "Swagger minus TypeSpec on complete valid grouped findings: `77 - 1,156 = -1,079`.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 750 mapped Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 120 README-only files remain outside the paired set).",
     "revisions": {
@@ -238,7 +264,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with target-rule inline source suppressions bypassed in memory (1,766 suppressions bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

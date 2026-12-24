@@ -27,37 +27,37 @@
   "population": {
     "scopeType": "full-public-arm",
     "assessedProjects": 497,
-    "impactedProjects": 0,
+    "impactedProjects": 4,
     "assessedSpecFiles": 5034,
-    "diagnosticSourceFiles": 0,
+    "diagnosticSourceFiles": 8,
     "assessedSwaggerDocs": 735,
     "suppressionsInSource": 8,
     "groupingKey": "`(project, model)`"
   },
   "coverage": {
     "swaggerValid": { "value": 12, "link": "#notes" },
-    "typespecValid": { "value": null, "link": "#notes" },
-    "percentage": { "value": null, "link": "#notes" },
-    "impactedProjects": { "value": 0, "link": "#notes" },
+    "typespecValid": { "value": 8, "link": "#notes" },
+    "percentage": { "value": "50%", "link": "#notes" },
+    "impactedProjects": { "value": 4, "link": "#notes" },
     "specFiles": { "value": 5034, "link": "#notes" }
   },
   "counts": {
     "rawSwagger": 38,
-    "rawTypespec": 0,
+    "rawTypespec": 8,
     "rawBreakdown": {
-      "Nesting diagnostics": [38, 0]
+      "Nesting diagnostics": [38, 8]
     },
-    "sharedKeys": 0,
-    "swaggerOnly": 24,
-    "typespecOnly": 0
+    "sharedKeys": 6,
+    "swaggerOnly": 18,
+    "typespecOnly": 2
   },
   "comparison": {
     "equivalent": {
-      "swagger": null,
-      "typespec": null,
-      "swaggerLink": "#notes",
-      "typespecLink": "#notes",
-      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (6 matching deep tracked resources are suppressed in TypeSpec source), while Swagger ran without suppressions."
+      "swagger": 6,
+      "typespec": 6,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "[6 deep tracked resources](cases.md#shared-cases) reported by both unsuppressed TypeSpec and Swagger."
     },
     "swaggerFalsePositives": {
       "swagger": 12,
@@ -66,7 +66,7 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+      "explanation": "All 8 unsuppressed TypeSpec warnings flag genuine 4- or 5-level tracked resources."
     },
     "functionalIssues": {
       "swagger": 4,
@@ -76,11 +76,12 @@
       "explanation": "[4 TypeSpec rule misses](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391)) where 4th-level nesting comes from custom or legacy routes instead of parent-resource links."
     },
     "typespecImprovements": {
-      "typespec": 0,
-      "explanation": "No active TypeSpec-only findings were observed (2 additional deep tracked models carry source suppressions in TypeSpec and are not flagged by Swagger)."
+      "typespec": 2,
+      "link": "cases.md#typespec-only-valid-findings",
+      "explanation": "[2 valid 5-level tracked resources](cases.md#typespec-only-valid-findings) caught by TypeSpec and missed by Swagger (`RecoveryPointResource` and `RequestHistory`)."
     },
-    "groupedExplanation": "Unique `(project, model)` keys: Swagger 0 shared + 24 Swagger-only = 24; TypeSpec 0 shared + 0 TypeSpec-only = 0.",
-    "rawExplanation": "Swagger reports once per Swagger file (38 raw across 24 unique models, including 14 cross-file repeats of `PublicIPAddress` in Network). TypeSpec emits 0 active warnings because the rule is already enforced by default and 6 matching deep tracked models carry inline suppressions."
+    "groupedExplanation": "Unique `(project, model)` keys: Swagger 6 shared + 18 Swagger-only = 24; TypeSpec 6 shared + 2 TypeSpec-only = 8.",
+    "rawExplanation": "Swagger reports once per Swagger file (38 raw across 24 unique models, including 14 cross-file repeats of `PublicIPAddress` in Network). Unsuppressed TypeSpec reports once per model (8 raw across 8 unique models, bypassing 8 inline source suppressions)."
   },
   "oneSided": {
     "categories": [
@@ -146,19 +147,11 @@
       },
       {
         "key": "typespecImprovements",
-        "swagger": 8,
+        "swagger": 2,
         "swaggerAnchor": "swagger-only-valid-findings",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 2,
+        "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
-          {
-            "label": "Suppressed inline in TypeSpec source while Swagger ran without README suppressions",
-            "issues": [],
-            "swagger": 6,
-            "swaggerAnchor": "suppressed-in-typespec-source",
-            "typespec": 0,
-            "typespecAnchor": null
-          },
           {
             "label": "Older legacy `Logic` (`2019-05-01`) Swagger resources not present in TypeSpec",
             "issues": [],
@@ -166,6 +159,14 @@
             "swaggerAnchor": "unpaired-legacy-logic-swagger-resources",
             "typespec": 0,
             "typespecAnchor": null
+          },
+          {
+            "label": "Genuine 5-level tracked resources caught via parent links and missed by Swagger",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 2,
+            "typespecAnchor": "typespec-only-valid-findings"
           }
         ]
       },
@@ -179,7 +180,7 @@
       }
     ],
     "overlapNote": null,
-    "comparisonLimitNote": "2 additional deep tracked resources in TypeSpec (`RecoveryServicesBackup` `RecoveryPointResource`, `AppService` `RequestHistory`) are explicitly suppressed in source and are not flagged by Swagger."
+    "comparisonLimitNote": "2 Swagger-only valid findings (`Logic` `2019-05-01`) exist only in an older legacy Swagger version not modeled in the TypeSpec project."
   },
   "functionCoverage": [
     {
@@ -190,7 +191,7 @@
     {
       "behavior": "Flag tracked resources nested more than 3 levels deep ([TrackedResourceBeyondsThirdLevel](#scope))",
       "status": "Partial",
-      "outcome": "Catches all 6 suppressed deep tracked resources via parent links while avoiding 2 shallow-resource false positives, but misses 4 tracked resources whose 4th+ level is defined via manual or legacy routes ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391))."
+      "outcome": "Catches all 6 shared deep tracked resources plus 2 additional 5-level tracked resources missed by Swagger while avoiding 2 shallow-resource false positives, but misses 4 tracked resources whose 4th+ level is defined via manual or legacy routes ([Azure/typespec-azure#6391](https://github.com/Azure/typespec-azure/issues/6391))."
     },
     {
       "behavior": "Check provider namespaces beyond `Microsoft.*` ([TrackedResourceBeyondsThirdLevel](#scope))",
@@ -199,11 +200,11 @@
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, model)` keys with a confirmed tracked resource nested beyond 3 levels. Excluding 12 Swagger false positives leaves 12 confirmed valid Swagger cases (6 caught and suppressed in TypeSpec source, 4 missed by TypeSpec, 2 legacy Swagger-only `Logic` resources). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
-    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "countBasis": "Distinct `(project, model)` keys with a confirmed tracked resource nested beyond 3 levels. Swagger valid = 24 grouped - 12 false positives = **12** (6 shared, 4 missed by TypeSpec, 2 legacy Swagger-only `Logic` resources). TypeSpec valid = 8 grouped - 0 false positives = **8** (6 shared, 2 valid 5-level tracked resources missed by Swagger).",
+    "impactAndFiles": "**4 impacted projects** out of **497 assessed projects** (emitting warnings from **8 distinct TypeSpec source files** after bypassing **8 inline source suppressions** in memory); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
-    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts cannot establish [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
-    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `6 / 12 = 50%` (Equivalent cases divided by Swagger valid grouped findings). Excluding the 2 unpaired legacy `Logic` Swagger resources not present in TypeSpec, recall on paired models is `6 / 10 = 60%`.",
+    "difference": "Swagger minus TypeSpec on complete valid grouped findings: `12 - 8 = +4`.",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
     "revisions": {
@@ -215,7 +216,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with target-rule inline source suppressions bypassed in memory (8 suppressions bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

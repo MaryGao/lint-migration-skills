@@ -122,7 +122,7 @@
   ],
   "notes": {
     "countBasis": "Distinct `(service, normalized path, kind)` keys with a confirmed private-link response schema violation. All 4 shared cases in [cases.md](cases.md#shared-cases) are individually verified valid violations matched 1-to-1 across both linters (0 false positives, 0 one-sided cases).",
-    "impactAndFiles": "**4 impacted projects** out of **497 assessed projects** (emitting warnings from **4 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "impactAndFiles": "**4 impacted projects** out of **497 assessed projects** (emitting warnings from **4 distinct TypeSpec source files**, with 0 inline suppressions in source); **5,034 unique assessed TypeSpec input files** across the 497 projects.",
     "extraBullets": [],
     "percentage": "100% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`4 / 4` equivalent valid findings in the comparable assessed population).",
     "difference": "Swagger minus TypeSpec: `4 - 4 = 0` valid grouped findings.",
@@ -137,7 +137,7 @@
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027). TypeSpec checked all API versions together with inline source suppressions kept; Swagger checked the latest selected API version (700 reused + 66 fresh verified runs) with README suppressions off."
+      "policy": "Enabled in public specs via [Azure/azure-rest-api-specs#49027](https://github.com/Azure/azure-rest-api-specs/pull/49027). Both linters ran with suppressions off: TypeSpec checked all API versions together with target-rule inline suppressions bypassed in memory (0 inline suppressions found in source); Swagger checked the latest selected API version (700 reused + 66 fresh verified runs) with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }

@@ -17,7 +17,7 @@
 
 ## Why diagnostic counts differ
 
-Supporting observations below are grouped by `(project, model, category)` before filtering out false positives or unresolved cases; they are not the valid Coverage totals. Partial subtotals and functional issue categories can overlap; do not sum the first five rows.
+Supporting observations below use grouped cases (keyed by `(project, model, category)`) for all rows except Raw diagnostics, combining duplicate warnings at the same root target into one effective violation.
 
 | Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
@@ -61,10 +61,10 @@ Grouping warnings by `(project, model, category)` produces **587 Swagger-only** 
 ## Notes
 
 - **Count basis:** Distinct `(project, model, category)` keys with a confirmed resource-envelope violation. All 680 observed Swagger cases and 93 observed TypeSpec cases are fully classified: 93 shared valid `Microsoft.Network` violations + 27 valid unregistered Bicep resources = **120 valid Swagger findings**; **93 valid TypeSpec findings** (0 false positives on TypeSpec, 560 false positives excluded on Swagger).
-- **TypeSpec impact and files:** **1 impacted project** (`Microsoft.Network/Network`) out of **497 assessed projects** (emitting warnings from **92 distinct TypeSpec source files**); **5,034 unique assessed TypeSpec input files** across the 497 projects.
+- **TypeSpec impact and files:** **1 impacted project** (`Microsoft.Network/Network`) out of **497 assessed projects** (emitting warnings from **92 distinct TypeSpec source files**, with 0 inline suppressions in source); **5,034 unique assessed TypeSpec input files** across the 497 projects.
 - **Percentage:** 77.5% [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method) (`93 / 120` equivalent valid findings; the remaining 27 valid Swagger findings are unregistered spec-authoring resources tracked under [Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300)).
 - **Difference:** Swagger minus TypeSpec: `120 - 93 = +27` valid grouped findings.
 - **Raw difference:** Swagger minus TypeSpec: 3,498 - 93 = +3,405 emitted warnings. This is not a difference between valid grouped findings (most raw Swagger difference comes from multi-file duplication and 560 false-positive models).
 - **Population scope:** Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 766 latest-version Swagger root files (0 failed or unassessed; 155 non-ARM, data-plane, and shared library entrypoints excluded).
-- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6355](https://github.com/Azure/typespec-azure/issues/6355). Enabled in public specs via [Azure/azure-rest-api-specs#49028](https://github.com/Azure/azure-rest-api-specs/pull/49028). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
+- **Revisions and run policy:** Candidate [d0ec0f05](https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9); specs [9996ffa6](https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5); tracking issue [Azure/typespec-azure#6355](https://github.com/Azure/typespec-azure/issues/6355). Enabled in public specs via [Azure/azure-rest-api-specs#49028](https://github.com/Azure/azure-rest-api-specs/pull/49028). Both linters ran with suppressions off: TypeSpec checked all API versions together with target-rule inline suppressions bypassed in memory (0 inline suppressions found in source); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off.
 - **Evidence:** [Detailed cases](cases.md); [structured report data](data.json). Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally.

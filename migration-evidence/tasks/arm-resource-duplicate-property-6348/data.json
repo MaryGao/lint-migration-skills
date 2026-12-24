@@ -27,38 +27,38 @@
   "population": {
     "scopeType": "full-public-arm",
     "assessedProjects": 497,
-    "impactedProjects": 0,
+    "impactedProjects": 34,
     "assessedSpecFiles": 5034,
-    "diagnosticSourceFiles": 0,
+    "diagnosticSourceFiles": 35,
     "assessedSwaggerDocs": 735,
     "suppressionsInSource": 101,
     "groupingKey": "`(project, model, property)`"
   },
   "coverage": {
     "swaggerValid": { "value": 118, "link": "#notes" },
-    "typespecValid": { "value": null, "link": "#notes" },
-    "percentage": { "value": null, "link": "#notes" },
-    "impactedProjects": { "value": 0, "link": "#notes" },
+    "typespecValid": { "value": 115, "link": "#notes" },
+    "percentage": { "value": "58.5%", "link": "#notes" },
+    "impactedProjects": { "value": 34, "link": "#notes" },
     "specFiles": { "value": 5034, "link": "#notes" }
   },
   "counts": {
     "rawSwagger": 219,
-    "rawTypespec": 0,
+    "rawTypespec": 115,
     "rawBreakdown": {
-      "Core envelope (id/name/type)": [141, 0],
-      "Optional envelope (sku/etag/zones/identity/location/tags)": [78, 0]
+      "Core envelope (id/name/type)": [141, 74],
+      "Optional or other envelope (sku/etag/zones/identity/tags/kind/systemData/properties)": [78, 41]
     },
-    "sharedKeys": 0,
-    "swaggerOnly": 120,
-    "typespecOnly": 0
+    "sharedKeys": 69,
+    "swaggerOnly": 51,
+    "typespecOnly": 46
   },
   "comparison": {
     "equivalent": {
-      "swagger": null,
-      "typespec": null,
-      "swaggerLink": "#notes",
-      "typespecLink": "#notes",
-      "explanation": "TypeSpec already enforces this rule in CI with inline source suppressions enabled (71 matching cases are suppressed in TypeSpec source), while Swagger ran without suppressions."
+      "swagger": 69,
+      "typespec": 69,
+      "swaggerLink": "cases.md#shared-cases",
+      "typespecLink": "cases.md#shared-cases",
+      "explanation": "Grouped `(project, model, property)` cases reported by both unsuppressed TypeSpec and Swagger."
     },
     "swaggerFalsePositives": {
       "swagger": 2,
@@ -67,21 +67,24 @@
     },
     "typespecFalsePositives": {
       "typespec": 0,
-      "explanation": "No unsuppressed TypeSpec warnings were emitted."
+      "explanation": "All 115 grouped TypeSpec findings represent real top-level property duplications on declared ARM resource models."
     },
     "functionalIssues": {
-      "swagger": 40,
+      "swagger": 49,
       "swaggerQualifier": "observed",
       "swaggerLink": "#one-sided-cases",
-      "typespec": 0,
-      "explanation": "[38 TypeSpec rule gaps](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6398](https://github.com/Azure/typespec-azure/issues/6398)) plus [2 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+      "typespec": 9,
+      "typespecQualifier": "observed",
+      "typespecLink": "#one-sided-cases",
+      "explanation": "Swagger-only: [40 TypeSpec rule or discovery gaps](cases.md#swagger-only-rule-issues) ([Azure/typespec-azure#6398](https://github.com/Azure/typespec-azure/issues/6398), [Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)), [7 legacy Swagger-only versions](cases.md#swagger-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)), and [2 spec-authoring misses](cases.md#swagger-only-spec-authoring) ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381)). TypeSpec-only: [8 preview or removed API-version findings](cases.md#typespec-only-platform-and-policy-gaps) ([Azure/typespec-azure#5875](https://github.com/Azure/typespec-azure/issues/5875)) and [1 client-only alternate model in main spec](cases.md#typespec-only-spec-authoring) ([Azure/typespec-azure#6300](https://github.com/Azure/typespec-azure/issues/6300))."
     },
     "typespecImprovements": {
-      "typespec": 0,
-      "explanation": "No extra TypeSpec-only findings were observed."
+      "typespec": 37,
+      "link": "cases.md#typespec-only-valid-findings",
+      "explanation": "[37 confirmed valid extra TypeSpec findings](cases.md#typespec-only-valid-findings) on paired Swagger resources: 29 nested `properties.properties` duplications, 4 proxy-resource `tags`/`kind` duplications, 2 camelCase `systemData`/`eTag` duplications, and 2 read-only proxy-resource `id`/`name` duplications missed by Swagger."
     },
-    "groupedExplanation": "Unique `(project, model, property)` keys: Swagger 0 shared + 120 Swagger-only = 120; TypeSpec 0 shared + 0 TypeSpec-only = 0.",
-    "rawExplanation": "Swagger reports once per Swagger file (219 raw across 120 unique cases, including 99 cross-file repeats in Network, API Management, and DevCenter). TypeSpec reports 0 active warnings because the rule is already enforced by default with 101 inline source suppressions."
+    "groupedExplanation": "Unique `(project, model, property)` keys: Swagger 69 shared + 51 Swagger-only = 120; TypeSpec 69 shared + 46 TypeSpec-only = 115.",
+    "rawExplanation": "Swagger reports once per Swagger file (219 raw across 120 unique cases, including 99 cross-file repeats in Network, API Management, and DevCenter). Unsuppressed TypeSpec emits 115 raw warnings across 115 unique `(project, model, property)` cases (one per affected resource model and duplicated property)."
   },
   "oneSided": {
     "categories": [
@@ -104,7 +107,7 @@
       },
       {
         "key": "ruleIssue",
-        "swagger": 38,
+        "swagger": 40,
         "swaggerAnchor": "swagger-only-rule-issues",
         "typespec": 0,
         "typespecAnchor": null,
@@ -115,7 +118,17 @@
               { "label": "Azure/typespec-azure#6398", "url": "https://github.com/Azure/typespec-azure/issues/6398" }
             ],
             "swagger": 38,
-            "swaggerAnchor": "swagger-only-rule-issues",
+            "swaggerAnchor": "optional-reserved-arm-envelope-properties-absent-from-top-level-6398",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "Custom Azure resources omitted by TypeSpec resource discovery",
+            "issues": [
+              { "label": "Azure/typespec-azure#5919", "url": "https://github.com/Azure/typespec-azure/issues/5919" }
+            ],
+            "swagger": 2,
+            "swaggerAnchor": "custom-azure-resources-omitted-by-typespec-resource-discovery-5919",
             "typespec": 0,
             "typespecAnchor": null
           }
@@ -123,18 +136,39 @@
       },
       {
         "key": "platformGap",
-        "swagger": 0,
-        "swaggerAnchor": null,
-        "typespec": 0,
-        "typespecAnchor": null,
-        "subrows": []
+        "swagger": 7,
+        "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+        "typespec": 8,
+        "typespecAnchor": "typespec-only-platform-and-policy-gaps",
+        "subrows": [
+          {
+            "label": "Older legacy Swagger versions not present in the TypeSpec spec (`Logic`, `Migrate`)",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 7,
+            "swaggerAnchor": "swagger-only-platform-and-policy-gaps",
+            "typespec": 0,
+            "typespecAnchor": null
+          },
+          {
+            "label": "TypeSpec checks all API versions together (including preview and removed versions), while Swagger checks the latest selected stable API version",
+            "issues": [
+              { "label": "Azure/typespec-azure#5875", "url": "https://github.com/Azure/typespec-azure/issues/5875" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 8,
+            "typespecAnchor": "typespec-only-platform-and-policy-gaps"
+          }
+        ]
       },
       {
         "key": "specAuthoring",
         "swagger": 2,
         "swaggerAnchor": "swagger-only-spec-authoring",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "typespec": 1,
+        "typespecAnchor": "typespec-only-spec-authoring",
         "subrows": [
           {
             "label": "Real Azure resources (confirmed in Bicep) not registered as standard ARM resources in TypeSpec",
@@ -145,31 +179,57 @@
             "swaggerAnchor": "swagger-only-spec-authoring",
             "typespec": 0,
             "typespecAnchor": null
+          },
+          {
+            "label": "Client-only compatibility alternate resource model imported into the main TypeSpec spec",
+            "issues": [
+              { "label": "Azure/typespec-azure#6300", "url": "https://github.com/Azure/typespec-azure/issues/6300" }
+            ],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 1,
+            "typespecAnchor": "typespec-only-spec-authoring"
           }
         ]
       },
       {
         "key": "typespecImprovements",
-        "swagger": 78,
-        "swaggerAnchor": "swagger-only-valid-findings",
-        "typespec": 0,
-        "typespecAnchor": null,
+        "swagger": 0,
+        "swaggerAnchor": null,
+        "typespec": 37,
+        "typespecAnchor": "typespec-only-valid-findings",
         "subrows": [
           {
-            "label": "Suppressed inline in TypeSpec source while Swagger ran without README suppressions",
+            "label": "Nested `properties.properties` duplication caught by TypeSpec but omitted from Swagger's checked property list",
             "issues": [],
-            "swagger": 71,
-            "swaggerAnchor": "explicitly-suppressed-in-typespec-source",
-            "typespec": 0,
-            "typespecAnchor": null
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 29,
+            "typespecAnchor": "nested-propertiesproperties-duplication"
           },
           {
-            "label": "Older legacy Swagger versions not present in the TypeSpec spec (`Logic`, `Migrate`)",
+            "label": "Top-level `tags` or `kind` duplicated inside `properties` on proxy resources (omitted from Swagger's proxy property list)",
             "issues": [],
-            "swagger": 7,
-            "swaggerAnchor": "unpaired-legacy-swagger-surfaces-absent-from-typespec",
-            "typespec": 0,
-            "typespecAnchor": null
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 4,
+            "typespecAnchor": "proxy-resource-top-level-tags-or-kind-duplicated-in-properties"
+          },
+          {
+            "label": "CamelCase `systemData` or `eTag` duplicated inside `properties` (missed by Swagger's lowercase-only property lookup)",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 2,
+            "typespecAnchor": "camelcase-systemdata-or-etag-missed-by-swagger-lowercase-lookup"
+          },
+          {
+            "label": "Read-only collection proxy resource skipped by Swagger resource discovery",
+            "issues": [],
+            "swagger": 0,
+            "swaggerAnchor": null,
+            "typespec": 2,
+            "typespecAnchor": "read-only-collection-proxy-resource-skipped-by-swagger-discovery"
           }
         ]
       },
@@ -189,42 +249,42 @@
     {
       "behavior": "Identify tracked and proxy Azure resources ([ArmResourcePropertiesBag](#scope))",
       "status": "Different",
-      "outcome": "Checks registered ARM resources in TypeSpec, avoiding Swagger false positives on read-only action responses while skipping 2 unregistered legacy resources ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
+      "outcome": "Checks registered ARM resources in TypeSpec (including read-only proxy resources Swagger misses), avoiding 2 Swagger false positives while skipping 2 custom resources ([Azure/typespec-azure#5919](https://github.com/Azure/typespec-azure/issues/5919)) and 2 unregistered legacy resources ([Azure/typespec-azure#6381](https://github.com/Azure/typespec-azure/issues/6381))."
     },
     {
       "behavior": "Forbid core top-level fields (`id`, `name`, `type`) inside `properties` ([ArmResourcePropertiesBag](#scope))",
       "status": "Covered",
-      "outcome": "Flags any core resource field repeated inside `properties`; all 71 existing public cases are explicitly suppressed in TypeSpec source."
+      "outcome": "Flags any core resource field repeated inside `properties` on registered resources (69 shared cases plus 2 extra read-only proxy-resource cases caught by TypeSpec)."
     },
     {
-      "behavior": "Forbid optional reserved ARM top-level fields (`sku`, `etag`, `zones`, `identity`, `location`, `tags`, etc.) inside `properties` ([ArmResourcePropertiesBag](#scope))",
+      "behavior": "Forbid optional reserved ARM top-level fields (`sku`, `etag`, `zones`, `identity`, `location`, `tags`, `kind`, `systemData`, etc.) inside `properties` ([ArmResourcePropertiesBag](#scope))",
       "status": "Partial",
-      "outcome": "Flags these only when already declared at the top level of the resource, missing 38 resources that place `sku`, `etag`, `zones`, or `identity` only inside `properties` ([Azure/typespec-azure#6398](https://github.com/Azure/typespec-azure/issues/6398))."
+      "outcome": "Flags these whenever declared at the top level of the resource (catching 4 proxy `tags`/`kind` and 2 camelCase `systemData`/`eTag` duplicates Swagger misses), but misses 38 resources that place `sku`, `etag`, `zones`, or `identity` only inside `properties` ([Azure/typespec-azure#6398](https://github.com/Azure/typespec-azure/issues/6398))."
     },
     {
-      "behavior": "Check property names case-insensitively and check nested `properties.properties` objects ([ArmResourcePropertiesBag](#scope))",
+      "behavior": "Check nested `properties.properties` objects ([ArmResourcePropertiesBag](#scope))",
       "status": "Different",
-      "outcome": "TypeSpec matches exact property names on the top-level `properties` object (0 case-mismatch or deep-nesting misses were observed across all 497 projects)."
+      "outcome": "TypeSpec flags `properties` itself when duplicated inside `properties` (29 extra valid cases on paired Swagger resources), while Swagger recurses into nested `properties` objects only for its hardcoded field list."
     }
   ],
   "notes": {
-    "countBasis": "Distinct `(project, model, property)` keys with a confirmed duplicate-property violation. Excluding 2 Swagger false positives leaves 118 confirmed valid Swagger cases (71 suppressed in TypeSpec source, 38 missed by TypeSpec, 2 unregistered resources, 7 legacy Swagger-only versions). Complete unsuppressed TypeSpec valid findings are `N/A` due to differing suppression settings.",
-    "impactAndFiles": "**0 impacted projects** (unsuppressed) out of **497 assessed projects**; **0 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects.",
+    "countBasis": "Distinct `(project, model, property)` keys with a confirmed duplicate-property violation. Excluding 2 Swagger false positives leaves 118 confirmed valid Swagger cases. All 115 unsuppressed grouped TypeSpec findings are confirmed valid (0 TypeSpec false positives), with 69 shared keys reported by both linters.",
+    "impactAndFiles": "**34 impacted projects** out of **497 assessed projects**; **35 diagnostic-source files**; **5,034 unique assessed TypeSpec input files** across the 497 projects (**101 inline source suppressions** bypassed in memory without editing the specs checkout).",
     "extraBullets": [],
-    "percentage": "N/A. TypeSpec ran with inline source suppressions enabled while Swagger ran without suppressions, so unsuppressed counts do not provide a comparable [Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method).",
-    "difference": "Swagger minus TypeSpec on complete valid totals is `N/A` because suppression policies differ between linters.",
+    "percentage": "[Swagger baseline recall](../../../.github/skills/swagger-to-typespec-lint-migration/references/report-authoring/GUIDANCE.md#proposed-percentage-method): `69 / 118 = 58.5%` (equivalent grouped cases divided by confirmed valid Swagger grouped findings). TypeSpec also reports 37 confirmed valid extra violations on paired Swagger resources that Swagger missed, plus 8 preview/removed API-version findings and 1 client-only alternate model.",
+    "difference": "Swagger minus TypeSpec on valid grouped findings: `118 - 115 = +3` grouped cases (49 Swagger-only valid misses nearly offset by 46 TypeSpec-only valid findings).",
     "rawDifferenceNote": "This is not a difference between valid grouped findings.",
     "populationScope": "Full eligible public Azure Resource Manager TypeSpec population: 497 independent ARM projects paired with 735 latest-version Swagger root files (0 failed or unassessed; 138 data-plane and 17 shared libraries excluded; 296 unmapped Swagger roots and 119 README-only files remain outside the paired set).",
     "revisions": {
       "candidate": {
-        "label": "b8aa8389",
-        "url": "https://github.com/Azure/typespec-azure/commit/b8aa8389eabb74165b8dda4a6df1d8b2ae69350c"
+        "label": "d0ec0f05",
+        "url": "https://github.com/Azure/typespec-azure/commit/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9"
       },
       "specs": {
         "label": "9996ffa6",
         "url": "https://github.com/Azure/azure-rest-api-specs/commit/9996ffa6a62e665a11e5acb40beee696ab46c5b5"
       },
-      "policy": "Pre-existing rule enabled by default in the public ARM TypeSpec ruleset (identical to commit `d0ec0f05`). TypeSpec checked all API versions together with inline source suppressions kept; Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
+      "policy": "Already enabled by default in the public ARM TypeSpec ruleset. TypeSpec checked all API versions together with target-rule inline source suppressions bypassed in memory (101 bypassed); Swagger reused hash-verified baseline results for the latest selected API version with README suppressions off."
     },
     "evidence": "Per-case dual pinned GitHub source links are published in cases.md; raw logs and receipts are kept locally."
   }
